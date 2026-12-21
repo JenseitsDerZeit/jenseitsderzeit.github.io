@@ -104,7 +104,8 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .reiter button { font: inherit; font-size: 15px; letter-spacing: 1px; color: var(--leise); background: none; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; padding: 7px 14px; cursor: pointer; }
 .reiter button.an { color: var(--gold); border-color: var(--linie); background: rgba(255,209,0,.05); }
 .reiter small { margin-left: auto; color: var(--leise); font-size: 13px; }
-td.rolle { font-size: 14px; }
+td.rolle { font-size: 14px; } td.rolle.gv { color: var(--gold); }
+td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8; } td small.twink { display: block; font-size: 12px; color: var(--gold); opacity: .8; }
 .karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
 * { scrollbar-width: thin; scrollbar-color: #6b5530 transparent; }
 ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-track { background: transparent; }
@@ -127,7 +128,7 @@ td.rolle { font-size: 14px; }
 <div class="haupt">
   <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="besten">Bestenlisten</button><button data-r="kalender">Kalender</button><button data-r="statistik">Statistik</button><small id="anzahl"></small></div>
     <div id="t-mitglieder"><div class="werkzeug"><input id="suche" placeholder="Name suchen …"><select id="klasse"><option value="">Alle Klassen</option></select><select id="rolle"><option value="">Alle Rollen</option><option value="tank">Tanks</option><option value="heiler">Heiler</option><option value="dd">Schaden</option></select><select id="stufe"><option value="">Alle Level</option><option value="60">Level 60</option><option value="40">ab 40</option><option value="20">ab 20</option></select></div>
-    <div class="tabelle"><table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rolle" class="ausblend">Rolle</th><th data-s="rang" class="ausblend">Rang</th><th data-s="ilvl" class="ausblend2">Itemlevel</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table></div></div>
+    <div class="tabelle"><table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rolle" class="ausblend">Rolle</th><th data-s="rang" class="ausblend">Rang</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table></div></div>
     <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div>
   </div>
   <div class="seitenleiste">
@@ -137,7 +138,7 @@ td.rolle { font-size: 14px; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.7</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.8</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -166,8 +167,8 @@ function liste() {
   let m = D.mitglieder.filter((c) => (!q || c.name.toLowerCase().includes(q)) && (!kl || c.klasse === kl) && (!st || (st === 60 ? c.level === 60 : c.level >= st)) && (!ro || (c.rolle || "").includes(ro)));
   const wert = (c) => ({ name: c.name, level: c.level, klasse: c.klasse, rasse: c.rasse, rang: c.rangNr, rolle: c.rolle || "", ilvl: c.ilvl || 0, login: c.login || 0 })[sortS];
   m.sort((a, b) => { const x = wert(a), y = wert(b); const r = typeof x === "string" ? x.localeCompare(y) : x - y; return sortAb ? -r : r; });
-  document.getElementById("liste").innerHTML = m.map((c) => `<tr class="z" data-id="${c.id}"><td style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</td><td><span class="lv">${c.level}</span></td>
-    <td class="ausblend">${esc(c.klasse)}</td><td class="ausblend rasse">${esc(c.rasse)}</td><td class="ausblend rolle">${ROLLE[c.rolle] || '<span class="m">–</span>'}</td><td class="rang ausblend">${esc(c.rang)}</td><td class="ausblend2">${c.ilvl ? c.ilvl.toLocaleString("de-DE") : '<span class="m">–</span>'}</td><td>${vor(c.login)}</td></tr>`).join("");
+  document.getElementById("liste").innerHTML = m.map((c) => `<tr class="z" data-id="${c.id}"><td style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}${c.twinkQuelle === "ginvite" && c.twink ? `<small class="twink" title="Twink${c.twinkVon ? " von " + esc(c.twinkVon) : ""} – in Ginvite eingetragen">Twink${c.twinkVon ? " von " + esc(c.twinkVon) : ""}</small>` : ""}</td><td><span class="lv">${c.level}</span></td>
+    <td class="ausblend">${esc(c.klasse)}</td><td class="ausblend rasse">${esc(c.rasse)}</td><td class="ausblend rolle${c.rolleQuelle === "ginvite" ? " gv" : ""}"${c.rolleQuelle === "ginvite" ? ' title="Rolle selbst in Ginvite eingetragen"' : ""}>${ROLLE[c.rolle] || '<span class="m">–</span>'}${c.spec ? `<small class="spec">${esc(c.spec)}</small>` : ""}</td><td class="rang ausblend">${esc(c.rang)}</td><td>${vor(c.login)}</td></tr>`).join("");
   document.getElementById("anzahl").textContent = `${m.length} von ${D.mitglieder.length}`;
 }
 /* Charakternamen in Texten anklickbar machen (öffnet das Charakterfenster) */
@@ -204,7 +205,7 @@ function details(id) {
 function zeigen() {
   document.getElementById("stand").textContent = "Stand " + new Date(D.stand * 1000).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " Uhr";
   const m = D.mitglieder, online = m.filter((c) => c.login && Date.now() / 1000 - c.login < 86400).length;
-  const twinks = m.filter((c) => (c.rang || "").toLowerCase() === "twink").length;
+  const twinks = m.filter((c) => c.twink ?? (c.rang || "").toLowerCase() === "twink").length;
   const summe = (k) => m.reduce((a, c) => a + (typeof (c.details || {})[k] === "number" ? c.details[k] : 0), 0);
   document.getElementById("zahlen").innerHTML = [["Spieler", m.length - twinks], ["Twinks", twinks], ["Gesamt", m.length], ["Level 60", m.filter((c) => c.level === 60).length],
     ["Ø Level", Math.round(m.reduce((a, c) => a + c.level, 0) / m.length)], ["heute aktiv", online], ["Quests Gilde", summe("quests").toLocaleString("de-DE")], ["Gegner besiegt Gilde", summe("siege").toLocaleString("de-DE")]]
@@ -229,7 +230,7 @@ document.querySelectorAll("th[data-s]").forEach((th) => th.onclick = () => {
 document.getElementById("liste").addEventListener("click", (e) => { const z = e.target.closest("tr.z"); if (z) details(z.dataset.id); });
 document.getElementById("detail").addEventListener("click", (e) => { if (e.target.id === "detail") e.target.hidden = true; });
 
-const ROLLE = { tank: "🛡 Tank", heiler: "✚ Heiler", dd: "⚔ Schaden", "tank/dd": "🛡⚔ Tank/Schaden" };
+const ROLLE = { tank: "🛡 Tank", heiler: "✚ Heiler", dd: "⚔ Schaden", "tank/dd": "🛡⚔ Tank/Schaden", "heiler/dd": "✚⚔ Heiler/Schaden", "tank/heiler": "🛡✚ Tank/Heiler" };
 const NEBEN = ["Kochkunst", "Angeln", "Erste Hilfe", "Reiten", "Archäologie"];
 const nameF = (c) => `<span style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</span>`;
 function berufeZeigen() {
@@ -319,7 +320,7 @@ function reiterSetzen(r) { if (!document.getElementById("t-" + r)) return; reite
   for (const x of ["mitglieder", "berufe", "instanzen", "besten", "kalender", "statistik"]) document.getElementById("t-" + x).hidden = x !== reiter; }
 document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiterSetzen(b.dataset.r); merken(); });
 ["t-berufe", "t-besten", "t-instanzen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
-const SEITE = "2.7";
+const SEITE = "2.8";
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
 const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
 function kalender() {
