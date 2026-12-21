@@ -46,8 +46,8 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .fuss { text-align: center; color: var(--leise); font-size: 12px; padding: 0 16px 24px; }
 @media (max-width: 520px) { .ausblend2 { display: none; } td, th { padding: 7px 5px; } .zahl { min-width: 140px; } }
 .seitenleiste { display: grid; gap: 16px; align-content: start; min-width: 0; }
-.kal-liste { display: grid; gap: 8px; }
-.kal { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--linie); }
+.kal-liste { display: grid; gap: 4px; max-height: 75vh; overflow: auto; padding-right: 6px; }
+.kal { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: start; padding: 6px 0; border-bottom: 1px solid var(--linie); }
 .kal:last-child { border-bottom: 0; }
 .kal .datum { text-align: center; border: 1px solid var(--linie); border-radius: 8px; padding: 4px 0; background: rgba(255,209,0,.05); }
 .kal .datum b { display: block; font-size: 20px; color: var(--gold); line-height: 1.1; }
@@ -55,6 +55,16 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .kal .was { font-size: 15px; } .kal .wann { font-size: 12.5px; opacity: .7; margin-top: 2px; }
 .kal.heute .datum { border-color: var(--gold); box-shadow: 0 0 10px rgba(255,209,0,.35); }
 .kal.ank .was::before { content: "📢 "; }
+.kal .typ { font-style: normal; font-size: 11px; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; margin-left: 4px; vertical-align: 2px; border: 1px solid var(--linie); color: var(--leise); }
+.kal .typ.t0 { color: #ff8000; border-color: #ff800066; } .kal .typ.t1 { color: #6fa8ff; border-color: #6fa8ff66; } .kal .typ.t2 { color: #ff5a5a; border-color: #ff5a5a66; } .kal .typ.t3 { color: #8fd18f; border-color: #8fd18f66; }
+.kal .beschr { font-size: 13px; margin-top: 4px; padding: 4px 8px; border-left: 2px solid var(--linie); color: #e8dcc0; font-style: italic; }
+.kal .anm { font-size: 12.5px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; } .kal .anm .ok { color: #3fd16f; } .kal .anm .vl { color: #ffd100; } .kal .anm .nein { color: #ff6a6a; }
+.kal .anm .namen { flex-basis: 100%; color: var(--leise); font-size: 12px; }
+.kal-zw { margin: 12px 0 4px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--bronze, #c9a24a); }
+.fest { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: center; padding: 4px 0; font-size: 14px; opacity: .85; } .fest > span { text-align: center; font-size: 17px; }
+.fest small { display: block; font-size: 12px; color: var(--leise); } .fest.laeuft { opacity: 1; } .fest.laeuft small { color: #3fd16f; }
+.alt { display: grid; grid-template-columns: 82px 1fr auto; gap: 8px; font-size: 13px; padding: 3px 0; opacity: .55; border-bottom: 1px solid rgba(201,162,74,.08); }
+.alt b { font-weight: normal; } .alt i { font-style: normal; color: var(--leise); font-size: 12px; }
 .kal-leer { opacity: .65; font-style: italic; font-size: 14px; padding: 4px 0; }
 .toast-v { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--karte); border: 1px solid var(--gold); color: var(--gold); padding: 8px 16px; border-radius: 8px; z-index: 99; }
 @media (max-width: 1200px) { .haupt { grid-template-columns: minmax(0, 1fr); } .haupt > .seitenleiste { order: -1; } .seitenleiste { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } .neu-liste { max-height: 230px; } }
@@ -95,7 +105,7 @@ td.rolle { font-size: 14px; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 1.8</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 1.9</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -229,16 +239,32 @@ document.getElementById("reiter").addEventListener("click", (e) => { const b = e
   document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x === b));
   for (const r of ["mitglieder", "berufe", "instanzen", "besten", "statistik"]) document.getElementById("t-" + r).hidden = r !== reiter; });
 ["t-berufe", "t-besten", "t-instanzen"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
-const SEITE = "1.8";
+const SEITE = "1.9";
+const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
+const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
 function kalender() {
   const k = D.kalender, el = document.getElementById("kal");
-  const tn = (k && k.termine) || [];
+  const tn = (k && k.termine) || [], jetzt = Date.now() / 1000;
   document.getElementById("kalStand").textContent = k && k.stand ? "Stand " + new Date(k.stand * 1000).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : "";
-  if (!tn.length) { el.innerHTML = '<div class="kal-leer">Keine Gildentermine in den nächsten 4 Wochen.</div>'; return; }
+  const kurz = (d) => d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+  const kommend = tn.filter(e => e.art !== "f" && e.t + 3 * 3600 >= jetzt);
+  const vorbei = tn.filter(e => e.art !== "f" && e.t + 3 * 3600 < jetzt).reverse();
+  const feste = tn.filter(e => e.art === "f");
   const heute = new Date().toDateString();
-  el.innerHTML = tn.map(e => { const d = new Date(e.t * 1000);
+  let h = kommend.length ? kommend.map(e => { const d = new Date(e.t * 1000);
+    const typ = e.art === "a" ? "Ankündigung" : (KAL_TYP[e.typ] || "");
+    const zu = e.zu || [], vorl = e.vorl || [];
+    const anm = (zu.length || vorl.length) ? `<div class="anm">${zu.length ? `<span class="ok" title="${esc(zu.join(", "))}">✓ ${zu.length} bestätigt</span>` : ""}${vorl.length ? `<span class="vl" title="${esc(vorl.join(", "))}">? ${vorl.length} vorläufig</span>` : ""}${e.ab ? `<span class="nein">✗ ${e.ab}</span>` : ""}<div class="namen">${esc(zu.concat(vorl.map(n => n + " (?)")).join(", "))}</div></div>` : "";
     return `<div class="kal${d.toDateString() === heute ? " heute" : ""}${e.art === "a" ? " ank" : ""}"><div class="datum"><b>${d.getDate()}</b><span>${d.toLocaleDateString("de-DE", { month: "short" }).replace(".", "")}</span></div>
-      <div><div class="was">${esc(e.titel)}</div><div class="wann">${d.toLocaleDateString("de-DE", { weekday: "long" })}${e.art === "a" ? "" : ", " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr"}${e.von ? " · von " + esc(e.von) : ""}</div></div></div>`; }).join("");
+      <div><div class="was">${esc(e.titel)}${typ ? ` <em class="typ t${e.typ ?? "a"}">${typ}</em>` : ""}</div><div class="wann">${d.toLocaleDateString("de-DE", { weekday: "long" })}${e.art === "a" ? "" : ", " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr"}${e.von ? " · von " + esc(e.von) : ""}</div>
+      ${e.beschr ? `<div class="beschr">${esc(e.beschr)}</div>` : ""}${anm}</div></div>`; }).join("")
+    : '<div class="kal-leer">Keine Gildentermine in den nächsten 4 Wochen.</div>';
+  if (feste.length) h += `<div class="kal-zw">Feiertage im Spiel</div>` + feste.map(e => { const a = new Date(e.t * 1000), b = e.ende ? new Date(e.ende * 1000) : null;
+    const laeuft = e.t <= jetzt, std = (x) => x.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+    const zeit = laeuft ? (b ? "läuft bis " + kurz(b) : "läuft") : (b && b.toDateString() === a.toDateString() ? kurz(a) + ", " + std(a) + "–" + std(b) + " Uhr" : "ab " + kurz(a) + (b ? " bis " + kurz(b) : "")); return `<div class="fest${laeuft ? " laeuft" : ""}"><span>${FEST_ICON(e.titel)}</span><div>${esc(e.titel)}<small>${zeit}</small></div></div>`; }).join("");
+  if (vorbei.length) h += `<div class="kal-zw">Vergangene Events</div>` + vorbei.map(e => { const d = new Date(e.t * 1000), n = (e.zu || []).length;
+    return `<div class="alt" title="${esc((e.zu || []).join(", "))}"><span>${kurz(d)}</span><b>${esc(e.titel)}</b><i>${n ? n + " dabei" : ""}</i></div>`; }).join("");
+  el.innerHTML = h;
 }
 function versionPruefen() {   /* neue Seitenfassung hochgeladen → einmal selbst neu laden (am Zwischenspeicher vorbei) */
   if (!D.seite || D.seite === SEITE) return;
