@@ -25,8 +25,9 @@ th.an { color: var(--gold); } .tabelle { overflow-x: auto; } td.rasse { white-sp
 tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .lv { display: inline-block; min-width: 34px; text-align: center; border: 1px solid #5a4526; border-radius: 4px; padding: 1px 6px; color: var(--gold); }
 .rang { color: var(--leise); font-size: 13px; } .online { color: #5cff9d; } .m { color: var(--leise); }
-.neu-liste { display: grid; gap: 2px; max-height: 70vh; overflow: auto; }
-.neu { display: grid; grid-template-columns: 8px 1fr; gap: 10px; padding: 7px 2px; border-bottom: 1px solid rgba(201,162,74,.1); font-size: 14px; }
+.neu-liste { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; max-height: 70vh; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; padding-right: 6px; }
+.neu > div { min-width: 0; overflow-wrap: anywhere; }
+.neu { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 10px; padding: 7px 2px; border-bottom: 1px solid rgba(201,162,74,.1); font-size: 14px; }
 .neu i { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--gold); } .neu.l i { background: #5cff9d; } .neu.n i { background: #6fa8ff; } .neu.w i { background: #8a7a5a; } .neu.d i { background: #6fa8ff; } .neu.r i { background: #c08cff; } .neu.b i { background: #ff8000; } .neu.x i { background: #ffd100; } .neu.x div { color: #ffe27a; } .neu.p i { background: #a335ee; }
 .neu.s { background: linear-gradient(90deg, rgba(255,209,0,.14), transparent); border-left: 2px solid var(--gold); padding-left: 8px; } .neu.s i { background: var(--gold); box-shadow: 0 0 8px var(--gold); } .neu.s div { color: var(--gold); }
 .neu small { display: block; color: var(--leise); font-size: 12px; } .tag { color: var(--bronze); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin: 8px 0 2px; }
@@ -46,7 +47,7 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .fuss { text-align: center; color: var(--leise); font-size: 12px; padding: 0 16px 24px; }
 @media (max-width: 520px) { .ausblend2 { display: none; } td, th { padding: 7px 5px; } .zahl { min-width: 140px; } }
 .seitenleiste { display: grid; gap: 16px; align-content: start; min-width: 0; }
-.kal-liste { display: grid; gap: 4px; max-height: 75vh; overflow: auto; padding-right: 6px; }
+.kal-liste { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; max-height: 75vh; overflow: auto; padding-right: 6px; }
 .kal { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: start; padding: 6px 0; border-bottom: 1px solid var(--linie); }
 .kal:last-child { border-bottom: 0; }
 .kal .datum { text-align: center; border: 1px solid var(--linie); border-radius: 8px; padding: 4px 0; background: rgba(255,209,0,.05); }
@@ -55,7 +56,7 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .kal .was { font-size: 15px; } .kal .wann { font-size: 12.5px; opacity: .7; margin-top: 2px; }
 .kal.heute .datum { border-color: var(--gold); box-shadow: 0 0 10px rgba(255,209,0,.35); }
 .kal.ank .was::before { content: "📢 "; }
-.kal .typ { font-style: normal; font-size: 11px; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; margin-left: 4px; vertical-align: 2px; border: 1px solid var(--linie); color: var(--leise); }
+.kal .typ { white-space: nowrap; display: inline-block; font-style: normal; font-size: 11px; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; margin-left: 4px; vertical-align: 2px; border: 1px solid var(--linie); color: var(--leise); }
 .kal .typ.tg { color: #40c7eb; border-color: #40c7eb66; } .kal .typ.t0 { color: #ff8000; border-color: #ff800066; } .kal .typ.t1 { color: #6fa8ff; border-color: #6fa8ff66; } .kal .typ.t2 { color: #ff5a5a; border-color: #ff5a5a66; } .kal .typ.t3 { color: #8fd18f; border-color: #8fd18f66; }
 .kal .beschr { font-size: 13px; margin-top: 4px; padding: 4px 8px; border-left: 2px solid var(--linie); color: #e8dcc0; font-style: italic; }
 .kal .anm { font-size: 12.5px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; } .kal .anm .ok { color: #3fd16f; } .kal .anm .vl { color: #ffd100; } .kal .anm .nein { color: #ff6a6a; }
@@ -138,7 +139,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.9</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.1</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -320,7 +321,7 @@ function reiterSetzen(r) { if (!document.getElementById("t-" + r)) return; reite
   for (const x of ["mitglieder", "berufe", "instanzen", "besten", "kalender", "statistik"]) document.getElementById("t-" + x).hidden = x !== reiter; }
 document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiterSetzen(b.dataset.r); merken(); });
 ["t-berufe", "t-besten", "t-instanzen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
-const SEITE = "2.9";
+const SEITE = "3.1";
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
 const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
 function kalender() {
