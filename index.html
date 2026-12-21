@@ -12,7 +12,7 @@ body { margin: 0; min-height: 100vh; font-family: "Palatino Linotype", Palatino,
 .zahlen { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 18px auto 6px; max-width: 980px; }
 .zahl { min-width: 150px; padding: 10px 16px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); text-align: center; }
 .zahl b { display: block; font-weight: normal; font-size: 28px; color: var(--gold); } .zahl span { color: var(--leise); font-size: 13px; }
-.haupt { display: grid; grid-template-columns: 1fr 330px; gap: 16px; max-width: 1280px; margin: 16px auto 30px; padding: 0 16px; }
+.haupt { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; max-width: 1560px; margin: 16px auto 30px; padding: 0 16px; }
 .rahmen { min-width: 0; border: 1px solid var(--linie); border-radius: 10px; background: var(--karte); padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
 .titel { display: flex; justify-content: space-between; align-items: baseline; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; font-size: 15px; margin-bottom: 10px; }
 .titel small { letter-spacing: 0; text-transform: none; color: var(--leise); font-size: 13px; }
@@ -21,7 +21,7 @@ body { margin: 0; min-height: 100vh; font-family: "Palatino Linotype", Palatino,
 .werkzeug input { flex: 1; min-width: 160px; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th { text-align: left; color: var(--leise); font-weight: normal; font-size: 13px; padding: 6px 8px; border-bottom: 1px solid var(--linie); cursor: pointer; user-select: none; white-space: nowrap; }
-th.an { color: var(--gold); } td { padding: 7px 8px; border-bottom: 1px solid rgba(201,162,74,.1); white-space: nowrap; }
+th.an { color: var(--gold); } .tabelle { overflow-x: auto; } td.rasse { white-space: normal; min-width: 90px; max-width: 190px; font-size: 14px; line-height: 1.25; } td { padding: 7px 8px; border-bottom: 1px solid rgba(201,162,74,.1); white-space: nowrap; }
 tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .lv { display: inline-block; min-width: 34px; text-align: center; border: 1px solid #5a4526; border-radius: 4px; padding: 1px 6px; color: var(--gold); }
 .rang { color: var(--leise); font-size: 13px; } .online { color: #5cff9d; } .m { color: var(--leise); }
@@ -41,8 +41,10 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .slot small { color: var(--leise); } .q2 { color: #1eff00; } .q3 { color: #0070dd; } .q4 { color: #a335ee; } .q5 { color: #ff8000; } .q1 { color: #fff; } .q0 { color: #9d9d9d; }
 .wert { display: flex; justify-content: space-between; padding: 4px 8px; font-size: 14px; border-bottom: 1px solid rgba(201,162,74,.1); } .wert span { color: #ffd100; } 
 .beruf { margin: 6px 0; font-size: 14px; } .beruf .bal { height: 8px; background: #2a2014; border-radius: 4px; overflow: hidden; margin-top: 3px; } .beruf .bal i { display: block; height: 100%; background: linear-gradient(90deg, #8a6a2a, #ffd100); }
+.fuss .version { opacity: .6; }
 .fuss { text-align: center; color: var(--leise); font-size: 12px; padding: 0 16px 24px; }
 @media (max-width: 520px) { .ausblend2 { display: none; } td, th { padding: 7px 5px; } .zahl { min-width: 140px; } }
+@media (max-width: 1200px) { .haupt { grid-template-columns: minmax(0, 1fr); } .haupt > .rahmen:last-child { order: -1; } .neu-liste { max-height: 230px; } }
 @media (max-width: 860px) { .haupt { grid-template-columns: 1fr; } .k-inhalt { grid-template-columns: 1fr; } .ausblend { display: none; } .kopf h1 { font-size: 34px; } }
 </style></head>
 <body>
@@ -51,11 +53,11 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 <div class="haupt">
   <div class="rahmen"><div class="titel">Mitglieder <small id="anzahl"></small></div>
     <div class="werkzeug"><input id="suche" placeholder="Name suchen …"><select id="klasse"><option value="">Alle Klassen</option></select><select id="stufe"><option value="">Alle Level</option><option value="60">Level 60</option><option value="40">ab 40</option><option value="20">ab 20</option></select></div>
-    <table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rang" class="ausblend">Rang</th><th data-s="ilvl" class="ausblend2">Itemlevel</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table>
+    <div class="tabelle"><table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rang" class="ausblend">Rang</th><th data-s="ilvl" class="ausblend2">Itemlevel</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table></div>
   </div>
   <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 30 Minuten aktualisiert</div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 30 Minuten aktualisiert<br><span class="version">Gildenseite Version 1.4</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -71,7 +73,7 @@ function liste() {
   const wert = (c) => ({ name: c.name, level: c.level, klasse: c.klasse, rasse: c.rasse, rang: c.rangNr, ilvl: c.ilvl || 0, login: c.login || 0 })[sortS];
   m.sort((a, b) => { const x = wert(a), y = wert(b); const r = typeof x === "string" ? x.localeCompare(y) : x - y; return sortAb ? -r : r; });
   document.getElementById("liste").innerHTML = m.map((c) => `<tr class="z" data-id="${c.id}"><td style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</td><td><span class="lv">${c.level}</span></td>
-    <td class="ausblend">${esc(c.klasse)}</td><td class="ausblend">${esc(c.rasse)}</td><td class="rang ausblend">${esc(c.rang)}</td><td class="ausblend2">${c.ilvl ? c.ilvl.toLocaleString("de-DE") : '<span class="m">–</span>'}</td><td>${vor(c.login)}</td></tr>`).join("");
+    <td class="ausblend">${esc(c.klasse)}</td><td class="ausblend rasse">${esc(c.rasse)}</td><td class="rang ausblend">${esc(c.rang)}</td><td class="ausblend2">${c.ilvl ? c.ilvl.toLocaleString("de-DE") : '<span class="m">–</span>'}</td><td>${vor(c.login)}</td></tr>`).join("");
   document.getElementById("anzahl").textContent = `${m.length} von ${D.mitglieder.length}`;
 }
 function details(id) {
