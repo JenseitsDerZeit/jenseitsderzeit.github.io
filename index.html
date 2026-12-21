@@ -27,7 +27,7 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .rang { color: var(--leise); font-size: 13px; } .online { color: #5cff9d; } .m { color: var(--leise); }
 .neu-liste { display: grid; gap: 2px; max-height: 70vh; overflow: auto; }
 .neu { display: grid; grid-template-columns: 8px 1fr; gap: 10px; padding: 7px 2px; border-bottom: 1px solid rgba(201,162,74,.1); font-size: 14px; }
-.neu i { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--gold); } .neu.l i { background: #5cff9d; } .neu.n i { background: #6fa8ff; } .neu.w i { background: #8a7a5a; } .neu.d i { background: #6fa8ff; } .neu.r i { background: #c08cff; } .neu.b i { background: #ff8000; }
+.neu i { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--gold); } .neu.l i { background: #5cff9d; } .neu.n i { background: #6fa8ff; } .neu.w i { background: #8a7a5a; } .neu.d i { background: #6fa8ff; } .neu.r i { background: #c08cff; } .neu.b i { background: #ff8000; } .neu.x i { background: #ffd100; } .neu.x div { color: #ffe27a; } .neu.p i { background: #a335ee; }
 .neu.s { background: linear-gradient(90deg, rgba(255,209,0,.14), transparent); border-left: 2px solid var(--gold); padding-left: 8px; } .neu.s i { background: var(--gold); box-shadow: 0 0 8px var(--gold); } .neu.s div { color: var(--gold); }
 .neu small { display: block; color: var(--leise); font-size: 12px; } .tag { color: var(--bronze); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin: 8px 0 2px; }
 /* Charakter-Details */
@@ -112,7 +112,7 @@ td.rolle { font-size: 14px; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.2</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.3</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -274,7 +274,7 @@ document.getElementById("reiter").addEventListener("click", (e) => { const b = e
   document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x === b));
   for (const r of ["mitglieder", "berufe", "instanzen", "besten", "statistik"]) document.getElementById("t-" + r).hidden = r !== reiter; });
 ["t-berufe", "t-besten", "t-instanzen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
-const SEITE = "2.2";
+const SEITE = "2.3";
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
 const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
 function kalender() {
