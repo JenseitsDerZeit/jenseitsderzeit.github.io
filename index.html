@@ -56,7 +56,7 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .kal.heute .datum { border-color: var(--gold); box-shadow: 0 0 10px rgba(255,209,0,.35); }
 .kal.ank .was::before { content: "📢 "; }
 .kal .typ { font-style: normal; font-size: 11px; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; margin-left: 4px; vertical-align: 2px; border: 1px solid var(--linie); color: var(--leise); }
-.kal .typ.t0 { color: #ff8000; border-color: #ff800066; } .kal .typ.t1 { color: #6fa8ff; border-color: #6fa8ff66; } .kal .typ.t2 { color: #ff5a5a; border-color: #ff5a5a66; } .kal .typ.t3 { color: #8fd18f; border-color: #8fd18f66; }
+.kal .typ.tg { color: #40c7eb; border-color: #40c7eb66; } .kal .typ.t0 { color: #ff8000; border-color: #ff800066; } .kal .typ.t1 { color: #6fa8ff; border-color: #6fa8ff66; } .kal .typ.t2 { color: #ff5a5a; border-color: #ff5a5a66; } .kal .typ.t3 { color: #8fd18f; border-color: #8fd18f66; }
 .kal .beschr { font-size: 13px; margin-top: 4px; padding: 4px 8px; border-left: 2px solid var(--linie); color: #e8dcc0; font-style: italic; }
 .kal .anm { font-size: 12.5px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; } .kal .anm .ok { color: #3fd16f; } .kal .anm .vl { color: #ffd100; } .kal .anm .nein { color: #ff6a6a; }
 .kal .anm .namen { flex-basis: 100%; color: var(--leise); font-size: 12px; }
@@ -112,7 +112,7 @@ td.rolle { font-size: 14px; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.3</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.4</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -274,7 +274,7 @@ document.getElementById("reiter").addEventListener("click", (e) => { const b = e
   document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x === b));
   for (const r of ["mitglieder", "berufe", "instanzen", "besten", "statistik"]) document.getElementById("t-" + r).hidden = r !== reiter; });
 ["t-berufe", "t-besten", "t-instanzen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
-const SEITE = "2.3";
+const SEITE = "2.4";
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
 const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
 function kalender() {
@@ -287,11 +287,11 @@ function kalender() {
   const feste = tn.filter(e => e.art === "f");
   const heute = new Date().toDateString();
   let h = kommend.length ? kommend.map(e => { const d = new Date(e.t * 1000);
-    const typ = e.art === "a" ? "Ankündigung" : (KAL_TYP[e.typ] || "");
+    const typ = e.art === "a" ? "Ankündigung" : e.art === "g" ? "Gruppe" + (KAL_TYP[e.typ] ? " · " + KAL_TYP[e.typ] : "") : (KAL_TYP[e.typ] || "");
     const zu = e.zu || [], vorl = e.vorl || [];
     const anm = (zu.length || vorl.length) ? `<div class="anm">${zu.length ? `<span class="ok" title="${esc(zu.join(", "))}">✓ ${zu.length} bestätigt</span>` : ""}${vorl.length ? `<span class="vl" title="${esc(vorl.join(", "))}">? ${vorl.length} vorläufig</span>` : ""}${e.ab ? `<span class="nein">✗ ${e.ab}</span>` : ""}<div class="namen">${namenVerlinken(esc(zu.concat(vorl.map(n => n + " (?)")).join(", ")))}</div></div>` : "";
     return `<div class="kal${d.toDateString() === heute ? " heute" : ""}${e.art === "a" ? " ank" : ""}"><div class="datum"><b>${d.getDate()}</b><span>${d.toLocaleDateString("de-DE", { month: "short" }).replace(".", "")}</span></div>
-      <div><div class="was">${esc(e.titel)}${typ ? ` <em class="typ t${e.typ ?? "a"}">${typ}</em>` : ""}</div><div class="wann">${d.toLocaleDateString("de-DE", { weekday: "long" })}${e.art === "a" ? "" : ", " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr"}${e.von ? " · von " + namenVerlinken(esc(e.von)) : ""}</div>
+      <div><div class="was">${esc(e.titel)}${typ ? ` <em class="typ ${e.art === "g" ? "tg" : "t" + (e.typ ?? "a")}">${typ}</em>` : ""}</div><div class="wann">${d.toLocaleDateString("de-DE", { weekday: "long" })}${e.art === "a" ? "" : ", " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + (e.quelle === "ginvite" && e.ende ? "–" + new Date(e.ende * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : "") + " Uhr"}${e.von ? (e.art === "g" ? " · Anführer " : " · von ") + namenVerlinken(esc(e.von)) : ""}</div>
       ${e.beschr ? `<div class="beschr">${esc(e.beschr)}</div>` : ""}${anm}</div></div>`; }).join("")
     : '<div class="kal-leer">Keine Gildentermine in den nächsten 4 Wochen.</div>';
   if (feste.length) h += `<div class="kal-zw">Feiertage im Spiel</div>` + feste.map(e => { const a = new Date(e.t * 1000), b = e.ende ? new Date(e.ende * 1000) : null;
