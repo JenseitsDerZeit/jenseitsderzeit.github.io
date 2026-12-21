@@ -9,8 +9,8 @@ body { margin: 0; min-height: 100vh; font-family: "Palatino Linotype", Palatino,
 .kopf { text-align: center; padding: 28px 16px 10px; }
 .kopf h1 { margin: 0; font-weight: normal; font-size: 46px; color: var(--gold); letter-spacing: .02em; text-shadow: 0 0 22px rgba(255,209,0,.25); }
 .kopf .unter { color: var(--leise); margin-top: 4px; font-size: 16px; } .kopf .unter b { color: #6fa8ff; font-weight: normal; }
-.zahlen { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 18px auto 6px; max-width: 980px; }
-.zahl { min-width: 150px; padding: 10px 16px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); text-align: center; }
+.zahlen { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px auto 6px; max-width: 1320px; padding: 0 12px; }
+.zahl { min-width: 128px; flex: 0 1 150px; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); text-align: center; }
 .zahl b { display: block; font-weight: normal; font-size: 28px; color: var(--gold); } .zahl span { color: var(--leise); font-size: 13px; }
 .haupt { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; max-width: 1560px; margin: 16px auto 30px; padding: 0 16px; }
 .rahmen { min-width: 0; border: 1px solid var(--linie); border-radius: 10px; background: var(--karte); padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
@@ -112,12 +112,26 @@ td.rolle { font-size: 14px; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.4</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.6</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 let D = null, sortS = "level", sortAb = true;
+/* Ansicht merken: Reiter, Suche, Filter, Sortierung und Scrollposition – bleibt beim Neuladen erhalten */
+let merk = {}; try { merk = JSON.parse(localStorage.getItem("gilde-ansicht") || "{}") || {}; } catch (e) { merk = {}; }
+function merken() { try { localStorage.setItem("gilde-ansicht", JSON.stringify({ reiter, sortS, sortAb, y: Math.round(window.scrollY),
+  suche: document.getElementById("suche").value, klasse: document.getElementById("klasse").value, stufe: document.getElementById("stufe").value, rolle: document.getElementById("rolle").value })); } catch (e) {} }
+let scrollUhr; window.addEventListener("scroll", () => { clearTimeout(scrollUhr); scrollUhr = setTimeout(merken, 300); }, { passive: true });
+window.addEventListener("pagehide", merken);
+function innenScroll() { return [...document.querySelectorAll(".liste, .neu-liste, .kal-liste, .tabelle")].map((el) => el.scrollTop); }
+function innenScrollZurueck(w) { document.querySelectorAll(".liste, .neu-liste, .kal-liste, .tabelle").forEach((el, i) => { if (w[i]) el.scrollTop = w[i]; }); }
+let ersterStart = true;
+function ansichtWiederherstellen() {
+  if (merk.sortS) { sortS = merk.sortS; sortAb = merk.sortAb !== false; sortKopf(); }
+  for (const id of ["suche", "stufe", "rolle"]) if (merk[id] != null) document.getElementById(id).value = merk[id];
+  if (merk.reiter) reiterSetzen(merk.reiter);
+}
 const vor = (t) => { if (!t) return "–"; const s = Date.now() / 1000 - t; if (s < 900) return '<span class="online">● gerade eben</span>';
   if (s < 3600) return `vor ${Math.round(s / 60)} Min.`; if (s < 86400) return `vor ${Math.round(s / 3600)} Std.`; const d = Math.round(s / 86400); return d === 1 ? "gestern" : `vor ${d} Tagen`; };
 const tagName = (t) => { const d = new Date(t * 1000), h = new Date(); h.setHours(0, 0, 0, 0); const diff = Math.floor((h - d) / 86400000) + 1;
@@ -165,10 +179,15 @@ function details(id) {
 function zeigen() {
   document.getElementById("stand").textContent = "Stand " + new Date(D.stand * 1000).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " Uhr";
   const m = D.mitglieder, online = m.filter((c) => c.login && Date.now() / 1000 - c.login < 86400).length;
-  document.getElementById("zahlen").innerHTML = [["Mitglieder", m.length], ["Level 60", m.filter((c) => c.level === 60).length], ["Ø Level", Math.round(m.reduce((a, c) => a + c.level, 0) / m.length)], ["heute aktiv", online]]
+  const twinks = m.filter((c) => (c.rang || "").toLowerCase() === "twink").length;
+  const summe = (k) => m.reduce((a, c) => a + (typeof (c.details || {})[k] === "number" ? c.details[k] : 0), 0);
+  document.getElementById("zahlen").innerHTML = [["Spieler", m.length - twinks], ["Twinks", twinks], ["Gesamt", m.length], ["Level 60", m.filter((c) => c.level === 60).length],
+    ["Ø Level", Math.round(m.reduce((a, c) => a + c.level, 0) / m.length)], ["heute aktiv", online], ["Quests Gilde", summe("quests").toLocaleString("de-DE")], ["Gegner besiegt Gilde", summe("siege").toLocaleString("de-DE")]]
     .map(([t, w]) => `<div class="zahl"><b>${w}</b><span>${t}</span></div>`).join("");
   const kl = [...new Set(m.map((c) => c.klasse))].sort();
+  const klAlt = document.getElementById("klasse").value || (merk.klasse || "");
   document.getElementById("klasse").innerHTML = '<option value="">Alle Klassen</option>' + kl.map((k) => `<option>${esc(k)}</option>`).join("");
+  document.getElementById("klasse").value = kl.includes(klAlt) ? klAlt : "";
   let tag = "", h = "";
   for (const n of D.neuigkeiten.filter((n) => !/befördert|^⬇ /.test(n.text || ""))) { const t = tagName(n.t); if (t !== tag) { tag = t; h += `<div class="tag">${t}</div>`; }
     h += `<div class="neu ${n.art}"><i></i><div>${namenVerlinken(esc(n.text))}<small>${new Date(n.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</small></div></div>`; }
@@ -177,11 +196,11 @@ function zeigen() {
   const g = D.info || {};
   if (g.gegruendet) document.getElementById("stand").textContent += " · gegründet am " + new Date(g.gegruendet * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
 }
+function sortKopf() { document.querySelectorAll("th[data-s]").forEach((x) => { x.classList.toggle("an", x.dataset.s === sortS); x.textContent = x.textContent.replace(/ [▾▴]$/, "") + (x.dataset.s === sortS ? (sortAb ? " ▾" : " ▴") : ""); }); }
 document.querySelectorAll("th[data-s]").forEach((th) => th.onclick = () => {
   sortAb = sortS === th.dataset.s ? !sortAb : th.dataset.s !== "name"; sortS = th.dataset.s;
-  document.querySelectorAll("th").forEach((x) => { x.classList.toggle("an", x === th); x.textContent = x.textContent.replace(/ [▾▴]$/, ""); });
-  th.textContent += sortAb ? " ▾" : " ▴"; liste(); });
-["suche", "klasse", "stufe", "rolle"].forEach((id) => document.getElementById(id).addEventListener("input", liste));
+  sortKopf(); liste(); merken(); });
+["suche", "klasse", "stufe", "rolle"].forEach((id) => document.getElementById(id).addEventListener("input", () => { liste(); merken(); }));
 document.getElementById("liste").addEventListener("click", (e) => { const z = e.target.closest("tr.z"); if (z) details(z.dataset.id); });
 document.getElementById("detail").addEventListener("click", (e) => { if (e.target.id === "detail") e.target.hidden = true; });
 
@@ -270,11 +289,12 @@ function instanzenZeigen() {
     : '<div class="m">Dungeon- und Raid-Daten werden noch geladen …</div>';
 }
 let reiter = "mitglieder";
-document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiter = b.dataset.r;
-  document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x === b));
-  for (const r of ["mitglieder", "berufe", "instanzen", "besten", "statistik"]) document.getElementById("t-" + r).hidden = r !== reiter; });
+function reiterSetzen(r) { if (!document.getElementById("t-" + r)) return; reiter = r;
+  document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x.dataset.r === r));
+  for (const x of ["mitglieder", "berufe", "instanzen", "besten", "statistik"]) document.getElementById("t-" + x).hidden = x !== reiter; }
+document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiterSetzen(b.dataset.r); merken(); });
 ["t-berufe", "t-besten", "t-instanzen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
-const SEITE = "2.4";
+const SEITE = "2.6";
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
 const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
 function kalender() {
@@ -307,6 +327,13 @@ function versionPruefen() {   /* neue Seitenfassung hochgeladen → einmal selbs
   const t = document.createElement("div"); t.className = "toast-v"; t.textContent = "Neue Version " + D.seite + " – Seite lädt neu …"; document.body.appendChild(t);
   setTimeout(() => location.replace(location.pathname + "?v=" + D.seite), 2500);
 }
-async function laden() { try { D = await (await fetch("daten.json?t=" + Date.now())).json(); zeigen(); kalender(); versionPruefen(); } catch (e) { document.getElementById("stand").textContent = "Daten nicht erreichbar"; } }
+async function laden() { try { const neuD = await (await fetch("daten.json?t=" + Date.now())).json();
+    const innen = innenScroll(), y = window.scrollY;
+    D = neuD;
+    if (ersterStart) ansichtWiederherstellen();
+    zeigen(); kalender();
+    if (ersterStart) { ersterStart = false; if (merk.y) requestAnimationFrame(() => window.scrollTo(0, merk.y)); }
+    else { innenScrollZurueck(innen); window.scrollTo(0, y); }
+    versionPruefen(); } catch (e) { document.getElementById("stand").textContent = "Daten nicht erreichbar"; } }
 laden(); setInterval(laden, 5 * 60000);
 </script></body></html>
