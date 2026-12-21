@@ -46,18 +46,37 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 @media (max-width: 520px) { .ausblend2 { display: none; } td, th { padding: 7px 5px; } .zahl { min-width: 140px; } }
 @media (max-width: 1200px) { .haupt { grid-template-columns: minmax(0, 1fr); } .haupt > .rahmen:last-child { order: -1; } .neu-liste { max-height: 230px; } }
 @media (max-width: 860px) { .haupt { grid-template-columns: 1fr; } .k-inhalt { grid-template-columns: 1fr; } .ausblend { display: none; } .kopf h1 { font-size: 34px; } }
+
+.reiter { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; border-bottom: 1px solid var(--linie); }
+.reiter button { font: inherit; font-size: 15px; letter-spacing: 1px; color: var(--leise); background: none; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; padding: 7px 14px; cursor: pointer; }
+.reiter button.an { color: var(--gold); border-color: var(--linie); background: rgba(255,209,0,.05); }
+.reiter small { margin-left: auto; color: var(--leise); font-size: 13px; }
+td.rolle { font-size: 14px; }
+.karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.k { border: 1px solid var(--linie); border-radius: 8px; padding: 10px 12px; background: rgba(0,0,0,.18); }
+.k h3 { margin: 0 0 8px; font-weight: normal; font-size: 16px; color: var(--gold); display: flex; justify-content: space-between; } .k h3 small { color: var(--leise); font-size: 12px; }
+.k .zeile { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: center; padding: 4px 0; font-size: 14px; border-bottom: 1px solid rgba(201,162,74,.08); cursor: pointer; }
+.k .zeile b { font-weight: normal; color: var(--gold); } .k .zeile i { font-style: normal; color: var(--leise); text-align: center; }
+.k .zeile i.p1 { color: #ffd100; } .k .zeile i.p2 { color: #d8d8d8; } .k .zeile i.p3 { color: #cd7f32; }
+.k .liste { max-height: 330px; overflow: auto; }
+.bal2 { height: 5px; background: #2a2014; border-radius: 3px; overflow: hidden; grid-column: 2 / 4; margin-top: -2px; } .bal2 i { display: block; height: 100%; background: linear-gradient(90deg, #8a6a2a, #ffd100); }
+.sb { display: grid; grid-template-columns: 150px 1fr 36px; gap: 8px; align-items: center; font-size: 14px; padding: 3px 0; }
+.sb .bal3 { height: 14px; background: #2a2014; border-radius: 3px; overflow: hidden; } .sb .bal3 i { display: block; height: 100%; border-radius: 3px; }
+.sb b { font-weight: normal; color: var(--gold); text-align: right; }
+.zw-titel { color: var(--bronze); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin: 14px 0 6px; }
 </style></head>
 <body>
 <div class="kopf"><h1>Jenseits der Zeit</h1><div class="unter"><b id="fraktion">Allianz</b> · WoW Forever · <span id="stand">lädt …</span></div></div>
 <div class="zahlen" id="zahlen"></div>
 <div class="haupt">
-  <div class="rahmen"><div class="titel">Mitglieder <small id="anzahl"></small></div>
-    <div class="werkzeug"><input id="suche" placeholder="Name suchen …"><select id="klasse"><option value="">Alle Klassen</option></select><select id="stufe"><option value="">Alle Level</option><option value="60">Level 60</option><option value="40">ab 40</option><option value="20">ab 20</option></select></div>
-    <div class="tabelle"><table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rang" class="ausblend">Rang</th><th data-s="ilvl" class="ausblend2">Itemlevel</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table></div>
+  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="besten">Bestenlisten</button><button data-r="statistik">Statistik</button><small id="anzahl"></small></div>
+    <div id="t-mitglieder"><div class="werkzeug"><input id="suche" placeholder="Name suchen …"><select id="klasse"><option value="">Alle Klassen</option></select><select id="rolle"><option value="">Alle Rollen</option><option value="tank">Tanks</option><option value="heiler">Heiler</option><option value="dd">Schaden</option></select><select id="stufe"><option value="">Alle Level</option><option value="60">Level 60</option><option value="40">ab 40</option><option value="20">ab 20</option></select></div>
+    <div class="tabelle"><table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rolle" class="ausblend">Rolle</th><th data-s="rang" class="ausblend">Rang</th><th data-s="ilvl" class="ausblend2">Itemlevel</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table></div></div>
+    <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-statistik" hidden></div>
   </div>
   <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 30 Minuten aktualisiert<br><span class="version">Gildenseite Version 1.4</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 30 Minuten aktualisiert<br><span class="version">Gildenseite Version 1.5</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -68,12 +87,12 @@ const vor = (t) => { if (!t) return "–"; const s = Date.now() / 1000 - t; if (
 const tagName = (t) => { const d = new Date(t * 1000), h = new Date(); h.setHours(0, 0, 0, 0); const diff = Math.floor((h - d) / 86400000) + 1;
   return d >= h ? "Heute" : diff === 1 ? "Gestern" : d.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "numeric" }); };
 function liste() {
-  const q = document.getElementById("suche").value.toLowerCase(), kl = document.getElementById("klasse").value, st = Number(document.getElementById("stufe").value || 0);
-  let m = D.mitglieder.filter((c) => (!q || c.name.toLowerCase().includes(q)) && (!kl || c.klasse === kl) && (!st || (st === 60 ? c.level === 60 : c.level >= st)));
-  const wert = (c) => ({ name: c.name, level: c.level, klasse: c.klasse, rasse: c.rasse, rang: c.rangNr, ilvl: c.ilvl || 0, login: c.login || 0 })[sortS];
+  const q = document.getElementById("suche").value.toLowerCase(), kl = document.getElementById("klasse").value, st = Number(document.getElementById("stufe").value || 0), ro = document.getElementById("rolle").value;
+  let m = D.mitglieder.filter((c) => (!q || c.name.toLowerCase().includes(q)) && (!kl || c.klasse === kl) && (!st || (st === 60 ? c.level === 60 : c.level >= st)) && (!ro || (c.rolle || "").includes(ro)));
+  const wert = (c) => ({ name: c.name, level: c.level, klasse: c.klasse, rasse: c.rasse, rang: c.rangNr, rolle: c.rolle || "", ilvl: c.ilvl || 0, login: c.login || 0 })[sortS];
   m.sort((a, b) => { const x = wert(a), y = wert(b); const r = typeof x === "string" ? x.localeCompare(y) : x - y; return sortAb ? -r : r; });
   document.getElementById("liste").innerHTML = m.map((c) => `<tr class="z" data-id="${c.id}"><td style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</td><td><span class="lv">${c.level}</span></td>
-    <td class="ausblend">${esc(c.klasse)}</td><td class="ausblend rasse">${esc(c.rasse)}</td><td class="rang ausblend">${esc(c.rang)}</td><td class="ausblend2">${c.ilvl ? c.ilvl.toLocaleString("de-DE") : '<span class="m">–</span>'}</td><td>${vor(c.login)}</td></tr>`).join("");
+    <td class="ausblend">${esc(c.klasse)}</td><td class="ausblend rasse">${esc(c.rasse)}</td><td class="ausblend rolle">${ROLLE[c.rolle] || '<span class="m">–</span>'}</td><td class="rang ausblend">${esc(c.rang)}</td><td class="ausblend2">${c.ilvl ? c.ilvl.toLocaleString("de-DE") : '<span class="m">–</span>'}</td><td>${vor(c.login)}</td></tr>`).join("");
   document.getElementById("anzahl").textContent = `${m.length} von ${D.mitglieder.length}`;
 }
 function details(id) {
@@ -83,12 +102,14 @@ function details(id) {
   const werte = Object.entries(d.werte || {}).map(([k, v]) => `<div class="wert">${esc(k)}<span>${esc(v)}</span></div>`).join("");
   const berufe = (d.berufe || []).map((b) => `<div class="beruf">${esc(b.name)} <span class="m">${b.stufe} / ${b.max}</span><div class="bal"><i style="width:${Math.round(b.stufe / b.max * 100)}%"></i></div></div>`).join("") || '<div class="m">keine</div>';
   document.getElementById("karte").innerHTML = `<button class="zu" type="button">✕</button>
-    <div class="k-kopf"><h2 style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</h2><div>Level ${c.level} · ${esc(c.rasse)} · ${esc(c.klasse)} · ${esc(c.rang)} · zuletzt online ${vor(c.login).replace(/<[^>]+>/g, "")}</div></div>
+    <div class="k-kopf"><h2 style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</h2><div>Level ${c.level} · ${esc(c.rasse)} · ${esc(c.klasse)} ${c.baum ? " · " + esc(c.baum) + (ROLLE[c.rolle] ? " (" + ROLLE[c.rolle] + ")" : "") : ""} · ${esc(c.rang)} · zuletzt online ${vor(c.login).replace(/<[^>]+>/g, "")}</div></div>
     <div class="k-inhalt"><div><div class="titel">Ausrüstung <small>${c.ilvl ? "Itemlevel " + c.ilvl.toLocaleString("de-DE") : ""}</small></div>${teile}</div>
       <div><div class="bild" style="${d.bild ? `background-image:url('${esc(d.bild)}')` : ""}">${d.bild ? "" : "Noch kein Bild von Blizzard"}</div>
         <div class="titel" style="margin-top:12px">Berufe</div>${berufe}</div>
       <div><div class="titel">Werte</div>${werte || '<div class="m">–</div>'}
-        <div class="titel" style="margin-top:12px">Erfolge</div><div class="wert">Quests abgeschlossen<span>${typeof d.quests === "number" ? d.quests.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Gegner besiegt<span>${typeof d.siege === "number" ? d.siege.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Tode<span>${typeof d.tode === "number" ? d.tode.toLocaleString("de-DE") : "–"}</span></div></div></div>`;
+        <div class="titel" style="margin-top:12px">Erfolge</div><div class="wert">Quests abgeschlossen<span>${typeof d.quests === "number" ? d.quests.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Gegner besiegt<span>${typeof d.siege === "number" ? d.siege.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Tode<span>${typeof d.tode === "number" ? d.tode.toLocaleString("de-DE") : "–"}</span></div>
+        ${(() => { const z = {}; for (const [i, , n] of d.instanzen || []) z[i] = (z[i] || 0) + n; const l = Object.entries(z).sort((a, b) => b[1] - a[1]);
+          return l.length ? `<div class="titel" style="margin-top:12px">Dungeons &amp; Raids</div>` + l.map(([i, n]) => `<div class="wert">${esc(i)}${istRaid(i) ? ' <small class="m">Raid</small>' : ""}<span>${n}× Boss</span></div>`).join("") : ""; })()}</div></div>`;
   document.getElementById("detail").hidden = false;
   document.querySelector(".karte .zu").onclick = () => document.getElementById("detail").hidden = true;
 }
@@ -103,15 +124,92 @@ function zeigen() {
   for (const n of D.neuigkeiten) { const t = tagName(n.t); if (t !== tag) { tag = t; h += `<div class="tag">${t}</div>`; }
     h += `<div class="neu ${n.art}"><i></i><div>${esc(n.text)}<small>${new Date(n.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</small></div></div>`; }
   document.getElementById("neu").innerHTML = h || '<div class="m">Noch keine Neuigkeiten</div>';
-  liste();
+  liste(); berufeZeigen(); instanzenZeigen(); bestenZeigen(); statistikZeigen();
+  const g = D.info || {};
+  if (g.gegruendet) document.getElementById("stand").textContent += " · gegründet am " + new Date(g.gegruendet * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
 }
 document.querySelectorAll("th[data-s]").forEach((th) => th.onclick = () => {
   sortAb = sortS === th.dataset.s ? !sortAb : th.dataset.s !== "name"; sortS = th.dataset.s;
   document.querySelectorAll("th").forEach((x) => { x.classList.toggle("an", x === th); x.textContent = x.textContent.replace(/ [▾▴]$/, ""); });
   th.textContent += sortAb ? " ▾" : " ▴"; liste(); });
-["suche", "klasse", "stufe"].forEach((id) => document.getElementById(id).addEventListener("input", liste));
+["suche", "klasse", "stufe", "rolle"].forEach((id) => document.getElementById(id).addEventListener("input", liste));
 document.getElementById("liste").addEventListener("click", (e) => { const z = e.target.closest("tr.z"); if (z) details(z.dataset.id); });
 document.getElementById("detail").addEventListener("click", (e) => { if (e.target.id === "detail") e.target.hidden = true; });
+
+const ROLLE = { tank: "🛡 Tank", heiler: "✚ Heiler", dd: "⚔ Schaden", "tank/dd": "🛡⚔ Tank/Schaden" };
+const NEBEN = ["Kochkunst", "Angeln", "Erste Hilfe", "Reiten", "Archäologie"];
+const nameF = (c) => `<span style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</span>`;
+function berufeZeigen() {
+  const b = {};
+  for (const c of D.mitglieder) for (const x of (c.details || {}).berufe || []) (b[x.name] = b[x.name] || []).push({ c, x });
+  const namen = Object.keys(b).sort((a, z) => (NEBEN.includes(a) - NEBEN.includes(z)) || b[z].length - b[a].length);
+  const karte = (n) => { const l = b[n].sort((p, q) => q.x.stufe - p.x.stufe);
+    return `<div class="k"><h3>${esc(n)} <small>${l.length} Mitglieder · ${l.filter((e) => e.x.stufe >= 300).length}× 300</small></h3><div class="liste">${l.map((e) =>
+      `<div class="zeile" data-id="${e.c.id}"><i></i>${nameF(e.c)}<b>${e.x.stufe} / ${e.x.max}</b><div class="bal2"><i style="width:${Math.round(e.x.stufe / e.x.max * 100)}%"></i></div></div>`).join("")}</div></div>`; };
+  const haupt = namen.filter((n) => !NEBEN.includes(n)), neben = namen.filter((n) => NEBEN.includes(n));
+  document.getElementById("t-berufe").innerHTML = namen.length ? `<div class="zw-titel">Hauptberufe</div><div class="karten">${haupt.map(karte).join("")}</div>
+    <div class="zw-titel">Nebenberufe</div><div class="karten">${neben.map(karte).join("")}</div>` : '<div class="m">Berufe werden noch geladen …</div>';
+}
+const dgSiege = (c, raid) => ((c.details || {}).instanzen || []).filter((x) => istRaid(x[0]) === raid).reduce((a, x) => a + x[2], 0);
+function bestenZeigen() {
+  const m = D.mitglieder, d = (c) => c.details || {};
+  const aufstieg = (c) => { const h = c.lvHist || []; if (h.length < 2) return 0; const grenze = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+    const alt = [...h].reverse().find((x) => x[0] <= grenze) || h[0]; /* Stand vor 7 Tagen oder ältester bekannter */ return (c.level || 0) - (alt[1] || 0); };
+  const listen = [
+    ["Meiste Quests", m.filter((c) => typeof d(c).quests === "number").sort((a, b) => d(b).quests - d(a).quests), (c) => d(c).quests.toLocaleString("de-DE")],
+    ["Meiste besiegte Gegner", m.filter((c) => typeof d(c).siege === "number").sort((a, b) => d(b).siege - d(a).siege), (c) => d(c).siege.toLocaleString("de-DE")],
+    ["Wenigste Tode", m.filter((c) => typeof d(c).tode === "number" && c.level >= 30).sort((a, b) => d(a).tode - d(b).tode || b.level - a.level), (c) => `${d(c).tode} <span class="m">(Lv ${c.level})</span>`, "ab Level 30"],
+    ["Meiste Dungeon-Siege", m.filter((c) => dgSiege(c, false) > 0).sort((a, b) => dgSiege(b, false) - dgSiege(a, false)), (c) => dgSiege(c, false).toLocaleString("de-DE"), "Boss-Siege"],
+    ["Meiste Raid-Siege", m.filter((c) => dgSiege(c, true) > 0).sort((a, b) => dgSiege(b, true) - dgSiege(a, true)), (c) => dgSiege(c, true).toLocaleString("de-DE"), "Boss-Siege"],
+    ["Aufsteiger der Woche", m.filter((c) => aufstieg(c) > 0).sort((a, b) => aufstieg(b) - aufstieg(a)), (c) => `+${aufstieg(c)} <span class="m">→ ${c.level}</span>`, "Level in 7 Tagen"],
+  ];
+  document.getElementById("t-besten").innerHTML = `<div class="karten">${listen.map(([t, l, w, hinweis]) => `<div class="k"><h3>${t} <small>${hinweis || "Top 10"}</small></h3>${l.length ? l.slice(0, 10).map((c, i) =>
+    `<div class="zeile" data-id="${c.id}"><i class="p${i + 1}">${i < 3 ? "★" : i + 1}</i>${nameF(c)}<b>${w(c)}</b></div>`).join("") : '<div class="m">Noch keine Daten – füllt sich in den nächsten Tagen</div>'}</div>`).join("")}</div>`;
+}
+function statistikZeigen() {
+  const m = D.mitglieder;
+  const balken = (paare, farbe) => { const max = Math.max(1, ...paare.map((p) => p[1]));
+    return paare.map(([n, w, f]) => `<div class="sb"><span>${n}</span><div class="bal3"><i style="width:${w / max * 100}%;background:${f || farbe}"></i></div><b>${w}</b></div>`).join(""); };
+  const zaehl = (f) => { const z = {}; for (const c of m) { const k = f(c); if (k) z[k] = (z[k] || 0) + 1; } return Object.entries(z).sort((a, b) => b[1] - a[1]); };
+  const stufen = [[1, 9], [10, 19], [20, 29], [30, 39], [40, 49], [50, 59], [60, 60]].map(([a, b]) => [a === b ? `Level ${a}` : `Level ${a}–${b}`, m.filter((c) => c.level >= a && c.level <= b).length]);
+  const kId = {}; for (const c of m) kId[c.klasse] = c.klasseId;
+  document.getElementById("t-statistik").innerHTML = `<div class="karten">
+    <div class="k"><h3>Level-Verteilung <small>Ø ${Math.round(m.reduce((a, c) => a + c.level, 0) / m.length)}</small></h3>${balken(stufen, "linear-gradient(90deg,#8a6a2a,#ffd100)")}</div>
+    <div class="k"><h3>Rollen <small>ab Level 10</small></h3>${balken(zaehl((c) => ROLLE[c.rolle]), "linear-gradient(90deg,#3a6aa8,#6fa8ff)")}</div>
+    <div class="k"><h3>Klassen</h3>${balken(zaehl((c) => c.klasse).map(([k, w]) => [k, w, FARBE[kId[k]]]))}</div>
+    <div class="k"><h3>Rassen</h3>${balken(zaehl((c) => c.rasse), "linear-gradient(90deg,#5a4526,#c9a24a)")}</div></div>`;
+}
+
+const RAID = /Geschmolzene[rn]? Kern|Onyxia|Pechschwingen|Zul'Gurub|Ahn'Qiraj|Naxxramas|Smaragd|Raid/i;
+const istRaid = (n) => RAID.test(n);
+function instanzDaten() {
+  const inst = {};
+  for (const c of D.mitglieder) for (const [i, boss, n] of (c.details || {}).instanzen || []) {
+    const e = inst[i] = inst[i] || { name: i, raid: istRaid(i), bosse: {}, spieler: {}, siege: 0 };
+    const b = e.bosse[boss] = e.bosse[boss] || { name: boss, siege: 0, spieler: new Set() };
+    b.siege += n; b.spieler.add(c.id); e.spieler[c.id] = (e.spieler[c.id] || 0) + n; e.siege += n;
+  }
+  return Object.values(inst);
+}
+function instanzenZeigen() {
+  const alle = instanzDaten(), byId = Object.fromEntries(D.mitglieder.map((c) => [String(c.id), c]));
+  const karte = (e) => { const bosse = Object.values(e.bosse).sort((a, b) => b.spieler.size - a.spieler.size);
+    const top = Object.entries(e.spieler).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => byId[id] ? `${nameF(byId[id])} <span class="m">${n}×</span>` : "").join(", ");
+    return `<div class="k"><h3>${esc(e.name)} <small>${Object.keys(e.spieler).length} Mitglieder · ${e.siege.toLocaleString("de-DE")} Siege</small></h3>
+      ${bosse.map((b) => `<div class="sb"><span>${esc(b.name)}</span><div class="bal3"><i style="width:${b.spieler.size / D.mitglieder.length * 100}%;background:${e.raid ? "linear-gradient(90deg,#6a2a8a,#c08cff)" : "linear-gradient(90deg,#2a5a8a,#6fa8ff)"}"></i></div><b>${b.spieler.size}</b></div>`).join("")}
+      <div class="m" style="font-size:13px;margin-top:6px">Am häufigsten: ${top || "–"}</div></div>`; };
+  const raids = alle.filter((e) => e.raid).sort((a, b) => b.siege - a.siege), dgs = alle.filter((e) => !e.raid).sort((a, b) => b.siege - a.siege);
+  document.getElementById("t-instanzen").innerHTML = alle.length
+    ? `<div class="m" style="font-size:13px">Balken = wie viele Mitglieder den Boss schon mindestens einmal besiegt haben</div>
+       <div class="zw-titel">Raids</div>${raids.length ? `<div class="karten">${raids.map(karte).join("")}</div>` : '<div class="m">Noch kein Raid-Boss besiegt</div>'}
+       <div class="zw-titel">Dungeons</div><div class="karten">${dgs.map(karte).join("")}</div>`
+    : '<div class="m">Dungeon- und Raid-Daten werden noch geladen …</div>';
+}
+let reiter = "mitglieder";
+document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiter = b.dataset.r;
+  document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x === b));
+  for (const r of ["mitglieder", "berufe", "instanzen", "besten", "statistik"]) document.getElementById("t-" + r).hidden = r !== reiter; });
+["t-berufe", "t-besten", "t-instanzen"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
 async function laden() { try { D = await (await fetch("daten.json?t=" + Date.now())).json(); zeigen(); } catch (e) { document.getElementById("stand").textContent = "Daten nicht erreichbar"; } }
 laden(); setInterval(laden, 5 * 60000);
 </script></body></html>
