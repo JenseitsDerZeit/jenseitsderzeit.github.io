@@ -106,7 +106,7 @@ td.rolle { font-size: 14px; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.0</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.1</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -164,7 +164,7 @@ function zeigen() {
   const kl = [...new Set(m.map((c) => c.klasse))].sort();
   document.getElementById("klasse").innerHTML = '<option value="">Alle Klassen</option>' + kl.map((k) => `<option>${esc(k)}</option>`).join("");
   let tag = "", h = "";
-  for (const n of D.neuigkeiten) { const t = tagName(n.t); if (t !== tag) { tag = t; h += `<div class="tag">${t}</div>`; }
+  for (const n of D.neuigkeiten.filter((n) => !/befördert|^⬇ /.test(n.text || ""))) { const t = tagName(n.t); if (t !== tag) { tag = t; h += `<div class="tag">${t}</div>`; }
     h += `<div class="neu ${n.art}"><i></i><div>${namenVerlinken(esc(n.text))}<small>${new Date(n.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</small></div></div>`; }
   document.getElementById("neu").innerHTML = h || '<div class="m">Noch keine Neuigkeiten</div>';
   liste(); berufeZeigen(); instanzenZeigen(); bestenZeigen(); statistikZeigen();
@@ -253,7 +253,7 @@ document.getElementById("reiter").addEventListener("click", (e) => { const b = e
   document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x === b));
   for (const r of ["mitglieder", "berufe", "instanzen", "besten", "statistik"]) document.getElementById("t-" + r).hidden = r !== reiter; });
 ["t-berufe", "t-besten", "t-instanzen", "neu", "kal"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
-const SEITE = "2.0";
+const SEITE = "2.1";
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
 const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
 function kalender() {
