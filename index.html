@@ -66,6 +66,12 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .alt { display: grid; grid-template-columns: 82px 1fr auto; gap: 8px; font-size: 13px; padding: 3px 0; opacity: .55; border-bottom: 1px solid rgba(201,162,74,.08); }
 .alt b { font-weight: normal; } .alt i { font-style: normal; color: var(--leise); font-size: 12px; }
 .nl { cursor: pointer; border-bottom: 1px dotted currentColor; } .nl:hover { filter: brightness(1.3); border-bottom-style: solid; }
+.k.gesamt { grid-column: span 2; }
+.gs { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(201,162,74,.08); }
+.gs:last-child { border-bottom: 0; } .gs-i { font-size: 26px; text-align: center; }
+.gs-t { font-size: 13px; color: var(--leise); letter-spacing: .04em; } .gs b { display: block; font-weight: normal; font-size: 30px; line-height: 1.15; }
+.gs small { color: var(--leise); font-size: 12.5px; }
+@media (max-width: 760px) { .k.gesamt { grid-column: auto; } }
 .kal-leer { opacity: .65; font-style: italic; font-size: 14px; padding: 4px 0; }
 .toast-v { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--karte); border: 1px solid var(--gold); color: var(--gold); padding: 8px 16px; border-radius: 8px; z-index: 99; }
 @media (max-width: 1200px) { .haupt { grid-template-columns: minmax(0, 1fr); } .haupt > .seitenleiste { order: -1; } .seitenleiste { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } .neu-liste { max-height: 230px; } }
@@ -106,7 +112,7 @@ td.rolle { font-size: 14px; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.1</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.2</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -209,6 +215,20 @@ function bestenZeigen() {
   document.getElementById("t-besten").innerHTML = `<div class="karten">${listen.map(([t, l, w, hinweis]) => `<div class="k"><h3>${t} <small>${hinweis || "Top 10"}</small></h3>${l.length ? l.slice(0, 10).map((c, i) =>
     `<div class="zeile" data-id="${c.id}"><i class="p${i + 1}">${i < 3 ? "★" : i + 1}</i>${nameF(c)}<b>${w(c)}</b></div>`).join("") : '<div class="m">Noch keine Daten – füllt sich in den nächsten Tagen</div>'}</div>`).join("")}</div>`;
 }
+/* Erfolge der ganzen Gilde zusammengezählt (Quests, besiegte Gegner, Tode) */
+function gesamtKarte(m) {
+  const zahl = (n) => n.toLocaleString("de-DE");
+  const feld = (k) => { const mit = m.filter((c) => typeof (c.details || {})[k] === "number");
+    const summe = mit.reduce((a, c) => a + c.details[k], 0);
+    const top = mit.slice().sort((a, b) => b.details[k] - a.details[k])[0];
+    return { summe, n: mit.length, schnitt: mit.length ? Math.round(summe / mit.length) : 0, top }; };
+  const zeile = (icon, titel, k, farbe) => { const f = feld(k);
+    return `<div class="gs"><span class="gs-i">${icon}</span><div><div class="gs-t">${titel}</div><b style="color:${farbe}">${zahl(f.summe)}</b>
+      <small>Ø ${zahl(f.schnitt)} pro Mitglied</small></div></div>`; };
+  const erfasst = m.filter((c) => typeof (c.details || {}).quests === "number").length;
+  return `<div class="k gesamt"><h3>Erfolge der Gilde <small>${erfasst} von ${m.length} Mitgliedern</small></h3>
+    ${zeile("📜", "Quests abgeschlossen", "quests", "var(--gold)")}${zeile("⚔", "Gegner besiegt", "siege", "#ff8a5a")}${zeile("💀", "Tode", "tode", "#c8c8d8")}</div>`;
+}
 function statistikZeigen() {
   const m = D.mitglieder;
   const balken = (paare, farbe) => { const max = Math.max(1, ...paare.map((p) => p[1]));
@@ -220,7 +240,8 @@ function statistikZeigen() {
     <div class="k"><h3>Level-Verteilung <small>Ø ${Math.round(m.reduce((a, c) => a + c.level, 0) / m.length)}</small></h3>${balken(stufen, "linear-gradient(90deg,#8a6a2a,#ffd100)")}</div>
     <div class="k"><h3>Rollen <small>ab Level 10</small></h3>${balken(zaehl((c) => ROLLE[c.rolle]), "linear-gradient(90deg,#3a6aa8,#6fa8ff)")}</div>
     <div class="k"><h3>Klassen</h3>${balken(zaehl((c) => c.klasse).map(([k, w]) => [k, w, FARBE[kId[k]]]))}</div>
-    <div class="k"><h3>Rassen</h3>${balken(zaehl((c) => c.rasse), "linear-gradient(90deg,#5a4526,#c9a24a)")}</div></div>`;
+    <div class="k"><h3>Rassen</h3>${balken(zaehl((c) => c.rasse), "linear-gradient(90deg,#5a4526,#c9a24a)")}</div>
+    ${gesamtKarte(m)}</div>`;
 }
 
 const RAID = /Geschmolzene[rn]? Kern|Onyxia|Pechschwingen|Zul'Gurub|Ahn'Qiraj|Naxxramas|Smaragd|Raid/i;
@@ -252,8 +273,8 @@ let reiter = "mitglieder";
 document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiter = b.dataset.r;
   document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x === b));
   for (const r of ["mitglieder", "berufe", "instanzen", "besten", "statistik"]) document.getElementById("t-" + r).hidden = r !== reiter; });
-["t-berufe", "t-besten", "t-instanzen", "neu", "kal"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
-const SEITE = "2.1";
+["t-berufe", "t-besten", "t-instanzen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
+const SEITE = "2.2";
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
 const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
 function kalender() {
