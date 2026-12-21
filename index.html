@@ -138,7 +138,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.8</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 2.9</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -320,7 +320,7 @@ function reiterSetzen(r) { if (!document.getElementById("t-" + r)) return; reite
   for (const x of ["mitglieder", "berufe", "instanzen", "besten", "kalender", "statistik"]) document.getElementById("t-" + x).hidden = x !== reiter; }
 document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiterSetzen(b.dataset.r); merken(); });
 ["t-berufe", "t-besten", "t-instanzen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
-const SEITE = "2.8";
+const SEITE = "2.9";
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
 const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
 function kalender() {
@@ -328,8 +328,8 @@ function kalender() {
   const tn = (k && k.termine) || [], jetzt = Date.now() / 1000;
   document.getElementById("kalStand").textContent = k && k.stand ? "Stand " + new Date(k.stand * 1000).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : "";
   const kurz = (d) => d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
-  const kommend = tn.filter(e => e.art !== "f" && e.t + 3 * 3600 >= jetzt);
-  const vorbei = tn.filter(e => e.art !== "f" && e.t + 3 * 3600 < jetzt).reverse().slice(0, 2);
+  const kommend = tn.filter(e => e.art !== "f" && e.art !== "m" && e.t + 3 * 3600 >= jetzt);
+  const vorbei = tn.filter(e => e.art !== "f" && e.art !== "m" && e.t + 3 * 3600 < jetzt).reverse().slice(0, 2);
   const feste = tn.filter(e => e.art === "f" && (e.ende || e.t) >= jetzt && e.t <= jetzt + 14 * 86400);
   const heute = new Date().toDateString();
   let h = kommend.length ? kommend.slice(0, 1).map(e => { const d = new Date(e.t * 1000);
@@ -344,8 +344,8 @@ function kalender() {
   monatZeigen();
 }
 /* ---------- Monatskalender (wie im Ginvite-Kalender) ---------- */
-const KAL_FARBE = { 0: "#a335ee", 1: "#3c8dff", 2: "#ff5a5a", 3: "#8fd18f", 4: "#40b4a6", f: "#1eff00", g: "#40c7eb", a: "#ffd100" };
-const kalFarbe = (e) => e.art === "f" ? KAL_FARBE.f : e.art === "g" ? KAL_FARBE.g : e.art === "a" ? KAL_FARBE.a : (KAL_FARBE[e.typ] || KAL_FARBE[4]);
+const KAL_FARBE = { 0: "#a335ee", 1: "#3c8dff", 2: "#ff5a5a", 3: "#8fd18f", 4: "#40b4a6", f: "#1eff00", g: "#40c7eb", a: "#ffd100", m: "#ffd100" };
+const kalFarbe = (e) => e.art === "f" ? KAL_FARBE.f : e.art === "g" ? KAL_FARBE.g : e.art === "a" || e.art === "m" ? KAL_FARBE.m : (KAL_FARBE[e.typ] || KAL_FARBE[4]);
 const tagSchl = (d) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
 let kalMonat = null, kalTag = null;
 function kalEintraege() {   // pro Tag (yyyymmdd) alle Termine; mehrtägige Feiertage an jedem Tag
@@ -367,7 +367,7 @@ function monatZeigen() {
   if (!kalTag) kalTag = tagSchl(heute);
   const tage = kalEintraege(), j = kalMonat.getFullYear(), m = kalMonat.getMonth();
   const erster = new Date(j, m, 1), start = new Date(j, m, 1 - ((erster.getDay() + 6) % 7));
-  const uhr = (e) => e.art === "f" || e.art === "a" ? "" : new Date(e.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " ";
+  const uhr = (e) => e.art === "f" || e.art === "a" || e.art === "m" ? "" : new Date(e.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " ";
   let zellen = "";
   for (let i = 0; i < 42; i++) {
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), k = tagSchl(d), liste = tage[k] || [];
@@ -379,13 +379,13 @@ function monatZeigen() {
   const gd = new Date(Math.floor(kalTag / 10000), Math.floor(kalTag / 100) % 100 - 1, kalTag % 100);
   const tl = tage[kalTag] || [];
   const zeile = (e) => { const zu = e.zu || [], vorl = e.vorl || [];
-    const quelle = e.art === "f" ? "Weltereignis" : e.art === "g" ? "Gruppe" + (KAL_TYP[e.typ] ? " · " + KAL_TYP[e.typ] : "") : e.art === "a" ? "Ankündigung" : (KAL_TYP[e.typ] || "Termin") + (e.quelle === "ginvite" ? " · Ginvite" : " · Blizzard-Kalender");
-    const zeit = e.art === "f" ? "Ganztägig" : e.art === "a" ? "–" : new Date(e.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+    const quelle = e.art === "m" ? "WoW: Forever Roadmap" : e.art === "f" ? "Weltereignis" : e.art === "g" ? "Gruppe" + (KAL_TYP[e.typ] ? " · " + KAL_TYP[e.typ] : "") : e.art === "a" ? "Ankündigung" : (KAL_TYP[e.typ] || "Termin") + (e.quelle === "ginvite" ? " · Ginvite" : " · Blizzard-Kalender");
+    const zeit = e.art === "f" || e.art === "m" ? "Ganztägig" : e.art === "a" ? "–" : new Date(e.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
     return `<div class="tz"><b style="background:${kalFarbe(e)}"></b><div class="tz-zeit">${zeit}</div><div class="tz-was"><div class="tz-titel">${esc(e.titel)}</div>
       <div class="tz-meta">${quelle}${e.von ? " · " + namenVerlinken(esc(e.von)) : ""}${e.art === "f" && e.ende ? " · bis " + new Date(e.ende * 1000).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : ""}</div>
       ${e.beschr ? `<div class="tz-beschr">${esc(e.beschr)}</div>` : ""}${zu.length || vorl.length ? `<div class="tz-anm"><span class="ok">✓ ${zu.length}</span>${vorl.length ? ` <span class="vl">? ${vorl.length}</span>` : ""} · ${namenVerlinken(esc(zu.concat(vorl.map((n) => n + " (?)")).join(", ")))}</div>` : ""}</div></div>`; };
   el.innerHTML = `<div class="mk-kopf"><button data-m="-1">‹</button><button data-m="1">›</button><h3>${erster.toLocaleDateString("de-DE", { month: "long", year: "numeric" })}</h3><button data-m="0" class="mk-heute">Heute</button>
-      <div class="mk-leg"><span><i style="background:${KAL_FARBE[0]}"></i>Raid</span><span><i style="background:${KAL_FARBE[1]}"></i>Dungeon</span><span><i style="background:${KAL_FARBE.g}"></i>Gruppe</span><span><i style="background:${KAL_FARBE[3]}"></i>Treffen</span><span><i style="background:${KAL_FARBE[4]}"></i>Sonstiges</span><span><i style="background:${KAL_FARBE.f}"></i>Weltereignis</span></div></div>
+      <div class="mk-leg"><span><i style="background:${KAL_FARBE[0]}"></i>Raid</span><span><i style="background:${KAL_FARBE[1]}"></i>Dungeon</span><span><i style="background:${KAL_FARBE.g}"></i>Gruppe</span><span><i style="background:${KAL_FARBE[3]}"></i>Treffen</span><span><i style="background:${KAL_FARBE[4]}"></i>Sonstiges</span><span><i style="background:${KAL_FARBE.f}"></i>Weltereignis</span><span><i style="background:${KAL_FARBE.m}"></i>Roadmap</span></div></div>
     <div class="mk"><div class="mk-gitter">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((w, i) => `<div class="mk-wt${i >= 5 ? " we" : ""}">${w}</div>`).join("")}${zellen}</div>
       <div class="mk-tag"><h4>${gd.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "long" })}</h4>${tl.length ? tl.map(zeile).join("") : '<div class="kal-leer">Keine Termine an diesem Tag.</div>'}</div></div>
     <div class="mk-hinweis">Termine aus dem Blizzard-Kalender und aus Ginvite · vergangene Tage bis 2 Wochen zurück, voraus bis 4 Wochen</div>`;
