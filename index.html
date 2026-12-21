@@ -65,13 +65,16 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .reiter button.an { color: var(--gold); border-color: var(--linie); background: rgba(255,209,0,.05); }
 .reiter small { margin-left: auto; color: var(--leise); font-size: 13px; }
 td.rolle { font-size: 14px; }
-.karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+* { scrollbar-width: thin; scrollbar-color: #6b5530 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #6b5530; border-radius: 4px; } ::-webkit-scrollbar-thumb:hover { background: #8a6a2a; }
 .k { border: 1px solid var(--linie); border-radius: 8px; padding: 10px 12px; background: rgba(0,0,0,.18); }
 .k h3 { margin: 0 0 8px; font-weight: normal; font-size: 16px; color: var(--gold); display: flex; justify-content: space-between; } .k h3 small { color: var(--leise); font-size: 12px; }
-.k .zeile { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: center; padding: 4px 0; font-size: 14px; border-bottom: 1px solid rgba(201,162,74,.08); cursor: pointer; }
+.k .zeile { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 4px 0; font-size: 14px; border-bottom: 1px solid rgba(201,162,74,.08); cursor: pointer; }
 .k .zeile b { font-weight: normal; color: var(--gold); } .k .zeile i { font-style: normal; color: var(--leise); text-align: center; }
 .k .zeile i.p1 { color: #ffd100; } .k .zeile i.p2 { color: #d8d8d8; } .k .zeile i.p3 { color: #cd7f32; }
-.k .liste { max-height: 330px; overflow: auto; }
+.k .liste { max-height: 330px; overflow: auto; padding-right: 10px; scrollbar-gutter: stable; }
 .bal2 { height: 5px; background: #2a2014; border-radius: 3px; overflow: hidden; grid-column: 2 / 4; margin-top: -2px; } .bal2 i { display: block; height: 100%; background: linear-gradient(90deg, #8a6a2a, #ffd100); }
 .sb { display: grid; grid-template-columns: 150px 1fr 36px; gap: 8px; align-items: center; font-size: 14px; padding: 3px 0; }
 .sb .bal3 { height: 14px; background: #2a2014; border-radius: 3px; overflow: hidden; } .sb .bal3 i { display: block; height: 100%; border-radius: 3px; }
@@ -92,7 +95,7 @@ td.rolle { font-size: 14px; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 30 Minuten aktualisiert<br><span class="version">Gildenseite Version 1.6</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 1.8</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -226,7 +229,7 @@ document.getElementById("reiter").addEventListener("click", (e) => { const b = e
   document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x === b));
   for (const r of ["mitglieder", "berufe", "instanzen", "besten", "statistik"]) document.getElementById("t-" + r).hidden = r !== reiter; });
 ["t-berufe", "t-besten", "t-instanzen"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
-const SEITE = "1.6";
+const SEITE = "1.8";
 function kalender() {
   const k = D.kalender, el = document.getElementById("kal");
   const tn = (k && k.termine) || [];
