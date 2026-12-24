@@ -142,6 +142,14 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
 .sb { display: grid; grid-template-columns: 150px 1fr 36px; gap: 8px; align-items: center; font-size: 14px; padding: 3px 0; }
 .sb .bal3 { height: 14px; background: #2a2014; border-radius: 3px; overflow: hidden; } .sb .bal3 i { display: block; height: 100%; border-radius: 3px; }
 .sb b { font-weight: normal; color: var(--gold); text-align: right; }
+.rz-suche { margin: 4px 0 10px; }
+.rz-suche input { width: 100%; box-sizing: border-box; padding: 9px 12px; font: inherit; font-size: 15px; color: var(--text); background: rgba(0,0,0,.35); border: 1px solid var(--linie); border-radius: 6px; }
+.rz-suche input:focus { outline: none; border-color: var(--bronze); }
+#rzTreffer { margin-top: 6px; }
+.rz-zahl { color: var(--leise); font-size: 12px; margin: 4px 2px; }
+.rz-z { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 12px; padding: 6px 4px; border-bottom: 1px solid rgba(201,162,74,.1); font-size: 14px; }
+.rz-z .rz-n { color: var(--gold); } .rz-z small { color: var(--leise); margin-left: 8px; font-size: 12px; }
+.rz-wer span { cursor: pointer; } .rz-wer span:hover { filter: brightness(1.3); }
 .zw-titel { color: var(--bronze); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin: 14px 0 6px; }
 </style></head>
 <body>
@@ -160,7 +168,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.3</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.4</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -309,7 +317,22 @@ document.getElementById("detail").addEventListener("click", (e) => { if (e.targe
 const ROLLE = { tank: "🛡 Tank", heiler: "✚ Heiler", dd: "⚔ Schaden", "tank/dd": "🛡⚔ Tank/Schaden", "heiler/dd": "✚⚔ Heiler/Schaden", "tank/heiler": "🛡✚ Tank/Heiler" };
 const NEBEN = ["Kochkunst", "Angeln", "Erste Hilfe", "Reiten", "Archäologie"];
 const nameF = (c) => `<span style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</span>`;
+/* Rezeptsuche: wer kann was herstellen? Deutsche Namen (englische Namen werden mitgesucht) */
+let rzText = "";
+function rzSuchen() {
+  const box = document.getElementById("rzTreffer"); if (!box) return;
+  const q = rzText.trim().toLowerCase(); if (q.length < 2) { box.innerHTML = ""; return; }
+  const wer = {};
+  for (const c of D.mitglieder) for (const i of (c.details || {}).rz || []) (wer[i] = wer[i] || []).push(c);
+  const l = Object.entries(D.rezepte || {}).filter(([, [n, , en]]) => n.toLowerCase().includes(q) || (en || "").toLowerCase().includes(q)).sort((a, b) => a[1][0].localeCompare(b[1][0]));
+  box.innerHTML = l.length ? `<div class="rz-zahl">${l.length} Rezept${l.length === 1 ? "" : "e"}</div>` + l.slice(0, 60).map(([i, [n, b]]) => { const cs = (wer[i] || []).sort((x, y) => x.name.localeCompare(y.name, "de"));
+      return `<div class="rz-z"><div><span class="rz-n">${esc(n)}</span><small>${esc(b)}</small></div><div class="rz-wer">${cs.map((c) => `<span data-id="${c.id}" style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</span>`).join(", ")}</div></div>`; }).join("")
+    + (l.length > 60 ? `<div class="m">… und ${l.length - 60} weitere – Suche genauer eingeben</div>` : "")
+    : '<div class="m">Kein Rezept gefunden</div>';
+}
+document.getElementById("t-berufe").addEventListener("input", (e) => { if (e.target.id === "rzFeld") { rzText = e.target.value; rzSuchen(); } });
 function berufeZeigen() {
+  if (document.activeElement && document.activeElement.id === "rzFeld") return;   // nicht neu zeichnen, während getippt wird
   const b = {};
   for (const c of D.mitglieder) for (const x of (c.details || {}).berufe || []) (b[x.name] = b[x.name] || []).push({ c, x });
   const namen = Object.keys(b).sort((a, z) => (NEBEN.includes(a) - NEBEN.includes(z)) || b[z].length - b[a].length);
@@ -317,8 +340,10 @@ function berufeZeigen() {
     return `<div class="k"><h3>${esc(n)} <small>${l.length} Mitglieder · ${l.filter((e) => e.x.stufe >= 300).length}× 300</small></h3><div class="liste">${l.map((e) =>
       `<div class="zeile" data-id="${e.c.id}"><i></i>${nameF(e.c)}<b>${e.x.stufe} / ${e.x.max}</b><div class="bal2"><i style="width:${Math.round(e.x.stufe / e.x.max * 100)}%"></i></div></div>`).join("")}</div></div>`; };
   const haupt = namen.filter((n) => !NEBEN.includes(n)), neben = namen.filter((n) => NEBEN.includes(n));
-  document.getElementById("t-berufe").innerHTML = namen.length ? `<div class="zw-titel">Hauptberufe</div><div class="karten">${haupt.map(karte).join("")}</div>
+  const rzSuche = Object.keys(D.rezepte || {}).length ? `<div class="rz-suche"><input id="rzFeld" type="search" placeholder="Rezept suchen … (z. B. Verband, Elixier, Lederstiefel)" autocomplete="off" value="${esc(rzText)}"><div id="rzTreffer"></div></div>` : "";
+  document.getElementById("t-berufe").innerHTML = namen.length ? `${rzSuche}<div class="zw-titel">Hauptberufe</div><div class="karten">${haupt.map(karte).join("")}</div>
     <div class="zw-titel">Nebenberufe</div><div class="karten">${neben.map(karte).join("")}</div>` : '<div class="m">Berufe werden noch geladen …</div>';
+  rzSuchen();
 }
 const dgSiege = (c, raid) => ((c.details || {}).instanzen || []).filter((x) => istRaid(x[0]) === raid).reduce((a, x) => a + x[2], 0);
 function bestenZeigen() {
