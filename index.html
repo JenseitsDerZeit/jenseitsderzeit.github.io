@@ -150,16 +150,36 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
 .rz-z { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 12px; padding: 6px 4px; border-bottom: 1px solid rgba(201,162,74,.1); font-size: 14px; }
 .rz-z .rz-n { color: var(--gold); } .rz-z small { color: var(--leise); margin-left: 8px; font-size: 12px; }
 .rz-wer span { cursor: pointer; } .rz-wer span:hover { filter: brightness(1.3); }
+#t-zusammen > .k { margin-bottom: 14px; }
+.gf-wahl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.gf-wahl select, .gf-wahl input[type=number] { font: inherit; font-size: 14px; color: var(--text); background: rgba(0,0,0,.35); border: 1px solid var(--linie); border-radius: 6px; padding: 6px 10px; }
+.gf-wahl input[type=number] { width: 140px; } .gf-tw { color: var(--leise); font-size: 14px; }
+.gf-spalten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.gf-sp h4 { margin: 0 0 6px; font-weight: normal; color: var(--bronze); font-size: 14px; letter-spacing: 1px; } .gf-sp h4 small { color: var(--leise); }
+.gf-z { padding: 4px 0; border-bottom: 1px solid rgba(201,162,74,.08); cursor: pointer; font-size: 14px; } .gf-z small { display: block; color: var(--leise); font-size: 12px; }
+.dw-z { display: grid; grid-template-columns: minmax(160px, 1.3fr) 110px 1.4fr auto; gap: 10px; align-items: center; padding: 6px 4px; border-bottom: 1px solid rgba(201,162,74,.08); cursor: pointer; font-size: 14px; }
+.dw-z:hover, .dw-z.auf { background: rgba(201,162,74,.07); } .dw-n { color: var(--text); } .dw-l { color: var(--gold); font-size: 13px; } .dw-b b { color: var(--gold); font-weight: normal; } .dw-w { font-size: 12px; }
+.dw-namen { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 6px 10px 10px; font-size: 14px; } .dw-namen span { cursor: pointer; }
+.rb-ruf .wert span { color: var(--leise); }
+@media (max-width: 700px) { .gf-spalten { grid-template-columns: 1fr; } .dw-z { grid-template-columns: 1fr auto; } .dw-w, .dw-l { display: none; } }
+.lk-hin { text-transform: none; letter-spacing: 0; color: var(--leise); font-size: 12px; margin-left: 8px; }
+.lk-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.lk { padding: 8px 10px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); cursor: pointer; }
+.lk:hover, .lk.auf { border-color: var(--bronze); }
+.lk-k { font-size: 14px; margin-bottom: 6px; } .lk-k small { display: block; margin-top: 1px; }
+.lk-k small { color: var(--leise); font-size: 12px; } .lk-k b { font-weight: normal; color: #e8a060; }
+.lk-liste { margin-top: 10px; } .lk-liste input { width: 100%; box-sizing: border-box; padding: 7px 10px; margin: 4px 0 8px; font: inherit; font-size: 14px; color: var(--text); background: rgba(0,0,0,.35); border: 1px solid var(--linie); border-radius: 6px; }
+.lk-namen { columns: 3 220px; column-gap: 18px; font-size: 14px; } .lk-namen span { display: block; padding: 2px 0; color: var(--text); break-inside: avoid; }
 .zw-titel { color: var(--bronze); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin: 14px 0 6px; }
 </style></head>
 <body>
 <div class="kopf"><h1>Jenseits der Zeit</h1><div class="unter"><b id="fraktion">Allianz</b> · WoW Forever · <span id="stand">lädt …</span></div></div>
 <div class="zahlen" id="zahlen"></div>
 <div class="haupt">
-  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="besten">Bestenlisten</button><button data-r="kalender">Kalender</button><button data-r="statistik">Statistik</button><small id="anzahl"></small></div>
+  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="zusammen">Gruppen &amp; Raids</button><button data-r="besten">Bestenlisten</button><button data-r="kalender">Kalender</button><button data-r="statistik">Statistik</button><small id="anzahl"></small></div>
     <div id="t-mitglieder"><div class="werkzeug"><input id="suche" placeholder="Name suchen …"><select id="klasse"><option value="">Alle Klassen</option></select><select id="rolle"><option value="">Alle Rollen</option><option value="tank">Tanks</option><option value="heiler">Heiler</option><option value="dd">Schaden</option></select><select id="stufe"><option value="">Alle Level</option><option value="60">Level 60</option><option value="40">ab 40</option><option value="20">ab 20</option></select></div>
     <div class="tabelle"><table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rolle" class="ausblend">Rolle</th><th data-s="rang" class="ausblend">Rang</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table></div></div>
-    <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div>
+    <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div><div id="t-zusammen" hidden></div>
   </div>
   <div class="seitenleiste">
     <div class="rahmen"><div class="titel">Gildenkalender <small id="kalStand"></small></div>
@@ -168,7 +188,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.4</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.5</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -302,7 +322,7 @@ function zeigen() {
   for (const n of D.neuigkeiten.filter((n) => !/befördert|^⬇ /.test(n.text || ""))) { const t = tagName(n.t); if (t !== tag) { tag = t; h += `<div class="tag">${t}</div>`; }
     h += `<div class="neu ${n.art}"><i></i><div>${namenVerlinken(esc(n.text))}<small>${new Date(n.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</small></div></div>`; }
   document.getElementById("neu").innerHTML = h || '<div class="m">Noch keine Neuigkeiten</div>';
-  liste(); berufeZeigen(); instanzenZeigen(); bestenZeigen(); statistikZeigen();
+  liste(); berufeZeigen(); instanzenZeigen(); zusammenZeigen(); bestenZeigen(); statistikZeigen();
   const g = D.info || {};
   if (g.gegruendet) document.getElementById("stand").textContent += " · gegründet am " + new Date(g.gegruendet * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
 }
@@ -331,8 +351,25 @@ function rzSuchen() {
     : '<div class="m">Kein Rezept gefunden</div>';
 }
 document.getElementById("t-berufe").addEventListener("input", (e) => { if (e.target.id === "rzFeld") { rzText = e.target.value; rzSuchen(); } });
+/* Rezept-Lücken: welche Rezepte kann noch niemand in der Gilde? (Antippen klappt die Liste auf) */
+let lkOffen = "", lkSuche = "";
+function lueckenHtml() {
+  const l = Object.entries(D.luecken || {}).filter(([, x]) => x.gesamt).sort((a, b) => a[0].localeCompare(b[0], "de"));
+  if (!l.length) return "";
+  return `<div class="zw-titel">Rezept-Lücken <span class="lk-hin">Rezepte, die noch niemand in der Gilde kann – antippen für die Liste</span></div><div class="lk-raster">${l.map(([b, x]) => {
+    const kann = x.gesamt - x.fehlt.length, pz = Math.round(kann / x.gesamt * 100);
+    return `<div class="lk${lkOffen === b ? " auf" : ""}" data-lk="${esc(b)}"><div class="lk-k"><span>${esc(b)}</span><small>${kann} von ${x.gesamt} bekannt · <b>${x.fehlt.length} fehlen</b></small></div><div class="bal2"><i style="width:${pz}%"></i></div></div>`; }).join("")}</div>
+    ${lkOffen && (D.luecken || {})[lkOffen] ? (() => { const f = D.luecken[lkOffen].fehlt.filter((n) => !lkSuche || n.toLowerCase().includes(lkSuche.toLowerCase()));
+      return `<div class="k lk-liste"><h3>${esc(lkOffen)} <small>${D.luecken[lkOffen].fehlt.length} Rezepte fehlen der Gilde noch</small></h3>
+        <input id="lkFeld" type="search" placeholder="In der Liste suchen …" value="${esc(lkSuche)}" autocomplete="off"><div class="lk-namen">${f.map((n) => `<span>${esc(n)}</span>`).join("") || '<span class="m">nichts gefunden</span>'}</div></div>`; })() : ""}`;
+}
+document.getElementById("t-berufe").addEventListener("click", (e) => { const k = e.target.closest("[data-lk]"); if (!k) return;
+  lkOffen = lkOffen === k.dataset.lk ? "" : k.dataset.lk; lkSuche = ""; berufeZeigen(); });
+document.getElementById("t-berufe").addEventListener("input", (e) => { if (e.target.id !== "lkFeld") return; lkSuche = e.target.value;
+  const f = D.luecken[lkOffen].fehlt.filter((n) => n.toLowerCase().includes(lkSuche.toLowerCase()));
+  e.target.nextElementSibling.innerHTML = f.map((n) => `<span>${esc(n)}</span>`).join("") || '<span class="m">nichts gefunden</span>'; });
 function berufeZeigen() {
-  if (document.activeElement && document.activeElement.id === "rzFeld") return;   // nicht neu zeichnen, während getippt wird
+  if (document.activeElement && ["rzFeld", "lkFeld"].includes(document.activeElement.id)) return;   // nicht neu zeichnen, während getippt wird
   const b = {};
   for (const c of D.mitglieder) for (const x of (c.details || {}).berufe || []) (b[x.name] = b[x.name] || []).push({ c, x });
   const namen = Object.keys(b).sort((a, z) => (NEBEN.includes(a) - NEBEN.includes(z)) || b[z].length - b[a].length);
@@ -342,7 +379,7 @@ function berufeZeigen() {
   const haupt = namen.filter((n) => !NEBEN.includes(n)), neben = namen.filter((n) => NEBEN.includes(n));
   const rzSuche = Object.keys(D.rezepte || {}).length ? `<div class="rz-suche"><input id="rzFeld" type="search" placeholder="Rezept suchen … (z. B. Verband, Elixier, Lederstiefel)" autocomplete="off" value="${esc(rzText)}"><div id="rzTreffer"></div></div>` : "";
   document.getElementById("t-berufe").innerHTML = namen.length ? `${rzSuche}<div class="zw-titel">Hauptberufe</div><div class="karten">${haupt.map(karte).join("")}</div>
-    <div class="zw-titel">Nebenberufe</div><div class="karten">${neben.map(karte).join("")}</div>` : '<div class="m">Berufe werden noch geladen …</div>';
+    <div class="zw-titel">Nebenberufe</div><div class="karten">${neben.map(karte).join("")}</div>${lueckenHtml()}` : '<div class="m">Berufe werden noch geladen …</div>';
   rzSuchen();
 }
 const dgSiege = (c, raid) => ((c.details || {}).instanzen || []).filter((x) => istRaid(x[0]) === raid).reduce((a, x) => a + x[2], 0);
@@ -415,13 +452,78 @@ function instanzenZeigen() {
        <div class="zw-titel">Dungeons</div><div class="karten">${dgs.map(karte).join("")}</div>`
     : '<div class="m">Dungeon- und Raid-Daten werden noch geladen …</div>';
 }
+/* ---------- Reiter „Gruppen & Raids“: Gruppenfinder, Dungeon-Wegweiser, Raid-Bereitschaft ---------- */
+// Empfohlene Level (klassische Werte); Dungeons, die es nur in Forever gibt, stehen ohne Level da, bis wir sie kennen
+const DG_LEVEL = [[/todesminen/i, 17, 26], [/wehklagens/i, 17, 24], [/schattenfang/i, 22, 30], [/verlies/i, 24, 32], [/tiefschwarze/i, 24, 32],
+  [/gnomeregan/i, 29, 38], [/kral/i, 29, 38], [/kloster/i, 34, 45], [/hügel/i, 37, 46], [/uldaman/i, 41, 51], [/zul'?farrak/i, 44, 54],
+  [/maraudon/i, 46, 55], [/versunkene/i, 50, 56], [/tiefen des schwarzfels/i, 52, 60], [/schwarzfelsspitze/i, 55, 60], [/düsterbruch/i, 55, 60],
+  [/stratholme/i, 58, 60], [/scholomance/i, 58, 60]];
+const dgLevel = (n) => { const t = DG_LEVEL.find(([r]) => r.test(n)); return t ? [t[1], t[2]] : null; };
+const ROLLEN3 = [["tank", "🛡 Tanks"], ["heiler", "✚ Heiler"], ["dd", "⚔ Schaden"]];
+const hatRolle = (c, r) => (c.rolle || "").split("/").includes(r);
+const istTwink = (c) => c.twink ?? (c.rang || "").toLowerCase() === "twink";
+let gf = { art: "level", level: "", dungeon: "", tage: "7", twinks: false }, dgOffen = "";
+try { Object.assign(gf, JSON.parse(localStorage.getItem("gilde-gf") || "{}")); } catch (e) {}
+function gfMitglieder() {
+  const jetzt = Date.now() / 1000, grenze = jetzt - (+gf.tage || 7) * 86400;
+  let von = 0, bis = 0;
+  if (gf.art === "level" && +gf.level) { von = +gf.level - 3; bis = +gf.level + 3; }
+  if (gf.art === "dungeon" && gf.dungeon) { const l = dgLevel(gf.dungeon); if (l) [von, bis] = l; }
+  if (!von) return null;
+  return D.mitglieder.filter((c) => c.level >= von && c.level <= bis && (c.login || 0) >= grenze && (gf.twinks || !istTwink(c)));
+}
+function zusammenZeigen() {
+  const box = document.getElementById("t-zusammen"); if (!box || !D) return;
+  if (box.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;   // nicht beim Tippen neu zeichnen
+  const alleDg = [...new Set(D.mitglieder.flatMap((c) => ((c.details || {}).instanzen || []).map((x) => x[0])).concat([]))].filter((n) => !istRaid(n));
+  const dgListe = [...new Set([...alleDg])].sort((a, b) => ((dgLevel(a) || [99])[0] - (dgLevel(b) || [99])[0]) || a.localeCompare(b, "de"));
+  // 1) Gruppenfinder
+  const tr = gfMitglieder();
+  const spalte = (r, titel) => { const l = (tr || []).filter((c) => hatRolle(c, r)).sort((a, b) => (b.login || 0) - (a.login || 0));
+    return `<div class="gf-sp"><h4>${titel} <small>${l.length}</small></h4>${l.map((c) => `<div class="gf-z" data-id="${c.id}">${nameF(c)}<small>Lv ${c.level} · ${vor(c.login).replace(/<[^>]+>/g, "")}</small></div>`).join("") || '<div class="m">niemand</div>'}</div>`; };
+  const gfHtml = `<div class="k gf"><h3>Gruppenfinder <small>Wer passt gerade zusammen?</small></h3>
+    <div class="gf-wahl"><select id="gfArt"><option value="level"${gf.art === "level" ? " selected" : ""}>nach Level</option><option value="dungeon"${gf.art === "dungeon" ? " selected" : ""}>nach Dungeon</option></select>
+      ${gf.art === "level" ? `<input id="gfLevel" type="number" min="1" max="60" placeholder="Level, z. B. 34" value="${esc(gf.level)}"><span class="m">± 3 Level</span>`
+        : `<select id="gfDungeon"><option value="">Dungeon wählen …</option>${dgListe.filter(dgLevel).map((n) => `<option${n === gf.dungeon ? " selected" : ""} value="${esc(n)}">${esc(n)} (${dgLevel(n).join("–")})</option>`).join("")}</select>`}
+      <select id="gfTage">${[["1", "heute online"], ["3", "letzte 3 Tage"], ["7", "letzte 7 Tage"], ["14", "letzte 14 Tage"]].map(([v, t]) => `<option value="${v}"${gf.tage === v ? " selected" : ""}>${t}</option>`).join("")}</select>
+      <label class="gf-tw"><input id="gfTwinks" type="checkbox"${gf.twinks ? " checked" : ""}> Twinks</label></div>
+    ${tr ? `<div class="gf-spalten">${ROLLEN3.map(([r, t]) => spalte(r, t)).join("")}</div>` : '<div class="m" style="margin-top:8px">Level eingeben oder Dungeon wählen.</div>'}</div>`;
+  // 2) Dungeon-Wegweiser
+  const dgZeile = (n) => { const l = dgLevel(n);
+    const offen = l ? D.mitglieder.filter((c) => c.level >= l[0] && c.level <= l[1] && !istTwink(c) && !((c.details || {}).instanzen || []).some((x) => x[0] === n)) : [];
+    const warSchon = D.mitglieder.filter((c) => ((c.details || {}).instanzen || []).some((x) => x[0] === n)).length;
+    return `<div class="dw-z${dgOffen === n ? " auf" : ""}" data-dg="${esc(n)}"><span class="dw-n">${esc(n)}</span><span class="dw-l">${l ? `Level ${l[0]}–${l[1]}` : '<span class="m">Level noch offen</span>'}</span>
+      <span class="dw-b">${l ? (offen.length ? `<b>${offen.length}</b> brauchen ihn noch` : '<span class="m">alle im Level-Bereich waren schon drin</span>') : ""}</span><span class="m dw-w">${warSchon} waren schon drin</span></div>
+      ${dgOffen === n && offen.length ? `<div class="dw-namen">${offen.sort((a, b) => b.level - a.level).map((c) => `<span data-id="${c.id}">${nameF(c)} <small class="m">${c.level}</small></span>`).join("")}</div>` : ""}`; };
+  const dwHtml = `<div class="k dw"><h3>Dungeon-Wegweiser <small>Antippen zeigt, wer ihn noch braucht (ohne Twinks)</small></h3>${dgListe.map(dgZeile).join("") || '<div class="m">Noch keine Dungeon-Daten</div>'}</div>`;
+  // 3) Raid-Bereitschaft
+  const s60 = D.mitglieder.filter((c) => c.level === 60);
+  const raids = [...new Set(D.mitglieder.flatMap((c) => ((c.details || {}).instanzen || []).map((x) => x[0])))].filter(istRaid).sort();
+  const rufNamen = [...new Set(s60.flatMap((c) => Object.keys((c.details || {}).rufRaid || {})))].sort();
+  const rbSpalte = (r, t) => { const l = s60.filter((c) => hatRolle(c, r)).sort((a, b) => a.name.localeCompare(b.name, "de"));
+    return `<div class="gf-sp"><h4>${t} <small>${l.length}</small></h4>${l.map((c) => { const d = c.details || {};
+      const raidBosse = raids.map((n) => [n, new Set((d.instanzen || []).filter((x) => x[0] === n).map((x) => x[1])).size]).filter(([, k]) => k);
+      const ruf = Object.entries(d.rufRaid || {}).map(([f, st]) => `${f}: ${st}`).join(" · ");
+      return `<div class="gf-z" data-id="${c.id}" title="${esc(ruf)}">${nameF(c)}${istTwink(c) ? ' <small class="m">Twink</small>' : ""}<small>${raidBosse.length ? raidBosse.map(([n, k]) => `${esc(n.replace(/^(Der|Die|Das) /, ""))}: ${k} Boss${k === 1 ? "" : "e"}`).join(" · ") : "noch kein Raid"}${c.ilvl ? " · Itemlevel " + c.ilvl : ""}</small></div>`; }).join("") || '<div class="m">niemand</div>'}</div>`; };
+  const rufTabelle = rufNamen.length ? `<div class="zw-titel">Raid-Ruf der 60er</div><div class="rb-ruf">${rufNamen.map((f) => { const z = {}; for (const c of s60) { const st = ((c.details || {}).rufRaid || {})[f]; if (st) z[st] = (z[st] || 0) + 1; }
+      return `<div class="wert">${esc(f)}<span>${Object.entries(z).map(([st, n]) => `${n}× ${esc(st)}`).join(" · ")}</span></div>`; }).join("")}</div>` : "";
+  const rbHtml = `<div class="k rb"><h3>Raid-Bereitschaft <small>${s60.length} Charaktere auf Level 60</small></h3><div class="gf-spalten">${ROLLEN3.map(([r, t]) => rbSpalte(r, t)).join("")}</div>${rufTabelle}</div>`;
+  box.innerHTML = gfHtml + dwHtml + rbHtml;
+}
+document.getElementById("t-zusammen").addEventListener("change", (e) => { const t = e.target;
+  if (t.id === "gfArt") gf.art = t.value; else if (t.id === "gfDungeon") gf.dungeon = t.value; else if (t.id === "gfTage") gf.tage = t.value; else if (t.id === "gfTwinks") gf.twinks = t.checked; else return;
+  try { localStorage.setItem("gilde-gf", JSON.stringify(gf)); } catch (x) {} zusammenZeigen(); });
+document.getElementById("t-zusammen").addEventListener("input", (e) => { if (e.target.id !== "gfLevel") return; gf.level = e.target.value;
+  try { localStorage.setItem("gilde-gf", JSON.stringify(gf)); } catch (x) {}
+  const pos = e.target.selectionStart; e.target.blur(); zusammenZeigen(); const n = document.getElementById("gfLevel"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } });
+document.getElementById("t-zusammen").addEventListener("click", (e) => { const z = e.target.closest("[data-dg]"); if (!z || e.target.closest("[data-id]")) return; dgOffen = dgOffen === z.dataset.dg ? "" : z.dataset.dg; zusammenZeigen(); });
 let reiter = "mitglieder";
 function reiterSetzen(r) { if (!document.getElementById("t-" + r)) return; reiter = r;
   document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x.dataset.r === r));
-  for (const x of ["mitglieder", "berufe", "instanzen", "besten", "kalender", "statistik"]) document.getElementById("t-" + x).hidden = x !== reiter; }
+  for (const x of ["mitglieder", "berufe", "instanzen", "zusammen", "besten", "kalender", "statistik"]) document.getElementById("t-" + x).hidden = x !== reiter; }
 document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiterSetzen(b.dataset.r); merken(); });
-["t-berufe", "t-besten", "t-instanzen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
-const SEITE = "3.1";
+["t-berufe", "t-besten", "t-instanzen", "t-zusammen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
+const SEITE = ((document.querySelector(".fuss .version") || {}).textContent || "").replace(/^.*Version\s*/, "").trim();   // aus der Fußzeile, damit sie nie auseinanderlaufen
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
 const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
 function kalender() {
