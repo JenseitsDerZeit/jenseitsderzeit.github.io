@@ -64,7 +64,7 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .slot small { color: var(--leise); } .q2 { color: #1eff00; } .q3 { color: #0070dd; } .q4 { color: #a335ee; } .q5 { color: #ff8000; } .q1 { color: #fff; } .q0 { color: #9d9d9d; }
 .wert { display: flex; justify-content: space-between; padding: 4px 8px; font-size: 14px; border-bottom: 1px solid rgba(201,162,74,.1); } .wert span { color: #ffd100; } 
 .beruf { margin: 6px 0; font-size: 14px; } .beruf .bal { height: 8px; background: #2a2014; border-radius: 4px; overflow: hidden; margin-top: 3px; } .beruf .bal i { display: block; height: 100%; background: linear-gradient(90deg, #8a6a2a, #ffd100); }
-.fuss .version, .fuss #stand { opacity: .6; }
+.fuss .version, .fuss #stand, .fuss #zaehler { opacity: .6; }
 .fuss { text-align: center; color: var(--leise); font-size: 12px; padding: 0 16px 24px; }
 @media (max-width: 520px) { .ausblend2 { display: none; } td, th { padding: 7px 5px; } .zahl { min-width: 140px; } }
 .seitenleiste { display: grid; gap: 16px; align-content: start; min-width: 0; }
@@ -226,7 +226,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.9</span> · <span id="stand">lädt …</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.11</span> · <span id="stand">lädt …</span><span id="zaehler"></span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -378,6 +378,7 @@ function namenVerlinken(html) {
     return c ? `<span class="nl" data-id="${c.id}" style="color:${FARBE[c.klasseId] || "inherit"}">${n}</span>` : n; });
 }
 function details(id) {
+  besuch("karte", { c: id });
   const c = D.mitglieder.find((x) => String(x.id) === String(id)); if (!c) return;
   const d = c.details || {};
   const alle = (d.ausruestung || []).map((t, i) => ({ ...t, i, slot: t.slot || SLOT_AUS_NAME[t.platz] || "" }));
@@ -648,7 +649,7 @@ function statistikZeigen() {
     ${gesamtKarte(m)}</div>`;
 }
 
-const RAID = /Geschmolzene[rn]? Kern|Onyxia|Pechschwingen|Zul'Gurub|Ahn'Qiraj|Naxxramas|Smaragd|Raid/i;
+const RAID = /Geschmolzene[rn]? Kern|Onyxia|Pechschwingen|Zul'Gurub|Ahn'Qiraj|Naxxramas|Smaragd|Hyjal|Hügelgrab|Grabhügel|Barrow|Raid/i;
 const istRaid = (n) => RAID.test(n);
 function instanzDaten() {
   const inst = {};
@@ -675,9 +676,13 @@ function instanzenZeigen() {
 }
 /* ---------- Reiter „Gruppen & Raids“: Gruppenfinder, Dungeon-Wegweiser, Raid-Bereitschaft ---------- */
 // Empfohlene Level (klassische Werte); Dungeons, die es nur in Forever gibt, stehen ohne Level da, bis wir sie kennen
-const DG_LEVEL = [[/todesminen/i, 17, 26], [/wehklagens/i, 17, 24], [/schattenfang/i, 22, 30], [/verlies/i, 24, 32], [/tiefschwarze/i, 24, 32],
-  [/gnomeregan/i, 29, 38], [/kral/i, 29, 38], [/kloster/i, 34, 45], [/hügel/i, 37, 46], [/uldaman/i, 41, 51], [/zul'?farrak/i, 44, 54],
-  [/maraudon/i, 46, 55], [/versunkene/i, 50, 56], [/tiefen des schwarzfels/i, 52, 60], [/schwarzfelsspitze/i, 55, 60], [/düsterbruch/i, 55, 60],
+const DG_LEVEL = [   // Level-Bereiche laut Blizzard (Forever-Übersicht); neue Forever-Dungeons zuerst, damit z. B. „Versunkene Stadt“ nicht als Tempel gilt
+  [/thanen|thanes/i, 13, 18], [/lordaeron/i, 15, 20], [/ausgrabung|excavation/i, 24, 29], [/dalaran/i, 28, 33],
+  [/ertrunkene|versunkene stadt|drowned/i, 35, 40], [/krol.?dok/i, 40, 45], [/alcaz/i, 48, 53], [/schwarzschlund|blackmaw/i, 55, 60],
+  [/terrasse|shaper/i, 58, 60], [/scharlachrot/i, 28, 45],
+  [/todesminen/i, 17, 26], [/wehklagens/i, 17, 24], [/schattenfang/i, 22, 30], [/verlies/i, 24, 32], [/tiefschwarze/i, 24, 32],
+  [/gnomeregan/i, 29, 38], [/kral/i, 29, 38], [/hügel/i, 37, 46], [/uldaman/i, 41, 51], [/zul'?farrak/i, 44, 54],
+  [/maraudon/i, 46, 55], [/versunkene/i, 50, 56], [/schwarzfelstiefen|tiefen des schwarzfels/i, 52, 60], [/schwarzfelsspitze/i, 55, 60], [/düsterbruch/i, 55, 60],
   [/stratholme/i, 58, 60], [/scholomance/i, 58, 60]];
 const dgLevel = (n) => { const t = DG_LEVEL.find(([r]) => r.test(n)); return t ? [t[1], t[2]] : null; };
 const ROLLEN3 = [["tank", "🛡 Tanks"], ["heiler", "✚ Heiler"], ["dd", "⚔ Schaden"]];
@@ -778,7 +783,7 @@ function reiterSetzen(r) { if (!document.getElementById("t-" + r)) return; reite
   document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x.dataset.r === r));
   for (const x of ["mitglieder", "berufe", "instanzen", "zusammen", "besten", "kalender", "statistik", "gilde"]) document.getElementById("t-" + x).hidden = x !== reiter;
   if (r === "gilde") gildeZeigen(); }
-document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiterSetzen(b.dataset.r); merken(); });
+document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiterSetzen(b.dataset.r); merken(); besuch("reiter", { r: b.dataset.r }); });
 ["t-berufe", "t-besten", "t-instanzen", "t-zusammen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
 const SEITE = ((document.querySelector(".fuss .version") || {}).textContent || "").replace(/^.*Version\s*/, "").trim();   // aus der Fußzeile, damit sie nie auseinanderlaufen
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
@@ -870,5 +875,19 @@ async function laden() { try { const neuD = await (await fetch("daten.json?t=" +
     if (ersterStart) { ersterStart = false; if (merk.y) requestAnimationFrame(() => window.scrollTo(0, merk.y)); }
     else { innenScrollZurueck(innen); window.scrollTo(0, y); }
     versionPruefen(); } catch (e) { document.getElementById("stand").textContent = "Daten nicht erreichbar"; } }
+/* Besucherzähler: zufällige Geräte-Nummer im Browser, keine IP, keine Namen, keine fremden Cookies – gezählt wird auf Leroys Pi */
+const ZAEHL_API = "https://pihole.tail667b26.ts.net/";
+const GERAET = (() => { try { let v = localStorage.getItem("gilde-geraet");
+  if (!/^[0-9a-f]{16}$/.test(v || "")) { v = [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join(""); localStorage.setItem("gilde-geraet", v); }
+  return v; } catch (e) { return [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join(""); } })();
+function besuch(art, mehr) {
+  try { fetch(ZAEHL_API + "gilde-besuch?" + new URLSearchParams({ v: GERAET, a: art, m: matchMedia("(pointer: coarse)").matches ? "1" : "0", ...(mehr || {}) }), { mode: "no-cors", keepalive: true }).catch(() => {}); } catch (e) {}
+}
+async function zaehlerZeigen() {
+  try { const z = await (await fetch(ZAEHL_API + "gilde-zaehler", { cache: "no-store" })).json();
+    if (typeof z.heute === "number") document.getElementById("zaehler").textContent = ` · 👥 ${z.heute.toLocaleString("de-DE")} Besucher heute · ${z.gesamt.toLocaleString("de-DE")} insgesamt`;
+  } catch (e) { /* Pi nicht erreichbar – Zähler einfach weglassen */ }
+}
+besuch("aufruf"); setTimeout(zaehlerZeigen, 1500); setInterval(zaehlerZeigen, 5 * 60000);
 laden(); setInterval(laden, 5 * 60000);
 </script></body></html>
