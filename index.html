@@ -211,6 +211,17 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
 .erf-letzte { margin-top: 4px; } .erf-letzte > small { display: block; color: var(--leise); font-size: 12px; margin: 2px 0; } .erf-letzte .wert { font-size: 13px; }
 .neu.e i { background: #ffd100; }
 .zw-titel { color: var(--bronze); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin: 14px 0 6px; }
+.kq-reihe{display:flex;justify-content:center;gap:10px;margin:0 0 12px}
+.kq{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px}
+.kq i{position:relative;width:38px;height:38px;border:2px solid #6b5a3a;border-radius:4px;overflow:hidden;background:#1a140c;display:block}
+.kq i img{width:100%;height:100%;object-fit:cover;display:block}
+.kq small{font-size:11px;color:#ffd100;text-align:center;line-height:1.15}
+.kq.ja i{border-color:#ffd100;box-shadow:0 0 8px rgba(255,209,0,.35)}
+.kq.offen img,.kq.spaeter img,.kq.lehrer img{filter:grayscale(1);opacity:.45}
+.kq.offen img{opacity:.75}.kq.offen i{border-color:#c98a00}.kq.offen small{color:#c98a00}
+.kq.spaeter small,.kq.lehrer small{color:#8a7f6c}
+.kq small.kq-lv{color:#8a7f6c;font-size:10px;margin-top:-2px}.kq.stall img{opacity:.85}
+.kq i b{position:absolute;right:1px;bottom:0;color:#ffd100;font-size:15px;text-shadow:0 0 3px #000}.kq-offen{color:#ffd100}
 </style></head>
 <body>
 <div class="kopf"><h1>Jenseits der Zeit</h1><div class="unter"><b id="fraktion">Allianz</b> · WoW Forever · <span id="gegruendet"></span><a href="#" id="regelnLink" class="regeln-link">📜 Gildenregeln</a></div></div>
@@ -228,7 +239,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.12</span> · <span id="stand">lädt …</span><span id="zaehler"></span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.13</span> · <span id="stand">lädt …</span><span id="zaehler"></span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -379,6 +390,17 @@ function namenVerlinken(html) {
   return html.replace(namenVerlinken.re, (n) => { const c = namenVerlinken.map[n];
     return c ? `<span class="nl" data-id="${c.id}" style="color:${FARBE[c.klasseId] || "inherit"}">${n}</span>` : n; });
 }
+const KQ_ICON = { "Bärengestalt": "ability_racial_bearform", "Wassergestalt": "ability_druid_aquaticform", "Katzengestalt": "ability_druid_catform",
+  "Reisegestalt": "ability_druid_travelform", "Wichtel": "spell_shadow_summonimp", "Leerwandler": "spell_shadow_summonvoidwalker",
+  "Sukkubus": "spell_shadow_summonsuccubus", "Teufelsjäger": "spell_shadow_summonfelhunter", "Teufelsross": "spell_nature_swiftness",
+  "Schreckensross": "ability_mount_dreadsteed" };
+const KQ_KURZ = { "Bärengestalt": "Bär", "Wassergestalt": "Wasser", "Katzengestalt": "Katze", "Reisegestalt": "Reise" };
+// Jäger-Begleiter: Symbol nach Tierart (Blizzard liefert nur den Namen der Tierart)
+const TIER_ICON = [[/katze|tiger|panther|löwe|puma|luchs|säbler|pirscher|jaguar/i, "cat"], [/bär/i, "bear"], [/wolf|worg/i, "wolf"], [/eber|keiler/i, "boar"],
+  [/raptor/i, "raptor"], [/spinne|lauerer/i, "spider"], [/eule/i, "owl"], [/fledermaus/i, "bat"], [/krabbe|krebs|klacker/i, "crab"], [/krokilisk|krokodil/i, "crocolisk"],
+  [/gorilla|affe/i, "gorilla"], [/hyäne/i, "hyena"], [/skorpid|skorpion/i, "scorpid"], [/schreiter/i, "tallstrider"], [/schildkröte|schnapper/i, "turtle"],
+  [/natter/i, "windserpent"], [/geier|aasvogel|bussard|kondor/i, "vulture"]];
+function tierIcon(art) { const t = TIER_ICON.find(([r]) => r.test(art || "")); return t ? "ability_hunter_pet_" + t[1] : "ability_hunter_beasttaming"; }
 function details(id) {
   besuch("karte", { c: id });
   const c = D.mitglieder.find((x) => String(x.id) === String(id)); if (!c) return;
@@ -396,12 +418,18 @@ function details(id) {
       <div class="pp-waffen">${["MAIN_HAND", "OFF_HAND", "RANGED"].map(knopf).join("")}</div></div>`;
   const werte = Object.entries(d.werte || {}).map(([k, v]) => `<div class="wert">${esc(k)}<span>${esc(v)}</span></div>`).join("");
   KC = c;
+  // Druidengestalten / Hexenmeister-Dämonen als Symbolreihe über dem Charakterbild (wie im WoW-Bereich)
+  const formen = (d.klassenquests || []).length ? `<div class="kq-reihe">${d.klassenquests.map((k) => {
+    const st = k.hat ? "ja" : k.hat === null ? "lehrer" : c.level < k.ab ? "spaeter" : "offen";
+    const tip = k.hat ? "erlernt" : k.hat === null ? `beim Lehrer ab Level ${k.ab} (nicht prüfbar)` : c.level < k.ab ? `ab Level ${k.ab}` : "Quest noch offen";
+    return `<span class="kq ${st}" title="${esc(k.n)}: ${tip}"><i><img src="https://render.worldofwarcraft.com/eu/icons/56/${KQ_ICON[k.n] || "inv_misc_questionmark"}.jpg" alt="" onerror="this.remove()">${st === "offen" ? "<b>!</b>" : ""}</i><small>${esc(KQ_KURZ[k.n] || k.n)}</small></span>`; }).join("")}</div>` : (d.begleiter || []).length ? `<div class="kq-reihe">${d.begleiter.map((b) =>
+    `<span class="kq ${b.aktiv ? "ja" : "stall"}" title="${esc(b.name || "?")}: Level ${b.level ?? "?"}${b.art ? " · " + esc(b.art) : ""}${b.aktiv ? " · aktiv" : " · im Stall"}"><i><img src="https://render.worldofwarcraft.com/eu/icons/56/${tierIcon(b.art)}.jpg" alt="" onerror="this.remove()"></i><small>${esc(b.name || "?")}</small><small class="kq-lv">Lv ${b.level ?? "?"}</small></span>`).join("")}</div>` : "";
   const berufe = (d.berufe || []).map((b, i) => `<div class="beruf tippbar" data-bf="${i}" title="Antippen: gelernte und offene Rezepte">${esc(b.name)} <span class="m">${b.stufe} / ${b.max}</span> <span class="bf-pf">▸</span><div class="bal"><i style="width:${Math.round(b.stufe / b.max * 100)}%"></i></div></div>`).join("") || '<div class="m">keine</div>';
   document.getElementById("karte").innerHTML = `<button class="zu" type="button">✕</button>
     <div class="k-kopf"><h2 style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</h2><div>Level ${c.level} · ${esc(c.rasse)} · ${esc(c.klasse)} ${c.baum ? " · " + esc(c.baum) + (ROLLE[c.rolle] ? " (" + ROLLE[c.rolle] + ")" : "") : ""} · ${esc(c.rang)} · zuletzt online ${vor(c.login).replace(/<[^>]+>/g, "")}</div></div>
     <div class="k-inhalt"><div><div class="titel">Ausrüstung <small>${c.ilvl ? "Itemlevel " + c.ilvl.toLocaleString("de-DE") : ""}</small></div>${teile}</div>
-      <div>${puppe}
-        <div class="titel" style="margin-top:12px">Berufe</div>${berufe}${(d.begleiter || []).length ? `<div class="titel" style="margin-top:12px">Begleiter</div>${d.begleiter.map((b) => `<div class="wert">${b.aktiv ? "🐾 " : ""}${esc(b.name || "?")}<span class="m">Lv ${b.level ?? "?"}${b.art ? " · " + esc(b.art) : ""}</span></div>`).join("")}` : ""}</div>
+      <div>${formen}${puppe}
+        <div class="titel" style="margin-top:12px">Berufe</div>${berufe}</div>
       <div><div class="titel">Werte</div>${werte || '<div class="m">–</div>'}
         <div class="titel" style="margin-top:12px">Erfolge</div><div class="wert">Quests abgeschlossen<span>${typeof d.quests === "number" ? d.quests.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Gegner besiegt<span>${typeof d.siege === "number" ? d.siege.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Tode<span>${typeof d.tode === "number" ? d.tode.toLocaleString("de-DE") : "–"}</span></div>${d.erfolge ? `<div class="wert">Erfolge errungen<span>${d.erfolge.anzahl}</span></div>${(d.erfolge.letzte || []).length ? `<div class="erf-letzte"><small>Zuletzt errungen</small>${d.erfolge.letzte.map(([, n, t]) => `<div class="wert">🏆 ${esc(n)}<span class="m">${t ? new Date(t * 1000).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : ""}</span></div>`).join("")}</div>` : ""}` : ""}
         ${(() => { const z = {}; for (const [i, , n] of d.instanzen || []) z[i] = (z[i] || 0) + n; const l = Object.entries(z).sort((a, b) => b[1] - a[1]);
