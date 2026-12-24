@@ -11,6 +11,13 @@ body { margin: 0; min-height: 100vh; font-family: "Palatino Linotype", Palatino,
 .kopf .unter { color: var(--leise); margin-top: 4px; font-size: 16px; } .kopf .unter b { color: #6fa8ff; font-weight: normal; }
 .zahlen { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px auto 6px; max-width: 1320px; padding: 0 12px; }
 .zahl { min-width: 128px; flex: 0 1 150px; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); text-align: center; }
+.z60 { position: relative; cursor: pointer; }
+.z60-dd { position: absolute; z-index: 20; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); min-width: 220px; max-height: 60vh; overflow-y: auto; padding: 6px 0; border: 1px solid var(--bronze); border-radius: 8px; background: linear-gradient(#21180e, #120d07); box-shadow: 0 12px 30px rgba(0,0,0,.8); text-align: left; cursor: default; }
+.z60-dd[hidden] { display: none; }
+.z60-n { display: flex; justify-content: space-between; gap: 14px; padding: 5px 14px; cursor: pointer; white-space: nowrap; }
+.z60-n:hover { background: rgba(201,162,74,.12); }
+.z60-n small { color: var(--leise); font-size: 12px; }
+.z60-leer { padding: 6px 14px; color: var(--leise); }
 .zahl b { display: block; font-weight: normal; font-size: 28px; color: var(--gold); } .zahl span { color: var(--leise); font-size: 13px; }
 .haupt { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; max-width: 1560px; margin: 16px auto 30px; padding: 0 16px; }
 .rahmen { min-width: 0; border: 1px solid var(--linie); border-radius: 10px; background: var(--karte); padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
@@ -34,10 +41,24 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 /* Charakter-Details */
 .detail { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(0,0,0,.65); padding: 16px; }
 .detail[hidden] { display: none; }
-.karte { position: relative; width: min(980px, 100%); max-height: 92vh; overflow: auto; border: 2px solid var(--bronze); border-radius: 10px; background: linear-gradient(#1d150c, #0f0a06); box-shadow: 0 20px 60px rgba(0,0,0,.8); }
+.karte { position: relative; width: min(1220px, 100%); max-height: 92vh; overflow: auto; border: 2px solid var(--bronze); border-radius: 10px; background: linear-gradient(#1d150c, #0f0a06); box-shadow: 0 20px 60px rgba(0,0,0,.8); }
 .karte .zu { position: absolute; right: 12px; top: 10px; font: inherit; font-size: 22px; color: var(--leise); background: none; border: 0; cursor: pointer; }
 .k-kopf { text-align: center; padding: 18px 16px 6px; } .k-kopf h2 { margin: 0; font-weight: normal; font-size: 34px; } .k-kopf div { color: var(--leise); }
-.k-inhalt { display: grid; grid-template-columns: 1fr 260px 1fr; gap: 14px; padding: 10px 18px 18px; }
+.k-inhalt { display: grid; grid-template-columns: 1fr 420px 1fr; gap: 14px; padding: 10px 18px 18px; }
+.puppe { display: grid; grid-template-columns: 44px 1fr 44px; grid-template-rows: auto auto; gap: 8px; }
+.puppe .bild { height: auto; min-height: 400px; }
+.pp-sp { display: flex; flex-direction: column; gap: 7px; }
+.pp-waffen { grid-column: 1 / -1; display: flex; justify-content: center; gap: 10px; }
+.pp { position: relative; width: 44px; height: 44px; padding: 0; border-radius: 6px; border: 2px solid #5a4a30; background: #1a120a; overflow: hidden; cursor: pointer; display: grid; place-items: center; }
+.pp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pp i { font-style: normal; font-size: 11px; color: var(--leise); }
+.pp img + i { display: none; }
+.pp.q0 { border-color: #9d9d9d; } .pp.q1 { border-color: #d8d0bc; } .pp.q2 { border-color: #1eff00; } .pp.q3 { border-color: #0070dd; } .pp.q4 { border-color: #a335ee; } .pp.q5 { border-color: #ff8000; }
+.pp.leer { border: 2px dashed rgba(201,80,60,.55); cursor: default; }
+.pp:hover:not(.leer) { filter: brightness(1.25); }
+.k-inhalt .slot[data-t] { cursor: pointer; } .k-inhalt .slot[data-t]:hover { background: rgba(201,162,74,.08); }
+.g-tip { position: fixed; z-index: 100; max-width: 18rem; background: rgba(20,14,8,.97); border: 1px solid rgba(201,162,74,.7); border-radius: 5px; padding: 8px 11px; font-size: 13px; line-height: 1.45; color: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.7); }
+.g-tip .n { font-size: 15px; } .g-tip .gelb { color: #ffd100; } .g-tip .gruen { color: #1eff00; } .g-tip .m { color: var(--leise); font-size: 12px; }
 .bild { height: 360px; border-radius: 8px; background: #1a120a center bottom/cover no-repeat; border: 1px solid var(--linie); display: grid; place-items: center; color: var(--leise); font-size: 13px; }
 .slot { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 5px 8px; border-bottom: 1px solid rgba(201,162,74,.1); font-size: 14px; }
 .slot small { color: var(--leise); } .q2 { color: #1eff00; } .q3 { color: #0070dd; } .q4 { color: #a335ee; } .q5 { color: #ff8000; } .q1 { color: #fff; } .q0 { color: #9d9d9d; }
@@ -139,7 +160,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.1</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.3</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -188,13 +209,23 @@ function namenVerlinken(html) {
 function details(id) {
   const c = D.mitglieder.find((x) => String(x.id) === String(id)); if (!c) return;
   const d = c.details || {};
-  const teile = (d.ausruestung || []).map((t) => `<div class="slot"><span class="q${t.q}">${esc(t.name)}</span><small>${esc(t.platz)}${t.ilvl ? " · " + t.ilvl : ""}</small></div>`).join("") || '<div class="m">Noch keine Ausrüstung abgerufen</div>';
+  const alle = (d.ausruestung || []).map((t, i) => ({ ...t, i, slot: t.slot || SLOT_AUS_NAME[t.platz] || "" }));
+  KT = alle;
+  const teile = alle.filter((t) => !t.nurBild).map((t) => `<div class="slot" data-t="${t.i}"><span class="q${t.q}">${esc(t.name)}</span><small>${esc(t.platz)}${t.ilvl ? " · " + t.ilvl : ""}</small></div>`).join("") || '<div class="m">Noch keine Ausrüstung abgerufen</div>';
+  const proSlot = Object.fromEntries(alle.map((t) => [t.slot, t]));
+  const knopf = (sl) => { const t = proSlot[sl];
+    return t ? `<button type="button" class="pp q${t.q}" data-t="${t.i}" title="${esc(t.name)}">${t.icon ? `<img src="${esc(t.icon)}" alt="" onerror="this.remove()">` : ""}<i>${SLOT_KURZ[sl]}</i></button>`
+             : `<span class="pp leer" title="${SLOT_NAME[sl]} – leer"><i>${SLOT_KURZ[sl]}</i></span>`; };
+  const puppe = `<div class="puppe"><div class="pp-sp">${["HEAD", "NECK", "SHOULDER", "BACK", "CHEST", "SHIRT", "TABARD", "WRIST"].map(knopf).join("")}</div>
+      <div class="bild" style="${d.bild ? `background-image:url('${esc(d.bild)}')` : ""}">${d.bild ? "" : "Noch kein Bild von Blizzard"}</div>
+      <div class="pp-sp">${["HANDS", "WAIST", "LEGS", "FEET", "FINGER_1", "FINGER_2", "TRINKET_1", "TRINKET_2"].map(knopf).join("")}</div>
+      <div class="pp-waffen">${["MAIN_HAND", "OFF_HAND", "RANGED"].map(knopf).join("")}</div></div>`;
   const werte = Object.entries(d.werte || {}).map(([k, v]) => `<div class="wert">${esc(k)}<span>${esc(v)}</span></div>`).join("");
   const berufe = (d.berufe || []).map((b) => `<div class="beruf">${esc(b.name)} <span class="m">${b.stufe} / ${b.max}</span><div class="bal"><i style="width:${Math.round(b.stufe / b.max * 100)}%"></i></div></div>`).join("") || '<div class="m">keine</div>';
   document.getElementById("karte").innerHTML = `<button class="zu" type="button">✕</button>
     <div class="k-kopf"><h2 style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</h2><div>Level ${c.level} · ${esc(c.rasse)} · ${esc(c.klasse)} ${c.baum ? " · " + esc(c.baum) + (ROLLE[c.rolle] ? " (" + ROLLE[c.rolle] + ")" : "") : ""} · ${esc(c.rang)} · zuletzt online ${vor(c.login).replace(/<[^>]+>/g, "")}</div></div>
     <div class="k-inhalt"><div><div class="titel">Ausrüstung <small>${c.ilvl ? "Itemlevel " + c.ilvl.toLocaleString("de-DE") : ""}</small></div>${teile}</div>
-      <div><div class="bild" style="${d.bild ? `background-image:url('${esc(d.bild)}')` : ""}">${d.bild ? "" : "Noch kein Bild von Blizzard"}</div>
+      <div>${puppe}
         <div class="titel" style="margin-top:12px">Berufe</div>${berufe}</div>
       <div><div class="titel">Werte</div>${werte || '<div class="m">–</div>'}
         <div class="titel" style="margin-top:12px">Erfolge</div><div class="wert">Quests abgeschlossen<span>${typeof d.quests === "number" ? d.quests.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Gegner besiegt<span>${typeof d.siege === "number" ? d.siege.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Tode<span>${typeof d.tode === "number" ? d.tode.toLocaleString("de-DE") : "–"}</span></div>
@@ -203,6 +234,50 @@ function details(id) {
   document.getElementById("detail").hidden = false;
   document.querySelector(".karte .zu").onclick = () => document.getElementById("detail").hidden = true;
 }
+/* Charakterbild mit Ausrüstungsplätzen wie im WoW-Bereich; Gegenstand antippen → Werte (Tooltip) */
+const SLOT_NAME = { HEAD: "Kopf", NECK: "Hals", SHOULDER: "Schultern", BACK: "Rücken", CHEST: "Brust", SHIRT: "Hemd", TABARD: "Wappenrock", WRIST: "Handgelenke",
+  HANDS: "Hände", WAIST: "Taille", LEGS: "Beine", FEET: "Füße", FINGER_1: "Ring 1", FINGER_2: "Ring 2", TRINKET_1: "Schmuckstück 1", TRINKET_2: "Schmuckstück 2",
+  MAIN_HAND: "Waffenhand", OFF_HAND: "Schildhand", RANGED: "Distanzwaffe" };
+const SLOT_KURZ = Object.fromEntries(Object.entries(SLOT_NAME).map(([k, v]) => [k, v.slice(0, 2)]));
+const SLOT_AUS_NAME = Object.fromEntries(Object.entries(SLOT_NAME).map(([k, v]) => [v, k]));
+Object.assign(SLOT_AUS_NAME, { "Finger 1": "FINGER_1", "Finger 2": "FINGER_2", "Nebenhand": "OFF_HAND", "Distanz": "RANGED" });
+const QFARBE = ["#9d9d9d", "#ffffff", "#1eff00", "#0070dd", "#a335ee", "#ff8000"];
+let KT = [];
+function gTip(anker, t) {
+  document.querySelectorAll(".g-tip").forEach((x) => x.remove());
+  const tip = document.createElement("div"); tip.className = "g-tip";
+  const z = (text, kl, farbe) => { if (!text) return; const e = document.createElement("div"); if (kl) e.className = kl; if (farbe) e.style.color = farbe; e.textContent = text; tip.appendChild(e); };
+  z(t.name, "n", QFARBE[t.q] || "#fff");
+  if (t.ilvl) z("Gegenstandsstufe " + t.ilvl, "gelb");
+  z(t.bindung); z(t.art || t.platz); z(t.ruestung);
+  if (t.schaden) z(t.schaden + (t.tempo ? "   " + t.tempo : ""));
+  (t.werte || []).forEach((w) => z(w));
+  (t.verzauberung || []).forEach((w) => z(w, "gruen")); (t.effekte || []).forEach((w) => z(w, "gruen"));
+  z(t.set, "gelb"); z(t.haltbarkeit); z(t.stufe);
+  if (!t.bindung && !t.art && !(t.werte || []).length && !t.ruestung) z("Weitere Werte folgen mit der nächsten Aktualisierung", "m");
+  document.body.appendChild(tip);
+  const ra = anker.getBoundingClientRect(), rt = tip.getBoundingClientRect();
+  let x = ra.right + 8; if (x + rt.width > innerWidth - 8) x = ra.left - rt.width - 8;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, Math.min(ra.top, innerHeight - rt.height - 8)) + "px";
+}
+document.getElementById("detail").addEventListener("click", (e) => {
+  const k = e.target.closest("[data-t]");
+  if (k && KT[+k.dataset.t]) { e.stopPropagation(); gTip(k, KT[+k.dataset.t]); return; }
+  document.querySelectorAll(".g-tip").forEach((x) => x.remove());
+});
+document.addEventListener("click", (e) => { if (!e.target.closest("[data-t]")) document.querySelectorAll(".g-tip").forEach((x) => x.remove()); }, true);
+/* Kachel „Level 60“: antippen klappt die Namen auf (Klassenfarbe, Name antippen → Charakterkarte) */
+let z60Offen = false;
+function z60Liste(m) {
+  const l = m.filter((c) => c.level === 60).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  return `<div class="z60-dd"${z60Offen ? "" : " hidden"}>${l.length ? l.map((c) => `<div class="z60-n" data-id="${c.id}" style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}<small>${esc(c.klasse)}</small></div>`).join("") : `<div class="z60-leer">Noch niemand auf Level 60</div>`}</div>`;
+}
+document.getElementById("zahlen").addEventListener("click", (e) => {
+  const n = e.target.closest(".z60-n"); if (n) { details(n.dataset.id); return; }
+  if (!e.target.closest("#z60")) return;
+  e.stopPropagation(); z60Offen = !z60Offen; document.querySelector("#z60 .z60-dd").hidden = !z60Offen;
+});
+document.addEventListener("click", (e) => { if (z60Offen && !e.target.closest("#z60")) { z60Offen = false; const d = document.querySelector("#z60 .z60-dd"); if (d) d.hidden = true; } });
 function zeigen() {
   document.getElementById("stand").textContent = "Stand " + new Date(D.stand * 1000).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " Uhr";
   const m = D.mitglieder, online = m.filter((c) => c.login && Date.now() / 1000 - c.login < 86400).length;
@@ -210,7 +285,7 @@ function zeigen() {
   const summe = (k) => m.reduce((a, c) => a + (typeof (c.details || {})[k] === "number" ? c.details[k] : 0), 0);
   document.getElementById("zahlen").innerHTML = [["Spieler", m.length - twinks], ["Twinks", twinks], ["Gesamt", m.length], ["Level 60", m.filter((c) => c.level === 60).length],
     ["Ø Level", Math.round(m.reduce((a, c) => a + c.level, 0) / m.length)], ["heute aktiv", online], ["Quests Gilde", summe("quests").toLocaleString("de-DE")], ["Gegner besiegt Gilde", summe("siege").toLocaleString("de-DE")]]
-    .map(([t, w]) => `<div class="zahl"><b>${w}</b><span>${t}</span></div>`).join("");
+    .map(([t, w]) => t === "Level 60" ? `<div class="zahl z60" id="z60"><b>${w}</b><span>${t}</span>${z60Liste(m)}</div>` : `<div class="zahl"><b>${w}</b><span>${t}</span></div>`).join("");
   const kl = [...new Set(m.map((c) => c.klasse))].sort();
   const klAlt = document.getElementById("klasse").value || (merk.klasse || "");
   document.getElementById("klasse").innerHTML = '<option value="">Alle Klassen</option>' + kl.map((k) => `<option>${esc(k)}</option>`).join("");
