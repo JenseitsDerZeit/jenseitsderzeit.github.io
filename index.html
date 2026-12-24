@@ -169,7 +169,11 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
 .lk-k { font-size: 14px; margin-bottom: 6px; } .lk-k small { display: block; margin-top: 1px; }
 .lk-k small { color: var(--leise); font-size: 12px; } .lk-k b { font-weight: normal; color: #e8a060; }
 .lk-liste { margin-top: 10px; } .lk-liste input { width: 100%; box-sizing: border-box; padding: 7px 10px; margin: 4px 0 8px; font: inherit; font-size: 14px; color: var(--text); background: rgba(0,0,0,.35); border: 1px solid var(--linie); border-radius: 6px; }
-.lk-namen { columns: 3 220px; column-gap: 18px; font-size: 14px; } .lk-namen span { display: block; padding: 2px 0; color: var(--text); break-inside: avoid; }
+.lk-namen { columns: 3 240px; column-gap: 18px; font-size: 14px; }
+.lk-r { padding: 3px 6px; color: var(--text); break-inside: avoid; cursor: pointer; border-radius: 5px; } .lk-r:hover { background: rgba(201,162,74,.08); }
+.lk-r.auf { background: rgba(201,162,74,.12); border: 1px solid var(--linie); margin: 3px 0; padding: 6px 8px; } .lk-r.auf > span { color: var(--gold); }
+.lk-info { margin-top: 5px; font-size: 13px; line-height: 1.5; color: var(--text); } .lk-info b { font-weight: normal; color: #1eff00; }
+.lk-wo { margin-top: 5px; color: var(--leise); } .lk-wo a { display: block; color: #6fa8ff; text-decoration: none; } .lk-wo a:hover { color: #9cc4ff; }
 .zw-titel { color: var(--bronze); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin: 14px 0 6px; }
 </style></head>
 <body>
@@ -188,7 +192,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.5</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.7</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
@@ -351,23 +355,45 @@ function rzSuchen() {
     : '<div class="m">Kein Rezept gefunden</div>';
 }
 document.getElementById("t-berufe").addEventListener("input", (e) => { if (e.target.id === "rzFeld") { rzText = e.target.value; rzSuchen(); } });
-/* Rezept-Lücken: welche Rezepte kann noch niemand in der Gilde? (Antippen klappt die Liste auf) */
-let lkOffen = "", lkSuche = "";
+/* Rezept-Lücken: welche Rezepte kann noch niemand in der Gilde? Antippen → Liste; Rezept antippen → Materialien + Links */
+let lkOffen = "", lkSuche = "", lkRezept = "", LK = null, lkLaedt = false;
+const BERUF_EN = { "Schneiderei": "tailoring", "Kochkunst": "cooking", "Lederverarbeitung": "leatherworking", "Kürschnerei": "skinning", "Verzauberkunst": "enchanting",
+  "Bergbau": "mining", "Schmiedekunst": "blacksmithing", "Ingenieurskunst": "engineering", "Angeln": "fishing", "Alchimie": "alchemy", "Alchemie": "alchemy",
+  "Kräuterkunde": "herbalism", "Erste Hilfe": "first aid" };
+async function lkLaden() {
+  if (LK || lkLaedt) return; lkLaedt = true;
+  try { LK = await (await fetch("luecken.json?t=" + (D.stand || Date.now()))).json(); } catch (e) { LK = {}; }
+  lkLaedt = false; berufeZeigen();
+}
+function lkZeilen(beruf) {
+  const l = (LK || {})[beruf] || [], q = lkSuche.trim().toLowerCase();
+  const f = l.filter(([, de, en]) => !q || de.toLowerCase().includes(q) || (en || "").toLowerCase().includes(q));
+  if (!LK) return '<span class="m">Liste wird geladen …</span>';
+  return f.map(([i, de, en, info]) => { const auf = lkRezept === String(i);
+    return `<div class="lk-r${auf ? " auf" : ""}" data-rz="${i}"><span>${esc(de)}</span>${auf ? `<div class="lk-info">
+      ${info && info.macht ? `<div>Stellt her: <b>${info.n > 1 ? info.n + "× " : ""}${esc(info.macht)}</b></div>` : ""}
+      ${info && info.mat && info.mat.length ? `<div>Materialien: ${info.mat.map(([n, k]) => `${k}× ${esc(n)}`).join(", ")}</div>` : info ? "" : '<div class="m">Materialien folgen mit der nächsten Aktualisierung</div>'}
+      <div class="lk-wo">Woher bekomme ich es?
+        <a href="https://www.wowhead.com/de/search?q=${encodeURIComponent(de)}" target="_blank" rel="noopener">Bei Wowhead ansehen ↗</a>
+        <a href="https://warcraft.wiki.gg/index.php?search=${encodeURIComponent("Forever " + (BERUF_EN[beruf] || beruf) + " recipes")}" target="_blank" rel="noopener">Forever-Rezeptliste im Warcraft Wiki ↗</a></div>
+      ${en ? `<div class="m">Englisch: ${esc(en)}</div>` : ""}</div>` : ""}</div>`; }).join("") || '<span class="m">nichts gefunden</span>';
+}
 function lueckenHtml() {
   const l = Object.entries(D.luecken || {}).filter(([, x]) => x.gesamt).sort((a, b) => a[0].localeCompare(b[0], "de"));
   if (!l.length) return "";
+  const anzahl = (x) => typeof x.fehlt === "number" ? x.fehlt : (x.fehlt || []).length;
   return `<div class="zw-titel">Rezept-Lücken <span class="lk-hin">Rezepte, die noch niemand in der Gilde kann – antippen für die Liste</span></div><div class="lk-raster">${l.map(([b, x]) => {
-    const kann = x.gesamt - x.fehlt.length, pz = Math.round(kann / x.gesamt * 100);
-    return `<div class="lk${lkOffen === b ? " auf" : ""}" data-lk="${esc(b)}"><div class="lk-k"><span>${esc(b)}</span><small>${kann} von ${x.gesamt} bekannt · <b>${x.fehlt.length} fehlen</b></small></div><div class="bal2"><i style="width:${pz}%"></i></div></div>`; }).join("")}</div>
-    ${lkOffen && (D.luecken || {})[lkOffen] ? (() => { const f = D.luecken[lkOffen].fehlt.filter((n) => !lkSuche || n.toLowerCase().includes(lkSuche.toLowerCase()));
-      return `<div class="k lk-liste"><h3>${esc(lkOffen)} <small>${D.luecken[lkOffen].fehlt.length} Rezepte fehlen der Gilde noch</small></h3>
-        <input id="lkFeld" type="search" placeholder="In der Liste suchen …" value="${esc(lkSuche)}" autocomplete="off"><div class="lk-namen">${f.map((n) => `<span>${esc(n)}</span>`).join("") || '<span class="m">nichts gefunden</span>'}</div></div>`; })() : ""}`;
+    const kann = x.gesamt - anzahl(x), pz = Math.round(kann / x.gesamt * 100);
+    return `<div class="lk${lkOffen === b ? " auf" : ""}" data-lk="${esc(b)}"><div class="lk-k"><span>${esc(b)}</span><small>${kann} von ${x.gesamt} bekannt · <b>${anzahl(x)} fehlen</b></small></div><div class="bal2"><i style="width:${pz}%"></i></div></div>`; }).join("")}</div>
+    ${lkOffen && (D.luecken || {})[lkOffen] ? `<div class="k lk-liste"><h3>${esc(lkOffen)} <small>${anzahl(D.luecken[lkOffen])} Rezepte fehlen der Gilde noch · Rezept antippen für Materialien und Herkunft</small></h3>
+        <input id="lkFeld" type="search" placeholder="In der Liste suchen …" value="${esc(lkSuche)}" autocomplete="off"><div class="lk-namen">${lkZeilen(lkOffen)}</div></div>` : ""}`;
 }
-document.getElementById("t-berufe").addEventListener("click", (e) => { const k = e.target.closest("[data-lk]"); if (!k) return;
-  lkOffen = lkOffen === k.dataset.lk ? "" : k.dataset.lk; lkSuche = ""; berufeZeigen(); });
-document.getElementById("t-berufe").addEventListener("input", (e) => { if (e.target.id !== "lkFeld") return; lkSuche = e.target.value;
-  const f = D.luecken[lkOffen].fehlt.filter((n) => n.toLowerCase().includes(lkSuche.toLowerCase()));
-  e.target.nextElementSibling.innerHTML = f.map((n) => `<span>${esc(n)}</span>`).join("") || '<span class="m">nichts gefunden</span>'; });
+document.getElementById("t-berufe").addEventListener("click", (e) => {
+  if (e.target.closest(".lk-info a")) return;
+  const r = e.target.closest("[data-rz]"); if (r) { lkRezept = lkRezept === r.dataset.rz ? "" : r.dataset.rz; r.closest(".lk-namen").innerHTML = lkZeilen(lkOffen); return; }
+  const k = e.target.closest("[data-lk]"); if (!k) return;
+  lkOffen = lkOffen === k.dataset.lk ? "" : k.dataset.lk; lkSuche = ""; lkRezept = ""; berufeZeigen(); if (lkOffen) lkLaden(); });
+document.getElementById("t-berufe").addEventListener("input", (e) => { if (e.target.id !== "lkFeld") return; lkSuche = e.target.value; e.target.nextElementSibling.innerHTML = lkZeilen(lkOffen); });
 function berufeZeigen() {
   if (document.activeElement && ["rzFeld", "lkFeld"].includes(document.activeElement.id)) return;   // nicht neu zeichnen, während getippt wird
   const b = {};
@@ -378,8 +404,8 @@ function berufeZeigen() {
       `<div class="zeile" data-id="${e.c.id}"><i></i>${nameF(e.c)}<b>${e.x.stufe} / ${e.x.max}</b><div class="bal2"><i style="width:${Math.round(e.x.stufe / e.x.max * 100)}%"></i></div></div>`).join("")}</div></div>`; };
   const haupt = namen.filter((n) => !NEBEN.includes(n)), neben = namen.filter((n) => NEBEN.includes(n));
   const rzSuche = Object.keys(D.rezepte || {}).length ? `<div class="rz-suche"><input id="rzFeld" type="search" placeholder="Rezept suchen … (z. B. Verband, Elixier, Lederstiefel)" autocomplete="off" value="${esc(rzText)}"><div id="rzTreffer"></div></div>` : "";
-  document.getElementById("t-berufe").innerHTML = namen.length ? `${rzSuche}<div class="zw-titel">Hauptberufe</div><div class="karten">${haupt.map(karte).join("")}</div>
-    <div class="zw-titel">Nebenberufe</div><div class="karten">${neben.map(karte).join("")}</div>${lueckenHtml()}` : '<div class="m">Berufe werden noch geladen …</div>';
+  document.getElementById("t-berufe").innerHTML = namen.length ? `${rzSuche}${lueckenHtml()}<div class="zw-titel">Hauptberufe</div><div class="karten">${haupt.map(karte).join("")}</div>
+    <div class="zw-titel">Nebenberufe</div><div class="karten">${neben.map(karte).join("")}</div>` : '<div class="m">Berufe werden noch geladen …</div>';
   rzSuchen();
 }
 const dgSiege = (c, raid) => ((c.details || {}).instanzen || []).filter((x) => istRaid(x[0]) === raid).reduce((a, x) => a + x[2], 0);
