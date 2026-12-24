@@ -64,7 +64,7 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .slot small { color: var(--leise); } .q2 { color: #1eff00; } .q3 { color: #0070dd; } .q4 { color: #a335ee; } .q5 { color: #ff8000; } .q1 { color: #fff; } .q0 { color: #9d9d9d; }
 .wert { display: flex; justify-content: space-between; padding: 4px 8px; font-size: 14px; border-bottom: 1px solid rgba(201,162,74,.1); } .wert span { color: #ffd100; } 
 .beruf { margin: 6px 0; font-size: 14px; } .beruf .bal { height: 8px; background: #2a2014; border-radius: 4px; overflow: hidden; margin-top: 3px; } .beruf .bal i { display: block; height: 100%; background: linear-gradient(90deg, #8a6a2a, #ffd100); }
-.fuss .version { opacity: .6; }
+.fuss .version, .fuss #stand { opacity: .6; }
 .fuss { text-align: center; color: var(--leise); font-size: 12px; padding: 0 16px 24px; }
 @media (max-width: 520px) { .ausblend2 { display: none; } td, th { padding: 7px 5px; } .zahl { min-width: 140px; } }
 .seitenleiste { display: grid; gap: 16px; align-content: start; min-width: 0; }
@@ -174,16 +174,33 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
 .lk-r.auf { background: rgba(201,162,74,.12); border: 1px solid var(--linie); margin: 3px 0; padding: 6px 8px; } .lk-r.auf > span { color: var(--gold); }
 .lk-info { margin-top: 5px; font-size: 13px; line-height: 1.5; color: var(--text); } .lk-info b { font-weight: normal; color: #1eff00; }
 .lk-wo { margin-top: 5px; color: var(--leise); } .lk-wo a { display: block; color: #6fa8ff; text-decoration: none; } .lk-wo a:hover { color: #9cc4ff; }
+.regeln-link { color: var(--gold); text-decoration: none; } .regeln-link:hover { filter: brightness(1.25); }
+#t-gilde { color: var(--text); line-height: 1.6; }
+#t-gilde h2 { margin: 6px 0 14px; font-weight: normal; color: var(--gold); font-size: 22px; letter-spacing: .04em; text-align: center; }
+.gt-werte { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.gt-wert { padding: 12px 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); }
+.gt-wert h4 { margin: 0 0 6px; font-weight: normal; color: var(--gold); font-size: 17px; } .gt-wert p { margin: 0; font-size: 15px; }
+.gt-motto-box { margin: 16px auto 26px; max-width: 760px; text-align: center; padding: 14px 18px; border: 1px solid var(--bronze); border-radius: 10px; background: radial-gradient(ellipse at center, rgba(255,209,0,.10), transparent 70%); }
+.gt-motto-box div:first-child { color: var(--bronze); letter-spacing: 2px; font-size: 13px; } .gt-motto-box div + div { color: var(--gold); font-size: 21px; margin-top: 4px; text-shadow: 0 0 14px rgba(255,209,0,.25); }
+.gt-satz { border-top: 1px solid var(--linie); padding-top: 8px; }
+.gt-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+.gt-nav a { font-size: 13px; color: var(--text); text-decoration: none; padding: 4px 10px; border: 1px solid var(--linie); border-radius: 14px; background: rgba(0,0,0,.25); } .gt-nav a:hover { border-color: var(--bronze); color: var(--gold); }
+#t-gilde .gt-satz h3 { margin: 22px 0 6px; font-weight: normal; color: var(--gold); font-size: 19px; scroll-margin-top: 14px; }
+#t-gilde h4 { margin: 12px 0 4px; font-weight: normal; color: var(--bronze); font-size: 16px; }
+#t-gilde p { margin: 6px 0; font-size: 15px; } #t-gilde ul { margin: 4px 0 8px; padding-left: 22px; } #t-gilde li { margin: 3px 0; font-size: 15px; } #t-gilde li::marker { color: var(--bronze); }
+#t-gilde li b, #t-gilde .gt-hinweis b { color: var(--gold); font-weight: normal; }
+.gt-hinweis { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--bronze); background: rgba(201,162,74,.07); border-radius: 0 6px 6px 0; font-size: 15px; }
+.gt-unterschrift { margin-top: 14px; text-align: right; color: var(--gold); font-style: italic; font-size: 16px; }
 .zw-titel { color: var(--bronze); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin: 14px 0 6px; }
 </style></head>
 <body>
-<div class="kopf"><h1>Jenseits der Zeit</h1><div class="unter"><b id="fraktion">Allianz</b> · WoW Forever · <span id="stand">lädt …</span></div></div>
+<div class="kopf"><h1>Jenseits der Zeit</h1><div class="unter"><b id="fraktion">Allianz</b> · WoW Forever · <span id="gegruendet"></span><a href="#" id="regelnLink" class="regeln-link">📜 Gildenregeln</a></div></div>
 <div class="zahlen" id="zahlen"></div>
 <div class="haupt">
-  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="zusammen">Gruppen &amp; Raids</button><button data-r="besten">Bestenlisten</button><button data-r="kalender">Kalender</button><button data-r="statistik">Statistik</button><small id="anzahl"></small></div>
+  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="zusammen">Gruppen &amp; Raids</button><button data-r="besten">Bestenlisten</button><button data-r="kalender">Kalender</button><button data-r="statistik">Statistik</button><button data-r="gilde">Unsere Gilde</button><small id="anzahl"></small></div>
     <div id="t-mitglieder"><div class="werkzeug"><input id="suche" placeholder="Name suchen …"><select id="klasse"><option value="">Alle Klassen</option></select><select id="rolle"><option value="">Alle Rollen</option><option value="tank">Tanks</option><option value="heiler">Heiler</option><option value="dd">Schaden</option></select><select id="stufe"><option value="">Alle Level</option><option value="60">Level 60</option><option value="40">ab 40</option><option value="20">ab 20</option></select></div>
     <div class="tabelle"><table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rolle" class="ausblend">Rolle</th><th data-s="rang" class="ausblend">Rang</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table></div></div>
-    <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div><div id="t-zusammen" hidden></div>
+    <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div><div id="t-zusammen" hidden></div><div id="t-gilde" hidden></div>
   </div>
   <div class="seitenleiste">
     <div class="rahmen"><div class="titel">Gildenkalender <small id="kalStand"></small></div>
@@ -192,8 +209,113 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.7</span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.8</span> · <span id="stand">lädt …</span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
+<!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
+<script type="text/plain" id="txt-fundamente">
+# 🛡️ UNSERE WERTE – DAS FUNDAMENT UNSERER GILDE
+### 🏰 1. Gemeinschaft steht an erster Stelle
+Wir behandeln einander mit Respekt und Hilfsbereitschaft. Der Mensch hinter dem Charakter ist wichtiger als Ausrüstung, Rang oder Leistung.
+### 🌿 2. Das echte Leben geht immer vor
+Familie, Freunde, Arbeit und Gesundheit haben Vorrang. Niemand muss sich für eine Pause oder fehlende Spielzeit rechtfertigen.
+### ⚔️ 3. Gemeinsam statt gegeneinander
+Wir helfen Neulingen, unterstützen einander beim Leveln und erleben Dungeons und Raids als Team.
+### 🗳️ 4. Jeder darf mitbestimmen
+Unser Gildenname und unsere Ränge werden demokratisch gewählt. Ideen und konstruktive Kritik sind willkommen.
+### 🤝 5. Respekt und Zusammenhalt
+Beleidigungen, Ausgrenzung und unnötige Dramen haben bei uns keinen Platz.
+### 🐉 6. Der Geist von WoW Classic
+Wir möchten Azeroth gemeinsam entdecken, Abenteuer erleben und Erinnerungen schaffen – ohne Leistungsdruck und ohne Zwang.
+! 🔥 UNSER MOTTO:
+! Zurück zu den Wurzeln. Gemeinsam in eine neue Zeit. FOREVER!
+</script>
+<script type="text/plain" id="txt-satzung">
+# 📜 Gildensatzung – Regeln für ein respektvolles Miteinander
+## 1. Unser Grundgedanke
+Wir sind eine Gemeinschaft von Spielern, die gemeinsam Spaß am Spiel haben, sich gegenseitig unterstützen und eine angenehme Atmosphäre genießen möchten. Bei uns stehen der Zusammenhalt, der respektvolle Umgang und die Freude am gemeinsamen Spielen im Vordergrund.
+Jedes Gildenmitglied trägt dazu bei, dass sich alle willkommen fühlen. Wir erwarten deshalb von jedem Mitglied ein faires, freundliches und rücksichtsvolles Verhalten.
+Unsere Gilde soll ein Ort sein, an dem wir vom Alltag abschalten, gemeinsam spielen und eine gute Zeit verbringen können – frei von unnötigen Konflikten, persönlichen Angriffen und gesellschaftlichen Streitigkeiten.
+## 2. Respekt und Umgang miteinander
+- Wir begegnen allen Gildenmitgliedern mit Respekt, unabhängig von Herkunft, Alter, Geschlecht, Spielweise oder persönlichen Lebensumständen.
+- Beleidigungen, persönliche Angriffe, Mobbing, Provokationen und absichtliches Schlechtmachen anderer Mitglieder werden nicht toleriert.
+- Meinungsverschiedenheiten werden sachlich und respektvoll geklärt. Persönliche Konflikte gehören nicht in den öffentlichen Discord.
+- Niemand wird wegen seiner Leistung, seiner Erfahrung oder seiner Spielweise lächerlich gemacht.
+- Jeder achtet die persönlichen Grenzen anderer Mitglieder. Ein Nein ist zu akzeptieren.
+- Spaß und Humor sind ausdrücklich erwünscht, dürfen aber nicht als Vorwand für Beleidigungen, Diskriminierung oder Belästigung dienen.
+## 3. Politik, Religion, Extremismus und gesellschaftliche Streitthemen
+Unsere Gilde ist ein Ort für gemeinsames Spielen, Unterhaltung und eine angenehme Gemeinschaft. Damit das so bleibt, gelten folgende verbindliche Regeln.
+### Politik und Religion
+- Politische Diskussionen, parteipolitische Streitgespräche und religiöse Auseinandersetzungen sind in der Gilde tabu.
+- Missionierungsversuche, politische Propaganda und das Aufdrängen persönlicher Weltanschauungen sind nicht erwünscht.
+- Gesellschaftliche Streitthemen, die erfahrungsgemäß zu Konflikten, Provokationen oder persönlichen Angriffen führen, werden nicht in der Gilde diskutiert.
+- Niemand muss sich für seine persönlichen Überzeugungen rechtfertigen oder sich an solchen Diskussionen beteiligen.
+### Extremismus und menschenverachtende Ansichten
+- Extremistische Propaganda und die Verherrlichung extremistischer Ideologien haben in unserer Gilde keinen Platz.
+- Rassismus, Antisemitismus, Fremdenfeindlichkeit und andere Formen gruppenbezogener Menschenfeindlichkeit werden nicht toleriert.
+- Gewaltverherrlichende, menschenverachtende oder entwürdigende Äußerungen sind untersagt.
+- Die Verbreitung entsprechender Propaganda, Symbole oder Inhalte zur Einschüchterung, Provokation oder Unterstützung extremistischer Ideologien ist nicht gestattet.
+### Sexismus, Diskriminierung und Belästigung
+- Sexistische Sprüche, frauenfeindliche oder männerfeindliche Herabwürdigungen und abwertende Äußerungen aufgrund des Geschlechts sind nicht akzeptabel.
+- Homophobie, Transfeindlichkeit und die Abwertung von Menschen aufgrund ihrer sexuellen Orientierung oder Geschlechtsidentität werden nicht geduldet.
+- Diskriminierung aufgrund von Herkunft, Hautfarbe, Nationalität, Behinderung, Alter oder anderen persönlichen Merkmalen ist untersagt.
+- Unerwünschte sexuelle Anspielungen, aufdringliche Kommentare, sexuelle Belästigung und wiederholte Annäherungsversuche trotz klarer Ablehnung sind nicht akzeptabel.
+- Niemand wird wegen seines Aussehens, seiner persönlichen Lebensweise oder anderer persönlicher Merkmale verspottet, ausgegrenzt oder herabgewürdigt.
+- Diskriminierende Aussagen werden nicht dadurch akzeptabel, dass sie als Witz, Ironie, schwarzer Humor oder persönliche Meinung bezeichnet werden.
+- Jeder respektiert die persönlichen Grenzen anderer Mitglieder. Niemand darf unter Druck gesetzt, eingeschüchtert oder zu persönlichen Angaben oder Gesprächen gedrängt werden.
+> **Bitte beachtet:** Diese Regeln dienen dem Schutz eines respektvollen Miteinanders und nicht der Bewertung persönlicher Lebensentwürfe!
+> **Geltungsbereich:** Diese Regeln gelten im Gildenchat, in privaten Gildenkanälen, im Sprachchat sowie bei gemeinsamen Gildenaktivitäten. Bei schweren Verstößen kann die Gildenleitung unmittelbar eingreifen!
+## 4. Gildenchat
+Der Gildenchat dient dem Austausch rund um das Spiel, der Organisation gemeinsamer Aktivitäten und der allgemeinen Unterhaltung.
+- Spam, Nachrichtenfluten, Provokationen und absichtliches Stören der Kommunikation sind zu vermeiden.
+- Werbung, unerwünschte Links oder Inhalte, die der Gilde schaden oder andere Mitglieder belästigen, sind nicht erwünscht.
+- Konflikte und Beschwerden werden nicht öffentlich ausgetragen, sondern mit den zuständigen Gildenleitern besprochen.
+- Ein freundlicher Umgangston ist jederzeit einzuhalten.
+- Wiederholtes Provozieren, das bewusste Anheizen von Streitigkeiten und das gezielte Gegeneinanderausspielen von Mitgliedern werden nicht toleriert.
+## 5. Sprachchat-Disziplin
+Der Sprachchat ist ein zentraler Treffpunkt unserer Gemeinschaft. Damit alle Mitglieder ungestört spielen und miteinander kommunizieren können, gelten folgende Regeln:
+- Wir lassen andere ausreden und fallen niemandem absichtlich ins Wort.
+- Dauerhaftes Reinrufen, Schreien, laute Störgeräusche, Soundboards oder das Abspielen störender Geräusche sind zu unterlassen.
+- Das Mikrofon ist so einzustellen, dass andere Mitglieder nicht durch unnötige Hintergrundgeräusche gestört werden.
+- Wer Hintergrundgeräusche verursacht, nutzt bei Bedarf bitte die Stummschaltung.
+- In Gruppenaktivitäten, Raids oder gemeinsamen Unternehmungen haben spielbezogene Absprachen Vorrang.
+- Gespräche werden nicht absichtlich gestört. Auch wiederholtes Wechseln zwischen Kanälen, unangemessenes Verhalten oder das gezielte Belästigen anderer Mitglieder sind nicht akzeptabel.
+- Die Regeln zu Politik, Religion, Extremismus, Sexismus, Diskriminierung und persönlichen Angriffen gelten selbstverständlich auch im Teamspeak.
+- Private Gespräche anderer Mitglieder werden respektiert und nicht absichtlich gestört.
+- Wer einen Kanal betritt, nimmt Rücksicht auf bereits laufende Gespräche und Gruppenaktivitäten.
+Der Sprachchat soll ein Ort sein, an dem sich jeder wohlfühlen kann. Rücksichtnahme ist wichtiger als Lautstärke. Niemand hat das Recht, anderen durch dominantes, aggressives oder dauerhaft störendes Verhalten den Spielspaß zu nehmen.
+## 6. Verhalten bei gemeinsamen Aktivitäten
+- Absprachen und Zusagen sollten eingehalten werden. Wer verhindert ist, gibt möglichst rechtzeitig Bescheid.
+- Fehler beim Spielen sind kein Grund für Beleidigungen oder persönliche Angriffe.
+- Loot, Gruppenaufteilung und andere spielbezogene Entscheidungen werden nach den vorher vereinbarten Regeln behandelt.
+- Niemand hat Anspruch darauf, dass andere jederzeit helfen oder ihre persönliche Spielzeit nach den eigenen Wünschen ausrichten.
+- Die Entscheidungen des jeweiligen Gruppenleiters werden während der gemeinsamen Aktivität respektiert. Sachliche Rückmeldungen können anschließend in angemessenem Rahmen besprochen werden.
+Wir erwarten keine Perfektion, sondern Teamgeist, Fairness und die Bereitschaft, gemeinsam Lösungen zu finden.
+## 7. Aktivität und Abwesenheit
+- Beruf, Familie, Gesundheit und andere private Verpflichtungen haben selbstverständlich Vorrang.
+- Es wäre von Vorteil, wenn längere Abwesenheiten angekündigt werden, insbesondere wenn feste Aufgaben oder Positionen innerhalb der Gilde betroffen sind.
+- Niemand muss seine privaten Gründe für eine Abwesenheit offenlegen!
+- Unterschiedliche Spielzeiten und Spielweisen werden respektiert. Nicht jedes Mitglied kann jederzeit verfügbar sein.
+## 8. Gildenleitung, Gleichbehandlung und Konsequenzen
+Die Gildenleitung ist dafür verantwortlich, auf die Einhaltung dieser Satzung zu achten und bei Konflikten nach Möglichkeit sachlich und fair zu vermitteln.
+Die Regeln gelten für alle Mitglieder gleichermaßen – unabhängig von Rang, Spielzeit, Bekanntheit oder persönlicher Nähe zur Gildenleitung.
+Auch langjährige Mitglieder, Freunde der Gildenleitung und Offiziere sind verpflichtet, die Satzung einzuhalten. Niemand steht über den Regeln.
+Bei Regelverstößen können je nach Schwere und Wiederholung folgende Maßnahmen ergriffen werden:
+- **Persönlicher Hinweis:** Bei kleineren Verstößen wird zunächst auf das Fehlverhalten hingewiesen.
+- **Verwarnung:** Bei wiederholtem oder deutlicherem Fehlverhalten erfolgt eine Verwarnung.
+- **Vorübergehende Maßnahmen:** Bei Bedarf kann ein vorübergehender Ausschluss aus dem Teamspeak oder anderen Gildenbereichen erfolgen, soweit angemessen und technisch möglich.
+- **Gildenausschluss:** Bei schweren oder wiederholten Verstößen kann ein Ausschluss aus der Gilde erfolgen.
+Bei besonders schwerwiegenden Verstößen, beispielsweise massiven Beleidigungen, Diskriminierung, sexueller Belästigung, Bedrohungen oder extremistischer Propaganda, kann ein sofortiger Ausschluss erfolgen.
+Die Gildenleitung bemüht sich um faire, nachvollziehbare und verhältnismäßige Entscheidungen. Dabei werden die Umstände des jeweiligen Vorfalls berücksichtigt. Gleichzeitig muss die Gemeinschaft vor dauerhaft störendem, beleidigendem oder belästigendem Verhalten geschützt werden.
+Wer ein Problem oder einen Verstoß melden möchte, kann sich vertraulich an die Gildenleitung wenden. Beschwerden werden ernst genommen und möglichst diskret behandelt.
+## 9. KI Nutzung
+Bei der Erstellung unserer Texte und Bilder setzen wir unterstützende Systeme der Künstlichen Intelligenz (KI) ein. Alle Inhalte werden vor der Veröffentlichung von unserer Gildenleitung sorgfältig geprüft, bearbeitet und freigegeben. Wir halten uns dabei strikt an die geltenden gesetzlichen Vorgaben, insbesondere den EU AI Act sowie die Bestimmungen zum Datenschutz und Urheberrecht und es werden dabei keinerlei personenbezogene Daten verwendet werden!
+## 10. Schlusswort und Anerkennung der Satzung
+Diese Regeln sollen niemanden unnötig einschränken, sondern dafür sorgen, dass wir gemeinsam eine angenehme, zuverlässige und langfristig funktionierende Gemeinschaft aufbauen und erhalten.
+Wir möchten zusammen spielen, lachen, Erfolge feiern und auch Niederlagen gemeinsam verkraften – ohne unnötige Streitigkeiten, persönliche Angriffe, Diskriminierung oder Diskussionen, die mit unserem gemeinsamen Hobby nichts zu tun haben. Wir erwarten von jedem Mitglied, dass es diese Grundsätze respektiert und seinen Teil zu einem positiven Gildenklima beiträgt.
+Wer unserer Gilde beitritt, erklärt sich mit dieser Satzung einverstanden und verpflichtet sich, die Regeln einzuhalten.
+Wir wünschen allen Mitgliedern viel Spaß, eine gute Zeit und ein freundliches Miteinander!
+~ Eure Gildenleitung
+</script>
 <script>
 const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -328,7 +450,7 @@ function zeigen() {
   document.getElementById("neu").innerHTML = h || '<div class="m">Noch keine Neuigkeiten</div>';
   liste(); berufeZeigen(); instanzenZeigen(); zusammenZeigen(); bestenZeigen(); statistikZeigen();
   const g = D.info || {};
-  if (g.gegruendet) document.getElementById("stand").textContent += " · gegründet am " + new Date(g.gegruendet * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("gegruendet").textContent = g.gegruendet ? "gegründet am " + new Date(g.gegruendet * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }) + " · " : "";
 }
 function sortKopf() { document.querySelectorAll("th[data-s]").forEach((x) => { x.classList.toggle("an", x.dataset.s === sortS); x.textContent = x.textContent.replace(/ [▾▴]$/, "") + (x.dataset.s === sortS ? (sortAb ? " ▾" : " ▴") : ""); }); }
 document.querySelectorAll("th[data-s]").forEach((th) => th.onclick = () => {
@@ -543,10 +665,46 @@ document.getElementById("t-zusammen").addEventListener("input", (e) => { if (e.t
   try { localStorage.setItem("gilde-gf", JSON.stringify(gf)); } catch (x) {}
   const pos = e.target.selectionStart; e.target.blur(); zusammenZeigen(); const n = document.getElementById("gfLevel"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } });
 document.getElementById("t-zusammen").addEventListener("click", (e) => { const z = e.target.closest("[data-dg]"); if (!z || e.target.closest("[data-id]")) return; dgOffen = dgOffen === z.dataset.dg ? "" : z.dataset.dg; zusammenZeigen(); });
+/* ---------- Reiter „Unsere Gilde“: Fundamente und Satzung (Texte stehen oben in der Datei als einfacher Text) ---------- */
+function gildeText(id) {
+  const t = (document.getElementById(id) || {}).textContent || "";
+  const fett = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  let html = "", liste = false, abschnitt = 0;
+  const zu = () => { if (liste) { html += "</ul>"; liste = false; } };
+  for (const roh of t.split("\n")) {
+    const z = roh.trim(); if (!z) continue;
+    if (z.startsWith("- ")) { if (!liste) { html += "<ul>"; liste = true; } html += `<li>${fett(z.slice(2))}</li>`; continue; }
+    zu();
+    if (z.startsWith("### ")) html += `<h4>${fett(z.slice(4))}</h4>`;
+    else if (z.startsWith("## ")) html += `<h3 id="sz-${++abschnitt}">${fett(z.slice(3))}</h3>`;
+    else if (z.startsWith("# ")) html += `<h2>${fett(z.slice(2))}</h2>`;
+    else if (z.startsWith("> ")) html += `<div class="gt-hinweis">${fett(z.slice(2))}</div>`;
+    else if (z.startsWith("! ")) html += `<div class="gt-motto">${fett(z.slice(2))}</div>`;
+    else if (z.startsWith("~ ")) html += `<div class="gt-unterschrift">${fett(z.slice(2))}</div>`;
+    else html += `<p>${fett(z)}</p>`;
+  }
+  zu(); return html;
+}
+function gildeZeigen() {
+  const box = document.getElementById("t-gilde"); if (box.dataset.fertig) return;
+  // Fundamente: jeder Unterpunkt (### …) wird eine Kachel
+  const tmp = document.createElement("div"); tmp.innerHTML = gildeText("txt-fundamente");
+  const titel = tmp.querySelector("h2"), kacheln = [], motto = [...tmp.querySelectorAll(".gt-motto")].map((m) => m.innerHTML);
+  for (const h of tmp.querySelectorAll("h4")) { let t = "", n = h.nextElementSibling; while (n && n.tagName === "P") { t += n.outerHTML; n = n.nextElementSibling; } kacheln.push(`<div class="gt-wert">${h.outerHTML}${t}</div>`); }
+  const sz = gildeText("txt-satzung"), abschn = [...sz.matchAll(/<h3 id="(sz-\d+)">(.*?)<\/h3>/g)];
+  box.innerHTML = `<div class="gt-fund">${titel ? titel.outerHTML : ""}<div class="gt-werte">${kacheln.join("")}</div>${motto.length ? `<div class="gt-motto-box">${motto.map((m) => `<div>${m}</div>`).join("")}</div>` : ""}</div>
+    <div class="gt-satz">${sz.replace(/(<\/h2>)/, `$1<div class="gt-nav">${abschn.map(([, id, t]) => `<a href="#${id}" data-sz="${id}">${t.replace(/^(\d+)\.\s*/, "§ $1 · ")}</a>`).join("")}</div>`)}</div>`;
+  box.dataset.fertig = "1";
+}
+document.getElementById("t-gilde").addEventListener("click", (e) => { const a = e.target.closest("[data-sz]"); if (!a) return; e.preventDefault();
+  const z = document.getElementById(a.dataset.sz); if (z) z.scrollIntoView({ behavior: "smooth", block: "start" }); });
+document.getElementById("regelnLink").addEventListener("click", (e) => { e.preventDefault(); reiterSetzen("gilde"); merken();
+  document.getElementById("reiter").scrollIntoView({ behavior: "smooth", block: "start" }); });
 let reiter = "mitglieder";
 function reiterSetzen(r) { if (!document.getElementById("t-" + r)) return; reiter = r;
   document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x.dataset.r === r));
-  for (const x of ["mitglieder", "berufe", "instanzen", "zusammen", "besten", "kalender", "statistik"]) document.getElementById("t-" + x).hidden = x !== reiter; }
+  for (const x of ["mitglieder", "berufe", "instanzen", "zusammen", "besten", "kalender", "statistik", "gilde"]) document.getElementById("t-" + x).hidden = x !== reiter;
+  if (r === "gilde") gildeZeigen(); }
 document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiterSetzen(b.dataset.r); merken(); });
 ["t-berufe", "t-besten", "t-instanzen", "t-zusammen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
 const SEITE = ((document.querySelector(".fuss .version") || {}).textContent || "").replace(/^.*Version\s*/, "").trim();   // aus der Fußzeile, damit sie nie auseinanderlaufen
