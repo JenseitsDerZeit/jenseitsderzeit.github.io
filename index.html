@@ -208,6 +208,8 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
 .bf-z.auf { background: rgba(201,162,74,.12); border: 1px solid rgba(201,162,74,.3); border-radius: 5px; margin: 3px 0; } .bf-z.auf .bf-n { color: var(--gold); }
 .bf-info { margin-top: 5px; font-size: 13px; line-height: 1.55; } .bf-info b { font-weight: normal; color: #1eff00; } .bf-info a { display: block; color: #6fa8ff; text-decoration: none; } .bf-info span[data-id] { cursor: pointer; }
 .bf-fuss { font-size: 12px; text-align: center; margin-top: 8px; }
+.erf-letzte { margin-top: 4px; } .erf-letzte > small { display: block; color: var(--leise); font-size: 12px; margin: 2px 0; } .erf-letzte .wert { font-size: 13px; }
+.neu.e i { background: #ffd100; }
 .zw-titel { color: var(--bronze); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin: 14px 0 6px; }
 </style></head>
 <body>
@@ -226,7 +228,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.11</span> · <span id="stand">lädt …</span><span id="zaehler"></span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.12</span> · <span id="stand">lädt …</span><span id="zaehler"></span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -399,9 +401,9 @@ function details(id) {
     <div class="k-kopf"><h2 style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</h2><div>Level ${c.level} · ${esc(c.rasse)} · ${esc(c.klasse)} ${c.baum ? " · " + esc(c.baum) + (ROLLE[c.rolle] ? " (" + ROLLE[c.rolle] + ")" : "") : ""} · ${esc(c.rang)} · zuletzt online ${vor(c.login).replace(/<[^>]+>/g, "")}</div></div>
     <div class="k-inhalt"><div><div class="titel">Ausrüstung <small>${c.ilvl ? "Itemlevel " + c.ilvl.toLocaleString("de-DE") : ""}</small></div>${teile}</div>
       <div>${puppe}
-        <div class="titel" style="margin-top:12px">Berufe</div>${berufe}</div>
+        <div class="titel" style="margin-top:12px">Berufe</div>${berufe}${(d.begleiter || []).length ? `<div class="titel" style="margin-top:12px">Begleiter</div>${d.begleiter.map((b) => `<div class="wert">${b.aktiv ? "🐾 " : ""}${esc(b.name || "?")}<span class="m">Lv ${b.level ?? "?"}${b.art ? " · " + esc(b.art) : ""}</span></div>`).join("")}` : ""}</div>
       <div><div class="titel">Werte</div>${werte || '<div class="m">–</div>'}
-        <div class="titel" style="margin-top:12px">Erfolge</div><div class="wert">Quests abgeschlossen<span>${typeof d.quests === "number" ? d.quests.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Gegner besiegt<span>${typeof d.siege === "number" ? d.siege.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Tode<span>${typeof d.tode === "number" ? d.tode.toLocaleString("de-DE") : "–"}</span></div>
+        <div class="titel" style="margin-top:12px">Erfolge</div><div class="wert">Quests abgeschlossen<span>${typeof d.quests === "number" ? d.quests.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Gegner besiegt<span>${typeof d.siege === "number" ? d.siege.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Tode<span>${typeof d.tode === "number" ? d.tode.toLocaleString("de-DE") : "–"}</span></div>${d.erfolge ? `<div class="wert">Erfolge errungen<span>${d.erfolge.anzahl}</span></div>${(d.erfolge.letzte || []).length ? `<div class="erf-letzte"><small>Zuletzt errungen</small>${d.erfolge.letzte.map(([, n, t]) => `<div class="wert">🏆 ${esc(n)}<span class="m">${t ? new Date(t * 1000).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : ""}</span></div>`).join("")}</div>` : ""}` : ""}
         ${(() => { const z = {}; for (const [i, , n] of d.instanzen || []) z[i] = (z[i] || 0) + n; const l = Object.entries(z).sort((a, b) => b[1] - a[1]);
           return l.length ? `<div class="titel" style="margin-top:12px">Dungeons &amp; Raids</div>` + l.map(([i, n]) => `<div class="wert">${esc(i)}${istRaid(i) ? ' <small class="m">Raid</small>' : ""}<span>${n}× Boss</span></div>`).join("") : ""; })()}</div></div>`;
   document.getElementById("detail").hidden = false;
@@ -615,6 +617,7 @@ function bestenZeigen() {
     ["Wenigste Tode", m.filter((c) => typeof d(c).tode === "number" && c.level >= 30).sort((a, b) => d(a).tode - d(b).tode || b.level - a.level), (c) => `${d(c).tode} <span class="m">(Lv ${c.level})</span>`, "ab Level 30"],
     ["Meiste Dungeon-Siege", m.filter((c) => dgSiege(c, false) > 0).sort((a, b) => dgSiege(b, false) - dgSiege(a, false)), (c) => dgSiege(c, false).toLocaleString("de-DE"), "Boss-Siege"],
     ["Meiste Raid-Siege", m.filter((c) => dgSiege(c, true) > 0).sort((a, b) => dgSiege(b, true) - dgSiege(a, true)), (c) => dgSiege(c, true).toLocaleString("de-DE"), "Boss-Siege"],
+    ["Meiste Erfolge", m.filter((c) => (d(c).erfolge || {}).anzahl > 0).sort((a, b) => d(b).erfolge.anzahl - d(a).erfolge.anzahl), (c) => d(c).erfolge.anzahl.toLocaleString("de-DE")],
     ["Aufsteiger der Woche", m.filter((c) => aufstieg(c) > 0).sort((a, b) => aufstieg(b) - aufstieg(a)), (c) => `+${aufstieg(c)} <span class="m">→ ${c.level}</span>`, "Level in 7 Tagen"],
   ];
   document.getElementById("t-besten").innerHTML = `<div class="karten">${listen.map(([t, l, w, hinweis]) => `<div class="k"><h3>${t} <small>${hinweis || "Top 10"}</small></h3>${l.length ? l.slice(0, 10).map((c, i) =>
