@@ -239,7 +239,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.14</span> · <span id="stand">lädt …</span><span id="zaehler"></span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.15</span> · <span id="stand">lädt …</span><span id="zaehler"></span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -400,7 +400,7 @@ const TIER_ICON = [[/katze|tatze|tiger|panther|löwe|puma|luchs|säbler|pirscher
   [/bär|bear|grizzl/i, "bear"], [/wolf|worg/i, "wolf"], [/eber|keiler|boar|swine/i, "boar"], [/raptor/i, "raptor"],
   [/spinne|lauerer|spider|recluse|tarantula|widow/i, "spider"], [/eule|owl/i, "owl"], [/fledermaus|bat\b/i, "bat"],
   [/krabbe|krebs|klacker|crab|clacker/i, "crab"], [/krokilisk|krokodil|crocolisk|croc/i, "crocolisk"], [/gorilla|affe|ape\b|silverback|yeti/i, "gorilla"],
-  [/hyäne|hyena/i, "hyena"], [/skorpid|skorpion|scorpid|scorpion/i, "scorpid"], [/schreiter|strider/i, "tallstrider"],
+  [/hyäne|hyena/i, "hyena"], [/weitschreiter|ebenenschreiter/i, "tallstrider"], [/skorpid|skorpion|scorpid|scorpion/i, "scorpid"], [/schreiter|strider/i, "tallstrider"],
   [/schildkröte|schnapper|turtle|snapjaw|tortoise/i, "turtle"], [/natter|serpent/i, "windserpent"], [/geier|aasvogel|bussard|kondor|vulture|carrion|buzzard|condor/i, "vulture"]];
 function tierIcon(art) { const t = TIER_ICON.find(([r]) => r.test(art || "")); return t ? "ability_hunter_pet_" + t[1] : "ability_hunter_beasttaming"; }
 function details(id) {
@@ -425,7 +425,8 @@ function details(id) {
     const st = k.hat || (k.hat === null && c.level >= k.ab) ? "ja" : k.hat === null ? "lehrer" : c.level < k.ab ? "spaeter" : "offen";
     const tip = k.hat ? "erlernt" : k.hat === null && c.level >= k.ab ? `beim Lehrer ab Level ${k.ab} (nicht geprüft)` : k.hat === null ? `beim Lehrer ab Level ${k.ab} (nicht prüfbar)` : c.level < k.ab ? `ab Level ${k.ab}` : "Quest noch offen";
     return `<span class="kq ${st}" title="${esc(k.n)}: ${tip}"><i><img src="https://render.worldofwarcraft.com/eu/icons/56/${KQ_ICON[k.n] || "inv_misc_questionmark"}.jpg" alt="" onerror="this.remove()">${st === "offen" ? "<b>!</b>" : ""}</i><small>${esc(KQ_KURZ[k.n] || k.n)}</small></span>`; }).join("")}</div>` : (d.begleiter || []).length ? `<div class="kq-reihe">${d.begleiter.map((b) =>
-    `<span class="kq ${b.aktiv ? "ja" : "stall"}" title="${esc(b.name || "?")}: Level ${b.level ?? "?"}${b.art ? " · " + esc(b.art) : ""}${b.aktiv ? " · aktiv" : " · im Stall"}"><i><img src="https://render.worldofwarcraft.com/eu/icons/56/${tierIcon(b.art)}.jpg" alt="" onerror="this.remove()"></i><small>${esc(b.name || "?")}</small><small class="kq-lv">Lv ${b.level ?? "?"}</small></span>`).join("")}</div>` : "";
+    `<span class="kq ${b.aktiv ? "ja" : "stall"}" title="${esc(b.name || "?")}: Level ${b.level ?? "?"}${b.familie ? " · " + esc(b.familie) : ""}${b.art ? " (" + esc(b.art) + ")" : ""}${b.aktiv ? " · aktiv" : " · im Stall"}"><i><img src="${b.familie && tierIcon(b.familie) !== "ability_hunter_beasttaming" ? `https://render.worldofwarcraft.com/eu/icons/56/${tierIcon(b.familie)}.jpg`
+      : b.familieIcon ? esc(b.familieIcon) : `https://render.worldofwarcraft.com/eu/icons/56/${tierIcon(b.art)}.jpg`}" alt="" onerror="this.remove()"></i><small>${esc(b.name || "?")}</small><small class="kq-lv">Lv ${b.level ?? "?"}</small></span>`).join("")}</div>` : "";
   const berufe = (d.berufe || []).map((b, i) => `<div class="beruf tippbar" data-bf="${i}" title="Antippen: gelernte und offene Rezepte">${esc(b.name)} <span class="m">${b.stufe} / ${b.max}</span> <span class="bf-pf">▸</span><div class="bal"><i style="width:${Math.round(b.stufe / b.max * 100)}%"></i></div></div>`).join("") || '<div class="m">keine</div>';
   document.getElementById("karte").innerHTML = `<button class="zu" type="button">✕</button>
     <div class="k-kopf"><h2 style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</h2><div>Level ${c.level} · ${esc(c.rasse)} · ${esc(c.klasse)} ${c.baum ? " · " + esc(c.baum) + (ROLLE[c.rolle] ? " (" + ROLLE[c.rolle] + ")" : "") : ""} · ${esc(c.rang)} · zuletzt online ${vor(c.login).replace(/<[^>]+>/g, "")}</div></div>
