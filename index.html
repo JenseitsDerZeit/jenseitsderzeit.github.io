@@ -244,7 +244,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.16</span> · <span id="stand">lädt …</span><span id="zaehler"></span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.17</span> · <span id="stand">lädt …</span><span id="zaehler"></span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -557,7 +557,7 @@ function zeigen() {
   document.getElementById("klasse").innerHTML = '<option value="">Alle Klassen</option>' + kl.map((k) => `<option>${esc(k)}</option>`).join("");
   document.getElementById("klasse").value = kl.includes(klAlt) ? klAlt : "";
   let tag = "", h = "";
-  for (const n of D.neuigkeiten.filter((n) => !/befördert|^⬇ /.test(n.text || ""))) { const t = tagName(n.t); if (t !== tag) { tag = t; h += `<div class="tag">${t}</div>`; }
+  for (const n of D.neuigkeiten.filter((n) => !/befördert|^⬇ /.test(n.text || "")).sort((a, b) => (b.t || 0) - (a.t || 0))) { const t = tagName(n.t); if (t !== tag) { tag = t; h += `<div class="tag">${t}</div>`; }
     h += `<div class="neu ${n.art}"><i></i><div>${namenVerlinken(esc(n.text))}<small>${new Date(n.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</small></div></div>`; }
   document.getElementById("neu").innerHTML = h || '<div class="m">Noch keine Neuigkeiten</div>';
   liste(); berufeZeigen(); instanzenZeigen(); zusammenZeigen(); schlafsackZeigen(); bestenZeigen(); statistikZeigen();
