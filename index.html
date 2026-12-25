@@ -155,6 +155,11 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
 .gf-wahl select, .gf-wahl input[type=number] { font: inherit; font-size: 14px; color: var(--text); background: rgba(0,0,0,.35); border: 1px solid var(--linie); border-radius: 6px; padding: 6px 10px; }
 .gf-wahl input[type=number] { width: 140px; } .gf-tw { color: var(--leise); font-size: 14px; }
 .gf-spalten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.ss-spalten { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.ss-spalten .gf-sp:first-child h4 { color: #5fd068; } .ss-spalten .gf-sp:last-child h4 { color: var(--gold); }
+.ss-unter { margin-top: 16px !important; color: var(--leise) !important; } .ss-hinweis { margin-top: 10px; font-size: 13px; }
+.ss-balken { display: inline-block; width: 60px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.1); vertical-align: middle; margin-right: 4px; overflow: hidden; }
+.ss-balken i { display: block; height: 100%; background: var(--gold); }
 .gf-sp h4 { margin: 0 0 6px; font-weight: normal; color: var(--bronze); font-size: 14px; letter-spacing: 1px; } .gf-sp h4 small { color: var(--leise); }
 .gf-z { padding: 4px 0; border-bottom: 1px solid rgba(201,162,74,.08); cursor: pointer; font-size: 14px; } .gf-z small { display: block; color: var(--leise); font-size: 12px; }
 .dw-z { display: grid; grid-template-columns: minmax(160px, 1.3fr) 110px 1.4fr auto; gap: 10px; align-items: center; padding: 6px 4px; border-bottom: 1px solid rgba(201,162,74,.08); cursor: pointer; font-size: 14px; }
@@ -227,10 +232,10 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
 <div class="kopf"><h1>Jenseits der Zeit</h1><div class="unter"><b id="fraktion">Allianz</b> · WoW Forever · <span id="gegruendet"></span><a href="#" id="regelnLink" class="regeln-link">📜 Gildenregeln</a></div></div>
 <div class="zahlen" id="zahlen"></div>
 <div class="haupt">
-  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="zusammen">Gruppen &amp; Raids</button><button data-r="besten">Bestenlisten</button><button data-r="kalender">Kalender</button><button data-r="statistik">Statistik</button><button data-r="gilde">Unsere Gilde</button><small id="anzahl"></small></div>
+  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="zusammen">Gruppen &amp; Raids</button><button data-r="schlafsack">Schlafsack</button><button data-r="besten">Bestenlisten</button><button data-r="kalender">Kalender</button><button data-r="statistik">Statistik</button><button data-r="gilde">Unsere Gilde</button><small id="anzahl"></small></div>
     <div id="t-mitglieder"><div class="werkzeug"><input id="suche" placeholder="Name suchen …"><select id="klasse"><option value="">Alle Klassen</option></select><select id="rolle"><option value="">Alle Rollen</option><option value="tank">Tanks</option><option value="heiler">Heiler</option><option value="dd">Schaden</option></select><select id="stufe"><option value="">Alle Level</option><option value="60">Level 60</option><option value="40">ab 40</option><option value="20">ab 20</option></select></div>
     <div class="tabelle"><table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rolle" class="ausblend">Rolle</th><th data-s="rang" class="ausblend">Rang</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table></div></div>
-    <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div><div id="t-zusammen" hidden></div><div id="t-gilde" hidden></div>
+    <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div><div id="t-schlafsack" hidden></div><div id="t-zusammen" hidden></div><div id="t-gilde" hidden></div>
   </div>
   <div class="seitenleiste">
     <div class="rahmen"><div class="titel">Gildenkalender <small id="kalStand"></small></div>
@@ -239,7 +244,7 @@ td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.15</span> · <span id="stand">lädt …</span><span id="zaehler"></span></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.16</span> · <span id="stand">lädt …</span><span id="zaehler"></span></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -555,7 +560,7 @@ function zeigen() {
   for (const n of D.neuigkeiten.filter((n) => !/befördert|^⬇ /.test(n.text || ""))) { const t = tagName(n.t); if (t !== tag) { tag = t; h += `<div class="tag">${t}</div>`; }
     h += `<div class="neu ${n.art}"><i></i><div>${namenVerlinken(esc(n.text))}<small>${new Date(n.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</small></div></div>`; }
   document.getElementById("neu").innerHTML = h || '<div class="m">Noch keine Neuigkeiten</div>';
-  liste(); berufeZeigen(); instanzenZeigen(); zusammenZeigen(); bestenZeigen(); statistikZeigen();
+  liste(); berufeZeigen(); instanzenZeigen(); zusammenZeigen(); schlafsackZeigen(); bestenZeigen(); statistikZeigen();
   const g = D.info || {};
   document.getElementById("gegruendet").textContent = g.gegruendet ? "gegründet am " + new Date(g.gegruendet * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }) + " · " : "";
 }
@@ -732,6 +737,25 @@ function gfMitglieder() {
   if (!von) return null;
   return D.mitglieder.filter((c) => c.level >= von && c.level <= bis && (c.login || 0) >= grenze && (gf.twinks || !istTwink(c)));
 }
+/* ---------- Reiter „Schlafsack“: Gemütlicher Schlafsack (versteckte Questreihe, 6 Schritte, ab Stufe 14) ---------- */
+function schlafsackZeigen() {
+  const box = document.getElementById("t-schlafsack"); if (!box || !D) return;
+  const ss = (c) => (c.details || {}).schlafsack;
+  const fertig = D.mitglieder.filter((c) => (ss(c) || {}).fertig).sort((a, b) => b.level - a.level || a.name.localeCompare(b.name, "de"));
+  const offen = D.mitglieder.filter((c) => ss(c) && !ss(c).fertig && c.level >= 14)
+    .sort((a, b) => ss(b).schritte - ss(a).schritte || b.level - a.level || a.name.localeCompare(b.name, "de"));
+  const zuJung = D.mitglieder.filter((c) => c.level < 14 && !(ss(c) || {}).fertig).sort((a, b) => b.level - a.level);
+  const ohne = D.mitglieder.filter((c) => !ss(c) && c.level >= 14);
+  const z = (c, info) => `<div class="gf-z" data-id="${c.id}">${nameF(c)}<small>Lv ${c.level}${info ? " · " + info : ""}</small></div>`;
+  const schritt = (c) => { const n = ss(c).schritte; return n ? `<span class="ss-balken"><i style="width:${n / 6 * 100}%"></i></span> Schritt ${n} von 6 erledigt` : "noch nicht begonnen"; };
+  box.innerHTML = `<div class="k"><h3>🛏️ Gemütlicher Schlafsack <small>versteckte Questreihe aus 6 Schritten, ab Stufe 14 · Antippen öffnet die Charakterkarte</small></h3>
+    <div class="gf-spalten ss-spalten">
+      <div class="gf-sp"><h4>✓ Schlafsack-Quest erledigt <small>${fertig.length}</small></h4>${fertig.map((c) => z(c, "")).join("") || '<div class="m">noch niemand</div>'}</div>
+      <div class="gf-sp"><h4>○ Schlafsack-Quest offen <small>${offen.length}</small></h4>${offen.map((c) => z(c, schritt(c))).join("") || '<div class="m">niemand</div>'}
+        ${zuJung.length ? `<h4 class="ss-unter">Noch unter Stufe 14 <small>${zuJung.length}</small></h4>${zuJung.map((c) => z(c, "ab Stufe 14")).join("")}` : ""}
+        ${ohne.length ? `<div class="m ss-hinweis">${ohne.length} ${ohne.length === 1 ? "Charakter wird" : "Charaktere werden"} noch abgefragt …</div>` : ""}</div>
+    </div></div>`;
+}
 function zusammenZeigen() {
   const box = document.getElementById("t-zusammen"); if (!box || !D) return;
   if (box.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;   // nicht beim Tippen neu zeichnen
@@ -815,10 +839,10 @@ document.getElementById("regelnLink").addEventListener("click", (e) => { e.preve
 let reiter = "mitglieder";
 function reiterSetzen(r) { if (!document.getElementById("t-" + r)) return; reiter = r;
   document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x.dataset.r === r));
-  for (const x of ["mitglieder", "berufe", "instanzen", "zusammen", "besten", "kalender", "statistik", "gilde"]) document.getElementById("t-" + x).hidden = x !== reiter;
+  for (const x of ["mitglieder", "berufe", "instanzen", "zusammen", "schlafsack", "besten", "kalender", "statistik", "gilde"]) document.getElementById("t-" + x).hidden = x !== reiter;
   if (r === "gilde") gildeZeigen(); }
 document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b) return; reiterSetzen(b.dataset.r); merken(); besuch("reiter", { r: b.dataset.r }); });
-["t-berufe", "t-besten", "t-instanzen", "t-zusammen", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
+["t-berufe", "t-besten", "t-instanzen", "t-zusammen", "t-schlafsack", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
 const SEITE = ((document.querySelector(".fuss .version") || {}).textContent || "").replace(/^.*Version\s*/, "").trim();   // aus der Fußzeile, damit sie nie auseinanderlaufen
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
 const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
