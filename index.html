@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Jenseits der Zeit · Gilde</title>
+<style>
+:root { --gold: #ffd100; --bronze: #c9a24a; --text: #efe4c8; --leise: #a99f88; --linie: rgba(201,162,74,.22); --karte: linear-gradient(#21180e, #120d07); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; color: var(--text);
+  background: radial-gradient(ellipse at top, #2a1d10 0%, #120b06 55%, #0a0604 100%); }
+.kopf { text-align: center; padding: 28px 16px 10px; }
+.kopf h1 { margin: 0; font-weight: normal; font-size: 46px; color: var(--gold); letter-spacing: .02em; text-shadow: 0 0 22px rgba(255,209,0,.25); }
+.kopf .unter { color: var(--leise); margin-top: 4px; font-size: 16px; } .kopf .unter b { color: #6fa8ff; font-weight: normal; }
+.zahlen { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px auto 6px; max-width: 1320px; padding: 0 12px; }
+.zahl { min-width: 128px; flex: 0 1 150px; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); text-align: center; }
+.z60 { position: relative; cursor: pointer; }
+.z60-dd { position: absolute; z-index: 20; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); min-width: 220px; max-height: 60vh; overflow-y: auto; padding: 6px 0; border: 1px solid var(--bronze); border-radius: 8px; background: linear-gradient(#21180e, #120d07); box-shadow: 0 12px 30px rgba(0,0,0,.8); text-align: left; cursor: default; }
+.z60-dd[hidden] { display: none; }
+.z60-n { display: flex; justify-content: space-between; gap: 14px; padding: 5px 14px; cursor: pointer; white-space: nowrap; }
+.z60-n:hover { background: rgba(201,162,74,.12); }
+.z60-n small { color: var(--leise); font-size: 12px; }
+.z60-leer { padding: 6px 14px; color: var(--leise); }
+.zahl b { display: block; font-weight: normal; font-size: 28px; color: var(--gold); } .zahl span { color: var(--leise); font-size: 13px; }
+.haupt { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; max-width: 1560px; margin: 16px auto 30px; padding: 0 16px; }
+.rahmen { min-width: 0; border: 1px solid var(--linie); border-radius: 10px; background: var(--karte); padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.titel { display: flex; justify-content: space-between; align-items: baseline; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; font-size: 15px; margin-bottom: 10px; }
+.titel small { letter-spacing: 0; text-transform: none; color: var(--leise); font-size: 13px; }
+.werkzeug { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.werkzeug input, .werkzeug select { font: inherit; font-size: 14px; color: var(--text); background: #120d07; border: 1px solid #6b5a3a; border-radius: 5px; padding: 6px 10px; }
+.werkzeug input { flex: 1; min-width: 160px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; color: var(--leise); font-weight: normal; font-size: 13px; padding: 6px 8px; border-bottom: 1px solid var(--linie); cursor: pointer; user-select: none; white-space: nowrap; }
+th.an { color: var(--gold); } .tabelle { overflow-x: auto; } td.rasse { white-space: normal; min-width: 90px; max-width: 190px; font-size: 14px; line-height: 1.25; } td { padding: 7px 8px; border-bottom: 1px solid rgba(201,162,74,.1); white-space: nowrap; }
+tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
+.lv { display: inline-block; min-width: 34px; text-align: center; border: 1px solid #5a4526; border-radius: 4px; padding: 1px 6px; color: var(--gold); }
+.rang { color: var(--leise); font-size: 13px; } .online { color: #5cff9d; } .m { color: var(--leise); }
+.neu-liste { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; max-height: 70vh; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; padding-right: 6px; }
+.neu > div { min-width: 0; overflow-wrap: anywhere; }
+.neu { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 10px; padding: 7px 2px; border-bottom: 1px solid rgba(201,162,74,.1); font-size: 14px; }
+.neu i { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--gold); } .neu.l i { background: #5cff9d; } .neu.n i { background: #6fa8ff; } .neu.w i { background: #8a7a5a; } .neu.d i { background: #6fa8ff; } .neu.r i { background: #c08cff; } .neu.b i { background: #ff8000; } .neu.x i { background: #ffd100; } .neu.x div { color: #ffe27a; } .neu.p i { background: #a335ee; }
+.neu.s { background: linear-gradient(90deg, rgba(255,209,0,.14), transparent); border-left: 2px solid var(--gold); padding-left: 8px; } .neu.s i { background: var(--gold); box-shadow: 0 0 8px var(--gold); } .neu.s div { color: var(--gold); }
+.neu small { display: block; color: var(--leise); font-size: 12px; } .tag { color: var(--bronze); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin: 8px 0 2px; }
+/* Charakter-Details */
+.detail { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(0,0,0,.65); padding: 16px; }
+.detail[hidden] { display: none; }
+.karte { position: relative; width: min(1220px, 100%); max-height: 92vh; overflow: auto; border: 2px solid var(--bronze); border-radius: 10px; background: linear-gradient(#1d150c, #0f0a06); box-shadow: 0 20px 60px rgba(0,0,0,.8); }
+.karte .zu { position: absolute; right: 12px; top: 10px; font: inherit; font-size: 22px; color: var(--leise); background: none; border: 0; cursor: pointer; }
+.k-kopf { text-align: center; padding: 18px 16px 6px; } .k-kopf h2 { margin: 0; font-weight: normal; font-size: 34px; } .k-kopf div { color: var(--leise); }
+.k-inhalt { display: grid; grid-template-columns: 1fr 420px 1fr; gap: 14px; padding: 10px 18px 18px; }
+.puppe { display: grid; grid-template-columns: 44px 1fr 44px; grid-template-rows: auto auto; gap: 8px; }
+.puppe .bild { height: auto; min-height: 400px; }
+.pp-sp { display: flex; flex-direction: column; gap: 7px; }
+.pp-waffen { grid-column: 1 / -1; display: flex; justify-content: center; gap: 10px; }
+.pp { position: relative; width: 44px; height: 44px; padding: 0; border-radius: 6px; border: 2px solid #5a4a30; background: #1a120a; overflow: hidden; cursor: pointer; display: grid; place-items: center; }
+.pp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pp i { font-style: normal; font-size: 11px; color: var(--leise); }
+.pp img + i { display: none; }
+.pp.q0 { border-color: #9d9d9d; } .pp.q1 { border-color: #d8d0bc; } .pp.q2 { border-color: #1eff00; } .pp.q3 { border-color: #0070dd; } .pp.q4 { border-color: #a335ee; } .pp.q5 { border-color: #ff8000; }
+.pp.leer { border: 2px dashed rgba(201,80,60,.55); cursor: default; }
+.pp:hover:not(.leer) { filter: brightness(1.25); }
+.k-inhalt .slot[data-t] { cursor: pointer; } .k-inhalt .slot[data-t]:hover { background: rgba(201,162,74,.08); }
+.g-tip { position: fixed; z-index: 100; max-width: 18rem; background: rgba(20,14,8,.97); border: 1px solid rgba(201,162,74,.7); border-radius: 5px; padding: 8px 11px; font-size: 13px; line-height: 1.45; color: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.7); }
+.g-tip .n { font-size: 15px; } .g-tip .gelb { color: #ffd100; } .g-tip .gruen { color: #1eff00; } .g-tip .m { color: var(--leise); font-size: 12px; }
+.bild { height: 360px; border-radius: 8px; background: #1a120a center bottom/cover no-repeat; border: 1px solid var(--linie); display: grid; place-items: center; color: var(--leise); font-size: 13px; }
+.slot { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 5px 8px; border-bottom: 1px solid rgba(201,162,74,.1); font-size: 14px; }
+.slot small { color: var(--leise); } .q2 { color: #1eff00; } .q3 { color: #0070dd; } .q4 { color: #a335ee; } .q5 { color: #ff8000; } .q1 { color: #fff; } .q0 { color: #9d9d9d; }
+.wert { display: flex; justify-content: space-between; padding: 4px 8px; font-size: 14px; border-bottom: 1px solid rgba(201,162,74,.1); } .wert span { color: #ffd100; } 
+.beruf { margin: 6px 0; font-size: 14px; } .beruf .bal { height: 8px; background: #2a2014; border-radius: 4px; overflow: hidden; margin-top: 3px; } .beruf .bal i { display: block; height: 100%; background: linear-gradient(90deg, #8a6a2a, #ffd100); }
+.fuss .version, .fuss #stand, .fuss #zaehler { opacity: .6; }
+.fuss { text-align: center; color: var(--leise); font-size: 12px; padding: 0 16px 24px; }
+@media (max-width: 520px) { .ausblend2 { display: none; } td, th { padding: 7px 5px; } .zahl { min-width: 140px; } }
+.seitenleiste { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.kal-liste { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; max-height: 75vh; overflow: auto; padding-right: 6px; }
+.kal { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: start; padding: 6px 0; border-bottom: 1px solid var(--linie); }
+.kal:last-child { border-bottom: 0; }
+.kal .datum { text-align: center; border: 1px solid var(--linie); border-radius: 8px; padding: 4px 0; background: rgba(255,209,0,.05); }
+.kal .datum b { display: block; font-size: 20px; color: var(--gold); line-height: 1.1; }
+.kal .datum span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.kal .was { font-size: 15px; } .kal .wann { font-size: 12.5px; opacity: .7; margin-top: 2px; }
+.kal.heute .datum { border-color: var(--gold); box-shadow: 0 0 10px rgba(255,209,0,.35); }
+.kal.ank .was::before { content: "📢 "; }
+.kal .typ { white-space: nowrap; display: inline-block; font-style: normal; font-size: 11px; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; margin-left: 4px; vertical-align: 2px; border: 1px solid var(--linie); color: var(--leise); }
+.kal .typ.tg { color: #40c7eb; border-color: #40c7eb66; } .kal .typ.t0 { color: #ff8000; border-color: #ff800066; } .kal .typ.t1 { color: #6fa8ff; border-color: #6fa8ff66; } .kal .typ.t2 { color: #ff5a5a; border-color: #ff5a5a66; } .kal .typ.t3 { color: #8fd18f; border-color: #8fd18f66; }
+.kal .beschr { font-size: 13px; margin-top: 4px; padding: 4px 8px; border-left: 2px solid var(--linie); color: #e8dcc0; font-style: italic; }
+.kal .anm { font-size: 12.5px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; } .kal .anm .ok { color: #3fd16f; } .kal .anm .vl { color: #ffd100; } .kal .anm .nein { color: #ff6a6a; }
+.kal .anm .namen { flex-basis: 100%; color: var(--leise); font-size: 12px; }
+.kal-zw { margin: 12px 0 4px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--bronze, #c9a24a); }
+.fest { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: center; padding: 4px 0; font-size: 14px; opacity: .85; } .fest > span { text-align: center; font-size: 17px; }
+.fest small { display: block; font-size: 12px; color: var(--leise); } .fest.laeuft { opacity: 1; } .fest.laeuft small { color: #3fd16f; }
+.alt { display: grid; grid-template-columns: 82px 1fr auto; gap: 8px; font-size: 13px; padding: 3px 0; opacity: .55; border-bottom: 1px solid rgba(201,162,74,.08); }
+.alt b { font-weight: normal; } .alt i { font-style: normal; color: var(--leise); font-size: 12px; }
+.nl { cursor: pointer; border-bottom: 1px dotted currentColor; } .nl:hover { filter: brightness(1.3); border-bottom-style: solid; }
+.k.gesamt { grid-column: span 2; }
+.gs { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(201,162,74,.08); }
+.gs:last-child { border-bottom: 0; } .gs-i { font-size: 26px; text-align: center; }
+.gs-t { font-size: 13px; color: var(--leise); letter-spacing: .04em; } .gs b { display: block; font-weight: normal; font-size: 30px; line-height: 1.15; }
+.gs small { color: var(--leise); font-size: 12.5px; }
+@media (max-width: 760px) { .k.gesamt { grid-column: auto; } }
+.kal-link { display: flex; align-items: center; gap: 8px; width: 100%; margin: 2px 0 12px; padding: 9px 12px; border: 1px solid var(--gold); border-radius: 8px;
+  background: linear-gradient(90deg, rgba(255,209,0,.16), rgba(255,209,0,.04)); color: var(--gold); font: inherit; font-size: 15px; letter-spacing: .03em; cursor: pointer; text-align: left; }
+.kal-link span { margin-left: auto; font-size: 20px; line-height: 1; } .kal-link:hover { background: linear-gradient(90deg, rgba(255,209,0,.28), rgba(255,209,0,.08)); box-shadow: 0 0 12px rgba(255,209,0,.25); }
+.kal-mehr { text-align: right; margin-top: 8px; } .kal-mehr button { background: none; border: 0; color: var(--gold); font: inherit; font-size: 13px; cursor: pointer; } .kal-mehr button:hover { text-decoration: underline; }
+.mk-kopf { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.mk-kopf button { background: rgba(0,0,0,.3); border: 1px solid var(--linie); color: var(--gold); border-radius: 6px; padding: 4px 11px; font: inherit; cursor: pointer; }
+.mk-kopf button:hover { border-color: var(--gold); } .mk-kopf h3 { margin: 0 10px 0 6px; font-weight: normal; font-size: 22px; color: #e8dcc0; min-width: 190px; }
+.mk-leg { display: flex; gap: 12px; flex-wrap: wrap; margin-left: auto; font-size: 12.5px; color: var(--leise); } .mk-leg i, .mz-e i { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 5px; vertical-align: 1px; }
+.mk { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 12px; }
+.mk-gitter { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--linie); border-radius: 8px; overflow: hidden; background: rgba(0,0,0,.2); }
+.mk-wt { text-align: center; padding: 6px 0; font-size: 12px; letter-spacing: .1em; color: var(--gold); background: rgba(201,162,74,.08); border-bottom: 1px solid var(--linie); } .mk-wt.we { color: var(--leise); }
+.mz { min-height: 86px; padding: 4px 5px; border-right: 1px solid rgba(201,162,74,.12); border-bottom: 1px solid rgba(201,162,74,.12); cursor: pointer; min-width: 0; }
+.mz:nth-child(7n) { border-right: 0; } .mz.we { background: rgba(0,0,0,.18); } .mz.aus { opacity: .45; } .mz:hover { background: rgba(255,209,0,.05); }
+.mz.gew { background: rgba(255,209,0,.09); } .mz-nr { text-align: right; font-size: 13px; color: #d8ccb0; margin-bottom: 2px; }
+.mz.heute .mz-nr { float: right; background: var(--gold); color: #1a1208; border-radius: 3px; padding: 0 5px; } .mz.heute .mz-nr + * { clear: both; }
+.mz-e { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; color: #e8dcc0; } .mz-mehr { font-size: 11px; color: var(--leise); }
+.mk-tag { border: 1px solid var(--linie); border-radius: 8px; padding: 10px 12px; background: rgba(0,0,0,.2); align-self: start; }
+.mk-tag h4 { margin: 0 0 8px; font-weight: normal; color: var(--gold); font-size: 16px; border-bottom: 1px solid var(--linie); padding-bottom: 6px; }
+.tz { display: grid; grid-template-columns: 3px 64px 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid rgba(201,162,74,.08); } .tz > b { border-radius: 2px; }
+.tz-zeit { color: var(--gold); font-size: 13.5px; } .tz-titel { font-size: 14.5px; } .tz-meta { font-size: 12px; color: var(--leise); }
+.tz-beschr { font-size: 12.5px; font-style: italic; margin-top: 3px; color: #e8dcc0; } .tz-anm { font-size: 12px; margin-top: 3px; color: var(--leise); } .tz-anm .ok { color: #3fd16f; } .tz-anm .vl { color: #ffd100; }
+.mk-hinweis { margin-top: 8px; font-size: 12px; color: var(--leise); }
+@media (max-width: 900px) { .mk { grid-template-columns: 1fr; } .mz { min-height: 58px; } .mz-e span { display: none; } }
+.kal-leer { opacity: .65; font-style: italic; font-size: 14px; padding: 4px 0; }
+.toast-v { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--karte); border: 1px solid var(--gold); color: var(--gold); padding: 8px 16px; border-radius: 8px; z-index: 99; }
+@media (max-width: 1200px) { .haupt { grid-template-columns: minmax(0, 1fr); } .haupt > .seitenleiste { order: -1; } .seitenleiste { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } .neu-liste { max-height: 230px; } }
+@media (max-width: 860px) { .haupt { grid-template-columns: 1fr; } .k-inhalt { grid-template-columns: 1fr; } .ausblend { display: none; } .kopf h1 { font-size: 34px; } }
+
+.reiter { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; border-bottom: 1px solid var(--linie); }
+.reiter button { font: inherit; font-size: 15px; letter-spacing: 1px; color: var(--leise); background: none; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; padding: 7px 14px; cursor: pointer; }
+.reiter button.an { color: var(--gold); border-color: var(--linie); background: rgba(255,209,0,.05); }
+.reiter small { margin-left: auto; color: var(--leise); font-size: 13px; }
+td.rolle { font-size: 14px; } td.rolle.gv { color: var(--gold); }
+td small.spec { display: block; font-size: 12px; color: var(--gold); opacity: .8; } td small.twink { display: block; font-size: 12px; color: var(--gold); opacity: .8; }
+.karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+* { scrollbar-width: thin; scrollbar-color: #6b5530 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #6b5530; border-radius: 4px; } ::-webkit-scrollbar-thumb:hover { background: #8a6a2a; }
+.k { border: 1px solid var(--linie); border-radius: 8px; padding: 10px 12px; background: rgba(0,0,0,.18); }
+.k h3 { margin: 0 0 8px; font-weight: normal; font-size: 16px; color: var(--gold); display: flex; justify-content: space-between; } .k h3 small { color: var(--leise); font-size: 12px; }
+.k .zeile { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 4px 0; font-size: 14px; border-bottom: 1px solid rgba(201,162,74,.08); cursor: pointer; }
+.k .zeile b { font-weight: normal; color: var(--gold); } .k .zeile i { font-style: normal; color: var(--leise); text-align: center; }
+.k .zeile i.p1 { color: #ffd100; } .k .zeile i.p2 { color: #d8d8d8; } .k .zeile i.p3 { color: #cd7f32; }
+.k .liste { max-height: 330px; overflow: auto; padding-right: 10px; scrollbar-gutter: stable; }
+.bal2 { height: 5px; background: #2a2014; border-radius: 3px; overflow: hidden; grid-column: 2 / 4; margin-top: -2px; } .bal2 i { display: block; height: 100%; background: linear-gradient(90deg, #8a6a2a, #ffd100); }
+.sb { display: grid; grid-template-columns: 150px 1fr 36px; gap: 8px; align-items: center; font-size: 14px; padding: 3px 0; }
+.sb .bal3 { height: 14px; background: #2a2014; border-radius: 3px; overflow: hidden; } .sb .bal3 i { display: block; height: 100%; border-radius: 3px; }
+.sb b { font-weight: normal; color: var(--gold); text-align: right; }
+.rz-suche { margin: 4px 0 10px; }
+.rz-suche input { width: 100%; box-sizing: border-box; padding: 9px 12px; font: inherit; font-size: 15px; color: var(--text); background: rgba(0,0,0,.35); border: 1px solid var(--linie); border-radius: 6px; }
+.rz-suche input:focus { outline: none; border-color: var(--bronze); }
+#rzTreffer { margin-top: 6px; }
+.rz-zahl { color: var(--leise); font-size: 12px; margin: 4px 2px; }
+.rz-z { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 12px; padding: 6px 4px; border-bottom: 1px solid rgba(201,162,74,.1); font-size: 14px; }
+.rz-z .rz-n { color: var(--gold); } .rz-z small { color: var(--leise); margin-left: 8px; font-size: 12px; }
+.rz-wer span { cursor: pointer; } .rz-wer span:hover { filter: brightness(1.3); }
+#t-zusammen > .k { margin-bottom: 14px; }
+.gf-wahl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.gf-wahl select, .gf-wahl input[type=number] { font: inherit; font-size: 14px; color: var(--text); background: rgba(0,0,0,.35); border: 1px solid var(--linie); border-radius: 6px; padding: 6px 10px; }
+.gf-wahl input[type=number] { width: 140px; } .gf-tw { color: var(--leise); font-size: 14px; }
+.gf-spalten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.reiter button.gesperrt { opacity: .35; cursor: not-allowed; filter: grayscale(1); } .reiter button.gesperrt:hover { color: var(--leise); }
+body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
+.gl-tor { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; background: radial-gradient(ellipse at top, #2a1d0e, #0d0905 70%); }
+.gl-box { width: 340px; max-width: 100%; border: 2px solid var(--bronze); border-radius: 10px; background: var(--karte); padding: 26px 24px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.8); }
+.gl-titel { font-size: 32px; color: var(--gold); text-shadow: 0 0 22px rgba(255,209,0,.25); } .gl-unter { color: var(--leise); font-size: 14px; margin: 4px 0 20px; }
+.gl-box label { display: block; text-align: left; font-size: 13px; color: var(--leise); margin-bottom: 4px; }
+.gl-box input[type=password] { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: var(--text); background: #120d07; border: 1px solid var(--bronze); border-radius: 6px; padding: 9px 10px; }
+.gl-box .gl-merk { display: flex; align-items: center; gap: 8px; margin: 12px 0 16px; color: #cfc3a4; }
+.gl-knopf { width: 100%; font: inherit; font-size: 16px; color: #fff3cf; background: #6b4d1c; border: 1px solid var(--bronze); border-radius: 6px; padding: 9px; cursor: pointer; } .gl-knopf[disabled] { opacity: .6; }
+.gl-fehler { color: #ff8a7a; font-size: 13px; min-height: 1.2em; margin-top: 10px; } .gl-klein { color: var(--leise); font-size: 12px; margin-top: 8px; }
+.gl-ab { color: var(--leise); } .gl-ab:hover { color: var(--gold); }
+.gh-p { margin: 0 0 8px; line-height: 1.6; } .gh-warn { margin: 10px 0 0; padding: 7px 12px; border: 1px solid #a33a2d; border-radius: 6px; color: #ffb4a8; text-align: center; letter-spacing: .5px; }
+.gh-schritt { color: var(--leise); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2px; }
+.gh-knopf { font: inherit; font-size: 14px; color: #fff3cf; background: #6b4d1c; border: 1px solid var(--bronze); border-radius: 6px; padding: 7px 16px; cursor: pointer; margin-top: 8px; text-decoration: none; display: inline-block; }
+.gh-knopf.zwei { background: rgba(0,0,0,.3); color: var(--gold); } .gh-knopf:hover { filter: brightness(1.15); } .gh-knopf[disabled] { opacity: .5; cursor: default; }
+.gh-wahl { font: inherit; font-size: 15px; color: var(--text); background: #120d07; border: 1px solid var(--bronze); border-radius: 6px; padding: 7px 10px; min-width: 260px; max-width: 100%; margin-top: 6px; }
+.gh-cmd { margin: 8px 0 0; padding: 10px 12px; background: #012456; color: #efefef; border-radius: 6px; font: 13px Consolas, "Courier New", monospace; white-space: pre-wrap; word-break: break-all; user-select: all; }
+.gh-ol { margin: 4px 0 0; padding-left: 22px; line-height: 1.7; } .gh-ok { color: #5fd068; } .gh-fehler { color: #ff8a7a; margin-top: 8px; min-height: 1em; }
+.gh-chip { display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 12px; margin: 4px 6px 0 0; border: 1px solid var(--linie); }
+.gh-chip.aktiv { color: #5fd068; border-color: #3b6d11; } .gh-chip.wartet, .gh-chip.reserviert { color: #efa53a; border-color: #85520b; }
+#t-helfer > .k, #t-helfer > .gf-spalten { margin-bottom: 14px; } .gh-raus { border-color: #7a3a24 !important; } .gh-klein { color: var(--leise); font-size: 13px; margin-top: 8px; }
+.ss-spalten { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.ss-spalten .gf-sp:first-child h4 { color: #5fd068; } .ss-spalten .gf-sp:last-child h4 { color: var(--gold); }
+.ss-unter { margin-top: 16px !important; color: var(--leise) !important; } .ss-hinweis { margin-top: 10px; font-size: 13px; }
+.ss-balken { display: inline-block; width: 60px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.1); vertical-align: middle; margin-right: 4px; overflow: hidden; }
+.ss-balken i { display: block; height: 100%; background: var(--gold); }
+.gf-sp h4 { margin: 0 0 6px; font-weight: normal; color: var(--bronze); font-size: 14px; letter-spacing: 1px; } .gf-sp h4 small { color: var(--leise); }
+.gf-z { padding: 4px 0; border-bottom: 1px solid rgba(201,162,74,.08); cursor: pointer; font-size: 14px; } .gf-z small { display: block; color: var(--leise); font-size: 12px; }
+.dw-z { display: grid; grid-template-columns: minmax(160px, 1.3fr) 110px 1.4fr auto; gap: 10px; align-items: center; padding: 6px 4px; border-bottom: 1px solid rgba(201,162,74,.08); cursor: pointer; font-size: 14px; }
+.dw-z:hover, .dw-z.auf { background: rgba(201,162,74,.07); } .dw-n { color: var(--text); } .dw-l { color: var(--gold); font-size: 13px; } .dw-b b { color: var(--gold); font-weight: normal; } .dw-w { font-size: 12px; }
+.dw-namen { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 6px 10px 10px; font-size: 14px; } .dw-namen span { cursor: pointer; }
+.rb-ruf .wert span { color: var(--leise); }
+@media (max-width: 700px) { .gf-spalten { grid-template-columns: 1fr; } .dw-z { grid-template-columns: 1fr auto; } .dw-w, .dw-l { display: none; } }
+.lk-hin { text-transform: none; letter-spacing: 0; color: var(--leise); font-size: 12px; margin-left: 8px; }
+.lk-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.lk { padding: 8px 10px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); cursor: pointer; }
+.lk:hover, .lk.auf { border-color: var(--bronze); }
+.lk-k { font-size: 14px; margin-bottom: 6px; } .lk-k small { display: block; margin-top: 1px; }
+.lk-k small { color: var(--leise); font-size: 12px; } .lk-k b { font-weight: normal; color: #e8a060; }
+.lk-liste { margin-top: 10px; } .lk-liste input { width: 100%; box-sizing: border-box; padding: 7px 10px; margin: 4px 0 8px; font: inherit; font-size: 14px; color: var(--text); background: rgba(0,0,0,.35); border: 1px solid var(--linie); border-radius: 6px; }
+.lk-namen { columns: 3 240px; column-gap: 18px; font-size: 14px; }
+.lk-r { padding: 3px 6px; color: var(--text); break-inside: avoid; cursor: pointer; border-radius: 5px; } .lk-r:hover { background: rgba(201,162,74,.08); }
+.lk-r.auf { background: rgba(201,162,74,.12); border: 1px solid var(--linie); margin: 3px 0; padding: 6px 8px; } .lk-r.auf > span { color: var(--gold); }
+.lk-info { margin-top: 5px; font-size: 13px; line-height: 1.5; color: var(--text); } .lk-info b { font-weight: normal; color: #1eff00; }
+.lk-wo { margin-top: 5px; color: var(--leise); } .lk-wo a { display: block; color: #6fa8ff; text-decoration: none; } .lk-wo a:hover { color: #9cc4ff; }
+.regeln-link { color: var(--gold); text-decoration: none; } .regeln-link:hover { filter: brightness(1.25); }
+#t-gilde { color: var(--text); line-height: 1.6; }
+#t-gilde h2 { margin: 6px 0 14px; font-weight: normal; color: var(--gold); font-size: 22px; letter-spacing: .04em; text-align: center; }
+.gt-werte { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.gt-wert { padding: 12px 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); }
+.gt-wert h4 { margin: 0 0 6px; font-weight: normal; color: var(--gold); font-size: 17px; } .gt-wert p { margin: 0; font-size: 15px; }
+.gt-motto-box { margin: 16px auto 26px; max-width: 760px; text-align: center; padding: 14px 18px; border: 1px solid var(--bronze); border-radius: 10px; background: radial-gradient(ellipse at center, rgba(255,209,0,.10), transparent 70%); }
+.gt-motto-box div:first-child { color: var(--bronze); letter-spacing: 2px; font-size: 13px; } .gt-motto-box div + div { color: var(--gold); font-size: 21px; margin-top: 4px; text-shadow: 0 0 14px rgba(255,209,0,.25); }
+.gt-satz { border-top: 1px solid var(--linie); padding-top: 8px; }
+.gt-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+.gt-nav a { font-size: 13px; color: var(--text); text-decoration: none; padding: 4px 10px; border: 1px solid var(--linie); border-radius: 14px; background: rgba(0,0,0,.25); } .gt-nav a:hover { border-color: var(--bronze); color: var(--gold); }
+#t-gilde .gt-satz h3 { margin: 22px 0 6px; font-weight: normal; color: var(--gold); font-size: 19px; scroll-margin-top: 14px; }
+#t-gilde h4 { margin: 12px 0 4px; font-weight: normal; color: var(--bronze); font-size: 16px; }
+#t-gilde p { margin: 6px 0; font-size: 15px; } #t-gilde ul { margin: 4px 0 8px; padding-left: 22px; } #t-gilde li { margin: 3px 0; font-size: 15px; } #t-gilde li::marker { color: var(--bronze); }
+#t-gilde li b, #t-gilde .gt-hinweis b { color: var(--gold); font-weight: normal; }
+.gt-hinweis { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--bronze); background: rgba(201,162,74,.07); border-radius: 0 6px 6px 0; font-size: 15px; }
+.gt-unterschrift { margin-top: 14px; text-align: right; color: var(--gold); font-style: italic; font-size: 16px; }
+.beruf.tippbar { cursor: pointer; border-radius: 5px; padding: 2px 4px; margin-left: -4px; margin-right: -4px; } .beruf.tippbar:hover { background: rgba(201,162,74,.08); } .beruf .bf-pf { color: var(--bronze); font-size: 12px; }
+.bf-hinter { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(0,0,0,.55); padding: 16px; }
+.bf-box { position: relative; width: min(600px, 100%); max-height: 88vh; display: flex; flex-direction: column; border: 2px solid var(--bronze); border-radius: 10px; background: linear-gradient(#21180e, #0f0a06); box-shadow: 0 20px 60px rgba(0,0,0,.85); padding: 16px 18px; }
+.bf-box .zu { position: absolute; right: 12px; top: 8px; font: inherit; font-size: 20px; color: var(--leise); background: none; border: 0; cursor: pointer; }
+.bf-titel { color: var(--gold); font-size: 17px; margin-bottom: 8px; }
+.bf-leiste { position: relative; height: 22px; background: #050403; border: 1px solid #3a2c18; border-radius: 3px; overflow: hidden; }
+.bf-leiste i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(180deg, #c9a24a, #8a6a2a); } .bf-leiste span { position: relative; display: grid; place-items: center; height: 100%; font-size: 13px; color: #fff; text-shadow: 0 0 2px #000, 0 1px 1px #000; }
+.bf-reiter { display: flex; gap: 6px; margin: 10px 0 8px; }
+.bf-reiter button { flex: 1; font: inherit; font-size: 14px; padding: 6px 10px; cursor: pointer; color: #cfc3a4; background: rgba(0,0,0,.3); border: 1px solid rgba(201,162,74,.3); border-radius: 5px; }
+.bf-reiter button.an { color: var(--gold); border-color: #c9a227; background: rgba(201,162,74,.16); } .bf-reiter button:last-child.an { color: #e8a060; border-color: #b8743a; background: rgba(232,160,96,.12); }
+.bf-suche { width: 100%; box-sizing: border-box; padding: 8px 12px; font: inherit; font-size: 15px; color: var(--text); background: rgba(0,0,0,.35); border: 1px solid var(--linie); border-radius: 6px; margin-bottom: 8px; }
+.bf-liste { overflow-y: auto; flex: 1; min-height: 120px; }
+.bf-z { padding: 5px 8px; border-bottom: 1px solid rgba(201,162,74,.08); cursor: pointer; font-size: 14px; } .bf-z:hover { background: rgba(201,162,74,.06); }
+.bf-z small { float: right; color: var(--leise); font-size: 12px; margin-left: 10px; }
+.bf-z.auf { background: rgba(201,162,74,.12); border: 1px solid rgba(201,162,74,.3); border-radius: 5px; margin: 3px 0; } .bf-z.auf .bf-n { color: var(--gold); }
+.bf-info { margin-top: 5px; font-size: 13px; line-height: 1.55; } .bf-info b { font-weight: normal; color: #1eff00; } .bf-info a { display: block; color: #6fa8ff; text-decoration: none; } .bf-info span[data-id] { cursor: pointer; }
+.bf-fuss { font-size: 12px; text-align: center; margin-top: 8px; }
+.erf-letzte { margin-top: 4px; } .erf-letzte > small { display: block; color: var(--leise); font-size: 12px; margin: 2px 0; } .erf-letzte .wert { font-size: 13px; }
+.neu.e i { background: #ffd100; }
+.zw-titel { color: var(--bronze); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin: 14px 0 6px; }
+.kq-reihe{display:flex;justify-content:center;gap:10px;margin:0 0 12px}
+.kq{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px}
+.kq i{position:relative;width:38px;height:38px;border:2px solid #6b5a3a;border-radius:4px;overflow:hidden;background:#1a140c;display:block}
+.kq i img{width:100%;height:100%;object-fit:cover;display:block}
+.kq small{font-size:11px;color:#ffd100;text-align:center;line-height:1.15}
+.kq.ja i{border-color:#ffd100;box-shadow:0 0 8px rgba(255,209,0,.35)}
+.kq.offen img,.kq.spaeter img,.kq.lehrer img{filter:grayscale(1);opacity:.45}
+.kq.offen img{opacity:.75}.kq.offen i{border-color:#c98a00}.kq.offen small{color:#c98a00}
+.kq.spaeter small,.kq.lehrer small{color:#8a7f6c}
+.kq small.kq-lv{color:#8a7f6c;font-size:10px;margin-top:-2px}.kq.stall img{opacity:.85}
+.kq i b{position:absolute;right:1px;bottom:0;color:#ffd100;font-size:15px;text-shadow:0 0 3px #000}.kq-offen{color:#ffd100}
+</style></head>
+<body>
+<div class="kopf"><h1>Jenseits der Zeit</h1><div class="unter"><b id="fraktion">Allianz</b> · WoW Forever · <span id="gegruendet"></span><a href="#" id="regelnLink" class="regeln-link">📜 Gildenregeln</a></div></div>
+<div class="zahlen" id="zahlen"></div>
+<div class="haupt">
+  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="zusammen">Gruppen &amp; Raids</button><button data-r="schlafsack">Schlafsack</button><button data-r="besten">Bestenlisten</button><button data-r="kalender">Kalender</button><button data-r="statistik">Statistik</button><button data-r="gilde">Unsere Gilde</button><button data-r="helfer">Gilden-Helfer</button><small id="anzahl"></small></div>
+    <div id="t-mitglieder"><div class="werkzeug"><input id="suche" placeholder="Name suchen …"><select id="klasse"><option value="">Alle Klassen</option></select><select id="rolle"><option value="">Alle Rollen</option><option value="tank">Tanks</option><option value="heiler">Heiler</option><option value="dd">Schaden</option></select><select id="stufe"><option value="">Alle Level</option><option value="60">Level 60</option><option value="40">ab 40</option><option value="20">ab 20</option></select></div>
+    <div class="tabelle"><table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rolle" class="ausblend">Rolle</th><th data-s="rang" class="ausblend">Rang</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table></div></div>
+    <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div><div id="t-schlafsack" hidden></div><div id="t-zusammen" hidden></div><div id="t-gilde" hidden></div><div id="t-helfer" hidden></div>
+  </div>
+  <div class="seitenleiste">
+    <div class="rahmen"><div class="titel">Gildenkalender <small id="kalStand"></small></div>
+      <button class="kal-link" onclick="reiterSetzen('kalender'); merken(); document.getElementById('reiter').scrollIntoView({ behavior: 'smooth' })">📅 Zum Monatskalender <span>›</span></button>
+      <div class="kal-liste" id="kal"></div></div>
+    <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
+  </div>
+</div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.21</span> · <span id="stand">lädt …</span><span id="zaehler"></span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
+<!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
+<script type="text/plain" id="txt-fundamente">
+# 🛡️ UNSERE WERTE – DAS FUNDAMENT UNSERER GILDE
+### 🏰 1. Gemeinschaft steht an erster Stelle
+Wir behandeln einander mit Respekt und Hilfsbereitschaft. Der Mensch hinter dem Charakter ist wichtiger als Ausrüstung, Rang oder Leistung.
+### 🌿 2. Das echte Leben geht immer vor
+Familie, Freunde, Arbeit und Gesundheit haben Vorrang. Niemand muss sich für eine Pause oder fehlende Spielzeit rechtfertigen.
+### ⚔️ 3. Gemeinsam statt gegeneinander
+Wir helfen Neulingen, unterstützen einander beim Leveln und erleben Dungeons und Raids als Team.
+### 🗳️ 4. Jeder darf mitbestimmen
+Unser Gildenname und unsere Ränge werden demokratisch gewählt. Ideen und konstruktive Kritik sind willkommen.
+### 🤝 5. Respekt und Zusammenhalt
+Beleidigungen, Ausgrenzung und unnötige Dramen haben bei uns keinen Platz.
+### 🐉 6. Der Geist von WoW Classic
+Wir möchten Azeroth gemeinsam entdecken, Abenteuer erleben und Erinnerungen schaffen – ohne Leistungsdruck und ohne Zwang.
+! 🔥 UNSER MOTTO:
+! Zurück zu den Wurzeln. Gemeinsam in eine neue Zeit. FOREVER!
+</script>
+<script type="text/plain" id="txt-satzung">
+# 📜 Gildensatzung – Regeln für ein respektvolles Miteinander
+## 1. Unser Grundgedanke
+Wir sind eine Gemeinschaft von Spielern, die gemeinsam Spaß am Spiel haben, sich gegenseitig unterstützen und eine angenehme Atmosphäre genießen möchten. Bei uns stehen der Zusammenhalt, der respektvolle Umgang und die Freude am gemeinsamen Spielen im Vordergrund.
+Jedes Gildenmitglied trägt dazu bei, dass sich alle willkommen fühlen. Wir erwarten deshalb von jedem Mitglied ein faires, freundliches und rücksichtsvolles Verhalten.
+Unsere Gilde soll ein Ort sein, an dem wir vom Alltag abschalten, gemeinsam spielen und eine gute Zeit verbringen können – frei von unnötigen Konflikten, persönlichen Angriffen und gesellschaftlichen Streitigkeiten.
+## 2. Respekt und Umgang miteinander
+- Wir begegnen allen Gildenmitgliedern mit Respekt, unabhängig von Herkunft, Alter, Geschlecht, Spielweise oder persönlichen Lebensumständen.
+- Beleidigungen, persönliche Angriffe, Mobbing, Provokationen und absichtliches Schlechtmachen anderer Mitglieder werden nicht toleriert.
+- Meinungsverschiedenheiten werden sachlich und respektvoll geklärt. Persönliche Konflikte gehören nicht in den öffentlichen Discord.
+- Niemand wird wegen seiner Leistung, seiner Erfahrung oder seiner Spielweise lächerlich gemacht.
+- Jeder achtet die persönlichen Grenzen anderer Mitglieder. Ein Nein ist zu akzeptieren.
+- Spaß und Humor sind ausdrücklich erwünscht, dürfen aber nicht als Vorwand für Beleidigungen, Diskriminierung oder Belästigung dienen.
+## 3. Politik, Religion, Extremismus und gesellschaftliche Streitthemen
+Unsere Gilde ist ein Ort für gemeinsames Spielen, Unterhaltung und eine angenehme Gemeinschaft. Damit das so bleibt, gelten folgende verbindliche Regeln.
+### Politik und Religion
+- Politische Diskussionen, parteipolitische Streitgespräche und religiöse Auseinandersetzungen sind in der Gilde tabu.
+- Missionierungsversuche, politische Propaganda und das Aufdrängen persönlicher Weltanschauungen sind nicht erwünscht.
+- Gesellschaftliche Streitthemen, die erfahrungsgemäß zu Konflikten, Provokationen oder persönlichen Angriffen führen, werden nicht in der Gilde diskutiert.
+- Niemand muss sich für seine persönlichen Überzeugungen rechtfertigen oder sich an solchen Diskussionen beteiligen.
+### Extremismus und menschenverachtende Ansichten
+- Extremistische Propaganda und die Verherrlichung extremistischer Ideologien haben in unserer Gilde keinen Platz.
+- Rassismus, Antisemitismus, Fremdenfeindlichkeit und andere Formen gruppenbezogener Menschenfeindlichkeit werden nicht toleriert.
+- Gewaltverherrlichende, menschenverachtende oder entwürdigende Äußerungen sind untersagt.
+- Die Verbreitung entsprechender Propaganda, Symbole oder Inhalte zur Einschüchterung, Provokation oder Unterstützung extremistischer Ideologien ist nicht gestattet.
+### Sexismus, Diskriminierung und Belästigung
+- Sexistische Sprüche, frauenfeindliche oder männerfeindliche Herabwürdigungen und abwertende Äußerungen aufgrund des Geschlechts sind nicht akzeptabel.
+- Homophobie, Transfeindlichkeit und die Abwertung von Menschen aufgrund ihrer sexuellen Orientierung oder Geschlechtsidentität werden nicht geduldet.
+- Diskriminierung aufgrund von Herkunft, Hautfarbe, Nationalität, Behinderung, Alter oder anderen persönlichen Merkmalen ist untersagt.
+- Unerwünschte sexuelle Anspielungen, aufdringliche Kommentare, sexuelle Belästigung und wiederholte Annäherungsversuche trotz klarer Ablehnung sind nicht akzeptabel.
+- Niemand wird wegen seines Aussehens, seiner persönlichen Lebensweise oder anderer persönlicher Merkmale verspottet, ausgegrenzt oder herabgewürdigt.
+- Diskriminierende Aussagen werden nicht dadurch akzeptabel, dass sie als Witz, Ironie, schwarzer Humor oder persönliche Meinung bezeichnet werden.
+- Jeder respektiert die persönlichen Grenzen anderer Mitglieder. Niemand darf unter Druck gesetzt, eingeschüchtert oder zu persönlichen Angaben oder Gesprächen gedrängt werden.
+> **Bitte beachtet:** Diese Regeln dienen dem Schutz eines respektvollen Miteinanders und nicht der Bewertung persönlicher Lebensentwürfe!
+> **Geltungsbereich:** Diese Regeln gelten im Gildenchat, in privaten Gildenkanälen, im Sprachchat sowie bei gemeinsamen Gildenaktivitäten. Bei schweren Verstößen kann die Gildenleitung unmittelbar eingreifen!
+## 4. Gildenchat
+Der Gildenchat dient dem Austausch rund um das Spiel, der Organisation gemeinsamer Aktivitäten und der allgemeinen Unterhaltung.
+- Spam, Nachrichtenfluten, Provokationen und absichtliches Stören der Kommunikation sind zu vermeiden.
+- Werbung, unerwünschte Links oder Inhalte, die der Gilde schaden oder andere Mitglieder belästigen, sind nicht erwünscht.
+- Konflikte und Beschwerden werden nicht öffentlich ausgetragen, sondern mit den zuständigen Gildenleitern besprochen.
+- Ein freundlicher Umgangston ist jederzeit einzuhalten.
+- Wiederholtes Provozieren, das bewusste Anheizen von Streitigkeiten und das gezielte Gegeneinanderausspielen von Mitgliedern werden nicht toleriert.
+## 5. Sprachchat-Disziplin
+Der Sprachchat ist ein zentraler Treffpunkt unserer Gemeinschaft. Damit alle Mitglieder ungestört spielen und miteinander kommunizieren können, gelten folgende Regeln:
+- Wir lassen andere ausreden und fallen niemandem absichtlich ins Wort.
+- Dauerhaftes Reinrufen, Schreien, laute Störgeräusche, Soundboards oder das Abspielen störender Geräusche sind zu unterlassen.
+- Das Mikrofon ist so einzustellen, dass andere Mitglieder nicht durch unnötige Hintergrundgeräusche gestört werden.
+- Wer Hintergrundgeräusche verursacht, nutzt bei Bedarf bitte die Stummschaltung.
+- In Gruppenaktivitäten, Raids oder gemeinsamen Unternehmungen haben spielbezogene Absprachen Vorrang.
+- Gespräche werden nicht absichtlich gestört. Auch wiederholtes Wechseln zwischen Kanälen, unangemessenes Verhalten oder das gezielte Belästigen anderer Mitglieder sind nicht akzeptabel.
+- Die Regeln zu Politik, Religion, Extremismus, Sexismus, Diskriminierung und persönlichen Angriffen gelten selbstverständlich auch im Teamspeak.
+- Private Gespräche anderer Mitglieder werden respektiert und nicht absichtlich gestört.
+- Wer einen Kanal betritt, nimmt Rücksicht auf bereits laufende Gespräche und Gruppenaktivitäten.
+Der Sprachchat soll ein Ort sein, an dem sich jeder wohlfühlen kann. Rücksichtnahme ist wichtiger als Lautstärke. Niemand hat das Recht, anderen durch dominantes, aggressives oder dauerhaft störendes Verhalten den Spielspaß zu nehmen.
+## 6. Verhalten bei gemeinsamen Aktivitäten
+- Absprachen und Zusagen sollten eingehalten werden. Wer verhindert ist, gibt möglichst rechtzeitig Bescheid.
+- Fehler beim Spielen sind kein Grund für Beleidigungen oder persönliche Angriffe.
+- Loot, Gruppenaufteilung und andere spielbezogene Entscheidungen werden nach den vorher vereinbarten Regeln behandelt.
+- Niemand hat Anspruch darauf, dass andere jederzeit helfen oder ihre persönliche Spielzeit nach den eigenen Wünschen ausrichten.
+- Die Entscheidungen des jeweiligen Gruppenleiters werden während der gemeinsamen Aktivität respektiert. Sachliche Rückmeldungen können anschließend in angemessenem Rahmen besprochen werden.
+Wir erwarten keine Perfektion, sondern Teamgeist, Fairness und die Bereitschaft, gemeinsam Lösungen zu finden.
+## 7. Aktivität und Abwesenheit
+- Beruf, Familie, Gesundheit und andere private Verpflichtungen haben selbstverständlich Vorrang.
+- Es wäre von Vorteil, wenn längere Abwesenheiten angekündigt werden, insbesondere wenn feste Aufgaben oder Positionen innerhalb der Gilde betroffen sind.
+- Niemand muss seine privaten Gründe für eine Abwesenheit offenlegen!
+- Unterschiedliche Spielzeiten und Spielweisen werden respektiert. Nicht jedes Mitglied kann jederzeit verfügbar sein.
+## 8. Gildenleitung, Gleichbehandlung und Konsequenzen
+Die Gildenleitung ist dafür verantwortlich, auf die Einhaltung dieser Satzung zu achten und bei Konflikten nach Möglichkeit sachlich und fair zu vermitteln.
+Die Regeln gelten für alle Mitglieder gleichermaßen – unabhängig von Rang, Spielzeit, Bekanntheit oder persönlicher Nähe zur Gildenleitung.
+Auch langjährige Mitglieder, Freunde der Gildenleitung und Offiziere sind verpflichtet, die Satzung einzuhalten. Niemand steht über den Regeln.
+Bei Regelverstößen können je nach Schwere und Wiederholung folgende Maßnahmen ergriffen werden:
+- **Persönlicher Hinweis:** Bei kleineren Verstößen wird zunächst auf das Fehlverhalten hingewiesen.
+- **Verwarnung:** Bei wiederholtem oder deutlicherem Fehlverhalten erfolgt eine Verwarnung.
+- **Vorübergehende Maßnahmen:** Bei Bedarf kann ein vorübergehender Ausschluss aus dem Teamspeak oder anderen Gildenbereichen erfolgen, soweit angemessen und technisch möglich.
+- **Gildenausschluss:** Bei schweren oder wiederholten Verstößen kann ein Ausschluss aus der Gilde erfolgen.
+Bei besonders schwerwiegenden Verstößen, beispielsweise massiven Beleidigungen, Diskriminierung, sexueller Belästigung, Bedrohungen oder extremistischer Propaganda, kann ein sofortiger Ausschluss erfolgen.
+Die Gildenleitung bemüht sich um faire, nachvollziehbare und verhältnismäßige Entscheidungen. Dabei werden die Umstände des jeweiligen Vorfalls berücksichtigt. Gleichzeitig muss die Gemeinschaft vor dauerhaft störendem, beleidigendem oder belästigendem Verhalten geschützt werden.
+Wer ein Problem oder einen Verstoß melden möchte, kann sich vertraulich an die Gildenleitung wenden. Beschwerden werden ernst genommen und möglichst diskret behandelt.
+## 9. KI Nutzung
+Bei der Erstellung unserer Texte und Bilder setzen wir unterstützende Systeme der Künstlichen Intelligenz (KI) ein. Alle Inhalte werden vor der Veröffentlichung von unserer Gildenleitung sorgfältig geprüft, bearbeitet und freigegeben. Wir halten uns dabei strikt an die geltenden gesetzlichen Vorgaben, insbesondere den EU AI Act sowie die Bestimmungen zum Datenschutz und Urheberrecht und es werden dabei keinerlei personenbezogene Daten verwendet werden!
+## 10. Schlusswort und Anerkennung der Satzung
+Diese Regeln sollen niemanden unnötig einschränken, sondern dafür sorgen, dass wir gemeinsam eine angenehme, zuverlässige und langfristig funktionierende Gemeinschaft aufbauen und erhalten.
+Wir möchten zusammen spielen, lachen, Erfolge feiern und auch Niederlagen gemeinsam verkraften – ohne unnötige Streitigkeiten, persönliche Angriffe, Diskriminierung oder Diskussionen, die mit unserem gemeinsamen Hobby nichts zu tun haben. Wir erwarten von jedem Mitglied, dass es diese Grundsätze respektiert und seinen Teil zu einem positiven Gildenklima beiträgt.
+Wer unserer Gilde beitritt, erklärt sich mit dieser Satzung einverstanden und verpflichtet sich, die Regeln einzuhalten.
+Wir wünschen allen Mitgliedern viel Spaß, eine gute Zeit und ein freundliches Miteinander!
+~ Eure Gildenleitung
+</script>
+<script>
+const FARBE = { 1: "#C69B6D", 2: "#F48CBA", 3: "#AAD372", 4: "#FFF468", 5: "#FFFFFF", 6: "#C41E3A", 7: "#0070DD", 8: "#3FC7EB", 9: "#8788EE", 11: "#FF7C0A" };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+let D = null, sortS = "level", sortAb = true;
+/* Ansicht merken: Reiter, Suche, Filter, Sortierung und Scrollposition – bleibt beim Neuladen erhalten */
+let merk = {}; try { merk = JSON.parse(localStorage.getItem("gilde-ansicht") || "{}") || {}; } catch (e) { merk = {}; }
+function merken() { try { localStorage.setItem("gilde-ansicht", JSON.stringify({ reiter, sortS, sortAb, y: Math.round(window.scrollY),
+  suche: document.getElementById("suche").value, klasse: document.getElementById("klasse").value, stufe: document.getElementById("stufe").value, rolle: document.getElementById("rolle").value })); } catch (e) {} }
+let scrollUhr; window.addEventListener("scroll", () => { clearTimeout(scrollUhr); scrollUhr = setTimeout(merken, 300); }, { passive: true });
+window.addEventListener("pagehide", merken);
+function innenScroll() { return [...document.querySelectorAll(".liste, .neu-liste, .kal-liste, .tabelle")].map((el) => el.scrollTop); }
+function innenScrollZurueck(w) { document.querySelectorAll(".liste, .neu-liste, .kal-liste, .tabelle").forEach((el, i) => { if (w[i]) el.scrollTop = w[i]; }); }
+let ersterStart = true;
+function ansichtWiederherstellen() {
+  if (merk.sortS) { sortS = merk.sortS; sortAb = merk.sortAb !== false; sortKopf(); }
+  for (const id of ["suche", "stufe", "rolle"]) if (merk[id] != null) document.getElementById(id).value = merk[id];
+  if (merk.reiter) reiterSetzen(merk.reiter);
+}
+const vor = (t) => { if (!t) return "–"; const s = Date.now() / 1000 - t; if (s < 900) return '<span class="online">● gerade eben</span>';
+  if (s < 3600) return `vor ${Math.round(s / 60)} Min.`; if (s < 86400) return `vor ${Math.round(s / 3600)} Std.`; const d = Math.round(s / 86400); return d === 1 ? "gestern" : `vor ${d} Tagen`; };
+const tagName = (t) => { const d = new Date(t * 1000), h = new Date(); h.setHours(0, 0, 0, 0); const diff = Math.floor((h - d) / 86400000) + 1;
+  return d >= h ? "Heute" : diff === 1 ? "Gestern" : d.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "numeric" }); };
+function liste() {
+  const q = document.getElementById("suche").value.toLowerCase(), kl = document.getElementById("klasse").value, st = Number(document.getElementById("stufe").value || 0), ro = document.getElementById("rolle").value;
+  let m = D.mitglieder.filter((c) => (!q || c.name.toLowerCase().includes(q)) && (!kl || c.klasse === kl) && (!st || (st === 60 ? c.level === 60 : c.level >= st)) && (!ro || (c.rolle || "").includes(ro)));
+  const wert = (c) => ({ name: c.name, level: c.level, klasse: c.klasse, rasse: c.rasse, rang: c.rangNr, rolle: c.rolle || "", ilvl: c.ilvl || 0, login: c.login || 0 })[sortS];
+  m.sort((a, b) => { const x = wert(a), y = wert(b); const r = typeof x === "string" ? x.localeCompare(y) : x - y; return sortAb ? -r : r; });
+  document.getElementById("liste").innerHTML = m.map((c) => `<tr class="z" data-id="${c.id}"><td style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}${c.twinkQuelle === "ginvite" && c.twink ? `<small class="twink" title="Twink${c.twinkVon ? " von " + esc(c.twinkVon) : ""} – in Ginvite eingetragen">Twink${c.twinkVon ? " von " + esc(c.twinkVon) : ""}</small>` : ""}</td><td><span class="lv">${c.level}</span></td>
+    <td class="ausblend">${esc(c.klasse)}</td><td class="ausblend rasse">${esc(c.rasse)}</td><td class="ausblend rolle${c.rolleQuelle === "ginvite" ? " gv" : ""}"${c.rolleQuelle === "ginvite" ? ' title="Rolle selbst in Ginvite eingetragen"' : ""}>${ROLLE[c.rolle] || '<span class="m">–</span>'}${c.spec ? `<small class="spec">${esc(c.spec)}</small>` : ""}</td><td class="rang ausblend">${esc(c.rang)}</td><td>${vor(c.login)}</td></tr>`).join("");
+  document.getElementById("anzahl").textContent = `${m.length} von ${D.mitglieder.length}`;
+}
+/* Charakternamen in Texten anklickbar machen (öffnet das Charakterfenster) */
+function namenVerlinken(html) {
+  if (!D || !D.mitglieder) return html;
+  if (!namenVerlinken.re || namenVerlinken.n !== D.mitglieder.length) {
+    const namen = D.mitglieder.map((c) => esc(c.name)).filter(Boolean).sort((a, b) => b.length - a.length);
+    namenVerlinken.map = Object.fromEntries(D.mitglieder.map((c) => [esc(c.name), c]));
+    namenVerlinken.re = namen.length ? new RegExp("(" + namen.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g") : null;
+    namenVerlinken.n = D.mitglieder.length;
+  }
+  if (!namenVerlinken.re) return html;
+  return html.replace(namenVerlinken.re, (n) => { const c = namenVerlinken.map[n];
+    return c ? `<span class="nl" data-id="${c.id}" style="color:${FARBE[c.klasseId] || "inherit"}">${n}</span>` : n; });
+}
+const KQ_ICON = { "Bärengestalt": "ability_racial_bearform", "Wassergestalt": "ability_druid_aquaticform", "Katzengestalt": "ability_druid_catform",
+  "Reisegestalt": "ability_druid_travelform", "Wichtel": "spell_shadow_summonimp", "Leerwandler": "spell_shadow_summonvoidwalker",
+  "Sukkubus": "spell_shadow_summonsuccubus", "Teufelsjäger": "spell_shadow_summonfelhunter", "Teufelsross": "spell_nature_swiftness",
+  "Schreckensross": "ability_mount_dreadsteed" };
+const KQ_KURZ = { "Bärengestalt": "Bär", "Wassergestalt": "Wasser", "Katzengestalt": "Katze", "Reisegestalt": "Reise" };
+// Jäger-Begleiter: Symbol nach Tierart (Blizzard liefert nur den Namen der Tierart)
+const TIER_ICON = [[/katze|tatze|tiger|panther|löwe|puma|luchs|säbler|pirscher|jaguar|cat\b|lion|lynx|saber|prowler|stalker|leopard|nightsaber/i, "cat"],
+  [/bär|bear|grizzl/i, "bear"], [/wolf|worg/i, "wolf"], [/eber|keiler|boar|swine/i, "boar"], [/raptor/i, "raptor"],
+  [/spinne|lauerer|spider|recluse|tarantula|widow/i, "spider"], [/eule|owl/i, "owl"], [/fledermaus|bat\b/i, "bat"],
+  [/krabbe|krebs|klacker|crab|clacker/i, "crab"], [/krokilisk|krokodil|crocolisk|croc/i, "crocolisk"], [/gorilla|affe|ape\b|silverback|yeti/i, "gorilla"],
+  [/hyäne|hyena/i, "hyena"], [/weitschreiter|ebenenschreiter/i, "tallstrider"], [/skorpid|skorpion|scorpid|scorpion/i, "scorpid"], [/schreiter|strider/i, "tallstrider"],
+  [/schildkröte|schnapper|turtle|snapjaw|tortoise/i, "turtle"], [/natter|serpent/i, "windserpent"], [/geier|aasvogel|bussard|kondor|vulture|carrion|buzzard|condor/i, "vulture"]];
+function tierIcon(art) { const t = TIER_ICON.find(([r]) => r.test(art || "")); return t ? "ability_hunter_pet_" + t[1] : "ability_hunter_beasttaming"; }
+function details(id) {
+  besuch("karte", { c: id });
+  const c = D.mitglieder.find((x) => String(x.id) === String(id)); if (!c) return;
+  const d = c.details || {};
+  const alle = (d.ausruestung || []).map((t, i) => ({ ...t, i, slot: t.slot || SLOT_AUS_NAME[t.platz] || "" }));
+  KT = alle;
+  const teile = alle.filter((t) => !t.nurBild).map((t) => `<div class="slot" data-t="${t.i}"><span class="q${t.q}">${esc(t.name)}</span><small>${esc(t.platz)}${t.ilvl ? " · " + t.ilvl : ""}</small></div>`).join("") || '<div class="m">Noch keine Ausrüstung abgerufen</div>';
+  const proSlot = Object.fromEntries(alle.map((t) => [t.slot, t]));
+  const knopf = (sl) => { const t = proSlot[sl];
+    return t ? `<button type="button" class="pp q${t.q}" data-t="${t.i}" title="${esc(t.name)}">${t.icon ? `<img src="${esc(t.icon)}" alt="" onerror="this.remove()">` : ""}<i>${SLOT_KURZ[sl]}</i></button>`
+             : `<span class="pp leer" title="${SLOT_NAME[sl]} – leer"><i>${SLOT_KURZ[sl]}</i></span>`; };
+  const puppe = `<div class="puppe"><div class="pp-sp">${["HEAD", "NECK", "SHOULDER", "BACK", "CHEST", "SHIRT", "TABARD", "WRIST"].map(knopf).join("")}</div>
+      <div class="bild" style="${d.bild ? `background-image:url('${esc(d.bild)}')` : ""}">${d.bild ? "" : "Noch kein Bild von Blizzard"}</div>
+      <div class="pp-sp">${["HANDS", "WAIST", "LEGS", "FEET", "FINGER_1", "FINGER_2", "TRINKET_1", "TRINKET_2"].map(knopf).join("")}</div>
+      <div class="pp-waffen">${["MAIN_HAND", "OFF_HAND", "RANGED"].map(knopf).join("")}</div></div>`;
+  const werte = Object.entries(d.werte || {}).map(([k, v]) => `<div class="wert">${esc(k)}<span>${esc(v)}</span></div>`).join("");
+  KC = c;
+  // Druidengestalten / Hexenmeister-Dämonen als Symbolreihe über dem Charakterbild (wie im WoW-Bereich)
+  const formen = (d.klassenquests || []).length ? `<div class="kq-reihe">${d.klassenquests.map((k) => {
+    const st = k.hat || (k.hat === null && c.level >= k.ab) ? "ja" : k.hat === null ? "lehrer" : c.level < k.ab ? "spaeter" : "offen";
+    const tip = k.hat ? "erlernt" : k.hat === null && c.level >= k.ab ? `beim Lehrer ab Level ${k.ab} (nicht geprüft)` : k.hat === null ? `beim Lehrer ab Level ${k.ab} (nicht prüfbar)` : c.level < k.ab ? `ab Level ${k.ab}` : "Quest noch offen";
+    return `<span class="kq ${st}" title="${esc(k.n)}: ${tip}"><i><img src="https://render.worldofwarcraft.com/eu/icons/56/${KQ_ICON[k.n] || "inv_misc_questionmark"}.jpg" alt="" onerror="this.remove()">${st === "offen" ? "<b>!</b>" : ""}</i><small>${esc(KQ_KURZ[k.n] || k.n)}</small></span>`; }).join("")}</div>` : (d.begleiter || []).length ? `<div class="kq-reihe">${d.begleiter.map((b) =>
+    `<span class="kq ${b.aktiv ? "ja" : "stall"}" title="${esc(b.name || "?")}: Level ${b.level ?? "?"}${b.familie ? " · " + esc(b.familie) : ""}${b.art ? " (" + esc(b.art) + ")" : ""}${b.aktiv ? " · aktiv" : " · im Stall"}"><i><img src="${b.familie && tierIcon(b.familie) !== "ability_hunter_beasttaming" ? `https://render.worldofwarcraft.com/eu/icons/56/${tierIcon(b.familie)}.jpg`
+      : b.familieIcon ? esc(b.familieIcon) : `https://render.worldofwarcraft.com/eu/icons/56/${tierIcon(b.art)}.jpg`}" alt="" onerror="this.remove()"></i><small>${esc(b.name || "?")}</small><small class="kq-lv">Lv ${b.level ?? "?"}</small></span>`).join("")}</div>` : "";
+  const berufe = (d.berufe || []).map((b, i) => `<div class="beruf tippbar" data-bf="${i}" title="Antippen: gelernte und offene Rezepte">${esc(b.name)} <span class="m">${b.stufe} / ${b.max}</span> <span class="bf-pf">▸</span><div class="bal"><i style="width:${Math.round(b.stufe / b.max * 100)}%"></i></div></div>`).join("") || '<div class="m">keine</div>';
+  document.getElementById("karte").innerHTML = `<button class="zu" type="button">✕</button>
+    <div class="k-kopf"><h2 style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</h2><div>Level ${c.level} · ${esc(c.rasse)} · ${esc(c.klasse)} ${c.baum ? " · " + esc(c.baum) + (ROLLE[c.rolle] ? " (" + ROLLE[c.rolle] + ")" : "") : ""} · ${esc(c.rang)} · zuletzt online ${vor(c.login).replace(/<[^>]+>/g, "")}</div></div>
+    <div class="k-inhalt"><div><div class="titel">Ausrüstung <small>${c.ilvl ? "Itemlevel " + c.ilvl.toLocaleString("de-DE") : ""}</small></div>${teile}</div>
+      <div>${formen}${puppe}
+        <div class="titel" style="margin-top:12px">Berufe</div>${berufe}</div>
+      <div><div class="titel">Werte</div>${werte || '<div class="m">–</div>'}
+        <div class="titel" style="margin-top:12px">Erfolge</div><div class="wert">Quests abgeschlossen<span>${typeof d.quests === "number" ? d.quests.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Gegner besiegt<span>${typeof d.siege === "number" ? d.siege.toLocaleString("de-DE") : "–"}</span></div><div class="wert">Tode<span>${typeof d.tode === "number" ? d.tode.toLocaleString("de-DE") : "–"}</span></div>${d.erfolge ? `<div class="wert">Erfolge errungen<span>${d.erfolge.anzahl}</span></div>${(d.erfolge.letzte || []).length ? `<div class="erf-letzte"><small>Zuletzt errungen</small>${d.erfolge.letzte.map(([, n, t]) => `<div class="wert">🏆 ${esc(n)}<span class="m">${t ? new Date(t * 1000).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : ""}</span></div>`).join("")}</div>` : ""}` : ""}
+        ${(() => { const z = {}; for (const [i, , n] of d.instanzen || []) z[i] = (z[i] || 0) + n; const l = Object.entries(z).sort((a, b) => b[1] - a[1]);
+          return l.length ? `<div class="titel" style="margin-top:12px">Dungeons &amp; Raids</div>` + l.map(([i, n]) => `<div class="wert">${esc(i)}${istRaid(i) ? ' <small class="m">Raid</small>' : ""}<span>${n}× Boss</span></div>`).join("") : ""; })()}</div></div>`;
+  document.getElementById("detail").hidden = false;
+  document.querySelector(".karte .zu").onclick = () => document.getElementById("detail").hidden = true;
+}
+/* Charakterbild mit Ausrüstungsplätzen wie im WoW-Bereich; Gegenstand antippen → Werte (Tooltip) */
+const SLOT_NAME = { HEAD: "Kopf", NECK: "Hals", SHOULDER: "Schultern", BACK: "Rücken", CHEST: "Brust", SHIRT: "Hemd", TABARD: "Wappenrock", WRIST: "Handgelenke",
+  HANDS: "Hände", WAIST: "Taille", LEGS: "Beine", FEET: "Füße", FINGER_1: "Ring 1", FINGER_2: "Ring 2", TRINKET_1: "Schmuckstück 1", TRINKET_2: "Schmuckstück 2",
+  MAIN_HAND: "Waffenhand", OFF_HAND: "Schildhand", RANGED: "Distanzwaffe" };
+const SLOT_KURZ = Object.fromEntries(Object.entries(SLOT_NAME).map(([k, v]) => [k, v.slice(0, 2)]));
+const SLOT_AUS_NAME = Object.fromEntries(Object.entries(SLOT_NAME).map(([k, v]) => [v, k]));
+Object.assign(SLOT_AUS_NAME, { "Finger 1": "FINGER_1", "Finger 2": "FINGER_2", "Nebenhand": "OFF_HAND", "Distanz": "RANGED" });
+const QFARBE = ["#9d9d9d", "#ffffff", "#1eff00", "#0070dd", "#a335ee", "#ff8000"];
+let KT = [];
+function gTip(anker, t) {
+  document.querySelectorAll(".g-tip").forEach((x) => x.remove());
+  const tip = document.createElement("div"); tip.className = "g-tip";
+  const z = (text, kl, farbe) => { if (!text) return; const e = document.createElement("div"); if (kl) e.className = kl; if (farbe) e.style.color = farbe; e.textContent = text; tip.appendChild(e); };
+  z(t.name, "n", QFARBE[t.q] || "#fff");
+  if (t.ilvl) z("Gegenstandsstufe " + t.ilvl, "gelb");
+  z(t.bindung); z(t.art || t.platz); z(t.ruestung);
+  if (t.schaden) z(t.schaden + (t.tempo ? "   " + t.tempo : ""));
+  (t.werte || []).forEach((w) => z(w));
+  (t.verzauberung || []).forEach((w) => z(w, "gruen")); (t.effekte || []).forEach((w) => z(w, "gruen"));
+  z(t.set, "gelb"); z(t.haltbarkeit); z(t.stufe);
+  if (!t.bindung && !t.art && !(t.werte || []).length && !t.ruestung) z("Weitere Werte folgen mit der nächsten Aktualisierung", "m");
+  document.body.appendChild(tip);
+  const ra = anker.getBoundingClientRect(), rt = tip.getBoundingClientRect();
+  let x = ra.right + 8; if (x + rt.width > innerWidth - 8) x = ra.left - rt.width - 8;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, Math.min(ra.top, innerHeight - rt.height - 8)) + "px";
+}
+document.getElementById("detail").addEventListener("click", (e) => {
+  const k = e.target.closest("[data-t]");
+  if (k && KT[+k.dataset.t]) { e.stopPropagation(); gTip(k, KT[+k.dataset.t]); return; }
+  document.querySelectorAll(".g-tip").forEach((x) => x.remove());
+});
+document.addEventListener("click", (e) => { if (!e.target.closest("[data-t]")) document.querySelectorAll(".g-tip").forEach((x) => x.remove()); }, true);
+/* Berufsfenster der Charakterkarte: Reiter „Gelernt“ / „Offen“ mit einer Suche für beide (Daten: katalog.json, erst beim Antippen geladen) */
+let KC = null, KAT = null, katLaedt = null;
+const katBeruf = (n) => (KAT || {})[n] || (KAT || {})[{ Alchemie: "Alchimie", Alchimie: "Alchemie" }[n]] || null;
+const BERUF_WIKI = { "Schneiderei": "tailoring", "Kochkunst": "cooking", "Lederverarbeitung": "leatherworking", "Kürschnerei": "skinning", "Verzauberkunst": "enchanting",
+  "Bergbau": "mining", "Schmiedekunst": "blacksmithing", "Ingenieurskunst": "engineering", "Angeln": "fishing", "Alchimie": "alchemy", "Alchemie": "alchemy", "Kräuterkunde": "herbalism", "Erste Hilfe": "first aid" };
+async function berufFenster(c, b) {
+  document.querySelectorAll(".bf-hinter").forEach((x) => x.remove());
+  const h = document.createElement("div"); h.className = "bf-hinter";
+  h.innerHTML = `<div class="bf-box" role="dialog"><button class="zu" type="button">✕</button>
+    <div class="bf-titel">${esc(b.name)} · <span style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</span></div>
+    <div class="bf-leiste"><i style="width:${Math.round(b.stufe / b.max * 100)}%"></i><span>${esc(b.name)} ${b.stufe} / ${b.max}</span></div>
+    <div class="bf-reiter"><button type="button" data-r="gelernt" class="an">✓ Gelernt</button><button type="button" data-r="offen">○ Offen</button></div>
+    <input type="search" class="bf-suche" placeholder="Rezept suchen (gelernt und offen)" autocomplete="off">
+    <div class="bf-liste"><div class="m">Wird geladen …</div></div><div class="bf-fuss m"></div></div>`;
+  document.body.appendChild(h);
+  const box = h.querySelector(".bf-box"), liste = h.querySelector(".bf-liste"), feld = h.querySelector(".bf-suche"), fuss = h.querySelector(".bf-fuss");
+  const [kG, kO] = h.querySelectorAll(".bf-reiter button");
+  let reiter = "gelernt", offen = "";
+  h.querySelector(".zu").onclick = () => h.remove();
+  h.addEventListener("click", (e) => { if (e.target === h) h.remove(); });
+  if (!KAT) { katLaedt = katLaedt || fetch("katalog.json?t=" + (D.stand || Date.now())).then((a) => a.json()).catch(() => ({})); KAT = await katLaedt; }
+  const kat = katBeruf(b.name) || [];
+  const meine = new Set(((c.details || {}).rz || []).map(String));
+  // wer in der Gilde kann ein Rezept noch?
+  const wer = (id) => D.mitglieder.filter((x) => x.id !== c.id && ((x.details || {}).rz || []).some((r) => String(r) === String(id)));
+  let gel = kat.filter(([i]) => meine.has(String(i))), off = kat.filter(([i]) => !meine.has(String(i)));
+  if (!kat.length) {   // ohne Katalog: wenigstens die gelernten Rezepte aus den Gildendaten
+    gel = [...meine].filter((i) => (D.rezepte || {})[i] && (D.rezepte[i][1] === b.name)).map((i) => [i, D.rezepte[i][0], D.rezepte[i][2] || "", null]).sort((a, z) => a[1].localeCompare(z[1], "de"));
+  }
+  const zeigen = () => {
+    const q = feld.value.trim().toLowerCase(), passt = ([, de, en]) => !q || de.toLowerCase().includes(q) || (en || "").toLowerCase().includes(q);
+    const g = gel.filter(passt), o = off.filter(passt);
+    kG.textContent = `✓ Gelernt ${q ? g.length + " / " : ""}${gel.length}`; kO.textContent = `○ Offen ${kat.length ? (q ? o.length + " / " : "") + off.length : "–"}`;
+    kG.classList.toggle("an", reiter === "gelernt"); kO.classList.toggle("an", reiter === "offen");
+    const l = reiter === "gelernt" ? g : o, anderer = reiter === "gelernt" ? o.length : g.length;
+    liste.innerHTML = l.map(([i, de, en, info]) => { const auf = offen === String(i), w = reiter === "gelernt" ? wer(i) : [];
+      return `<div class="bf-z${auf ? " auf" : ""}" data-rid="${i}"><span class="bf-n">${esc(de)}</span>${w.length ? `<small>auch: ${w.slice(0, 4).map((x) => esc(x.name.split(" ")[0])).join(", ")}${w.length > 4 ? ` +${w.length - 4}` : ""}</small>` : ""}
+        ${auf ? `<div class="bf-info">${info && info.macht ? `<div>Stellt her: <b>${info.n > 1 ? info.n + "× " : ""}${esc(info.macht)}</b></div>` : ""}
+          ${info && (info.mat || []).length ? `<div>Materialien: ${info.mat.map(([m, k]) => `${k}× ${esc(m)}`).join(", ")}</div>` : info ? "" : '<div class="m">Materialien folgen mit der nächsten Aktualisierung</div>'}
+          ${reiter === "gelernt" && w.length ? `<div>Können auch: ${w.map((x) => `<span data-id="${x.id}" style="color:${FARBE[x.klasseId] || "#fff"}">${esc(x.name)}</span>`).join(", ")}</div>` : ""}
+          ${reiter === "offen" ? `<div class="m">Woher bekomme ich es?</div><a href="https://www.wowhead.com/de/search?q=${encodeURIComponent(de)}" target="_blank" rel="noopener">Bei Wowhead ansehen ↗</a>
+            <a href="https://warcraft.wiki.gg/index.php?search=${encodeURIComponent("Forever " + (BERUF_WIKI[b.name] || b.name) + " recipes")}" target="_blank" rel="noopener">Forever-Rezeptliste im Warcraft Wiki ↗</a>` : ""}
+          ${en ? `<div class="m">Englisch: ${esc(en)}</div>` : ""}</div>` : ""}</div>`; }).join("")
+      || `<div class="m">${(reiter === "gelernt" ? gel : off).length ? `Kein Rezept gefunden${q && anderer ? ` – aber ${anderer} bei „${reiter === "gelernt" ? "Offen" : "Gelernt"}“` : ""}` : reiter === "gelernt" ? "Noch keine gelernten Rezepte erfasst" : kat.length ? "Alle Rezepte gelernt 🎉" : "Rezeptliste wird noch geladen"}</div>`;
+    fuss.textContent = kat.length ? `${gel.length} von ${kat.length} Rezepten gelernt · Rezeptliste von Blizzard · Rezept antippen für Details` : "";
+  };
+  kG.onclick = () => { reiter = "gelernt"; offen = ""; zeigen(); }; kO.onclick = () => { reiter = "offen"; offen = ""; zeigen(); };
+  feld.addEventListener("input", zeigen);
+  liste.addEventListener("click", (e) => { if (e.target.closest("a")) return;
+    const n = e.target.closest("[data-id]"); if (n) { h.remove(); details(n.dataset.id); return; }
+    const z = e.target.closest("[data-rid]"); if (!z) return; offen = offen === z.dataset.rid ? "" : z.dataset.rid; zeigen(); });
+  zeigen(); feld.focus({ preventScroll: true });
+}
+document.getElementById("detail").addEventListener("click", (e) => { const z = e.target.closest("[data-bf]"); if (!z || !KC) return;
+  const b = ((KC.details || {}).berufe || [])[+z.dataset.bf]; if (b) berufFenster(KC, b); });
+/* Kachel „Level 60“: antippen klappt die Namen auf (Klassenfarbe, Name antippen → Charakterkarte) */
+let z60Offen = false;
+function z60Liste(m) {
+  const l = m.filter((c) => c.level === 60).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  return `<div class="z60-dd"${z60Offen ? "" : " hidden"}>${l.length ? l.map((c) => `<div class="z60-n" data-id="${c.id}" style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}<small>${esc(c.klasse)}</small></div>`).join("") : `<div class="z60-leer">Noch niemand auf Level 60</div>`}</div>`;
+}
+document.getElementById("zahlen").addEventListener("click", (e) => {
+  const n = e.target.closest(".z60-n"); if (n) { details(n.dataset.id); return; }
+  if (!e.target.closest("#z60")) return;
+  e.stopPropagation(); z60Offen = !z60Offen; document.querySelector("#z60 .z60-dd").hidden = !z60Offen;
+});
+document.addEventListener("click", (e) => { if (z60Offen && !e.target.closest("#z60")) { z60Offen = false; const d = document.querySelector("#z60 .z60-dd"); if (d) d.hidden = true; } });
+function zeigen() {
+  document.getElementById("stand").textContent = "Stand " + new Date(D.stand * 1000).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " Uhr";
+  const m = D.mitglieder, online = m.filter((c) => c.login && Date.now() / 1000 - c.login < 86400).length;
+  const twinks = m.filter((c) => c.twink ?? (c.rang || "").toLowerCase() === "twink").length;
+  const summe = (k) => m.reduce((a, c) => a + (typeof (c.details || {})[k] === "number" ? c.details[k] : 0), 0);
+  document.getElementById("zahlen").innerHTML = [["Spieler", m.length - twinks], ["Twinks", twinks], ["Gesamt", m.length], ["Level 60", m.filter((c) => c.level === 60).length],
+    ["Ø Level", Math.round(m.reduce((a, c) => a + c.level, 0) / m.length)], ["heute aktiv", online], ["Quests Gilde", summe("quests").toLocaleString("de-DE")], ["Gegner besiegt Gilde", summe("siege").toLocaleString("de-DE")]]
+    .map(([t, w]) => t === "Level 60" ? `<div class="zahl z60" id="z60"><b>${w}</b><span>${t}</span>${z60Liste(m)}</div>` : `<div class="zahl"><b>${w}</b><span>${t}</span></div>`).join("");
+  const kl = [...new Set(m.map((c) => c.klasse))].sort();
+  const klAlt = document.getElementById("klasse").value || (merk.klasse || "");
+  document.getElementById("klasse").innerHTML = '<option value="">Alle Klassen</option>' + kl.map((k) => `<option>${esc(k)}</option>`).join("");
+  document.getElementById("klasse").value = kl.includes(klAlt) ? klAlt : "";
+  let tag = "", h = "";
+  for (const n of D.neuigkeiten.filter((n) => !/befördert|^⬇ /.test(n.text || "")).sort((a, b) => (b.t || 0) - (a.t || 0))) { const t = tagName(n.t); if (t !== tag) { tag = t; h += `<div class="tag">${t}</div>`; }
+    h += `<div class="neu ${n.art}"><i></i><div>${namenVerlinken(esc(n.text))}<small>${new Date(n.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</small></div></div>`; }
+  document.getElementById("neu").innerHTML = h || '<div class="m">Noch keine Neuigkeiten</div>';
+  liste(); berufeZeigen(); instanzenZeigen(); zusammenZeigen(); schlafsackZeigen(); bestenZeigen(); statistikZeigen();
+  const g = D.info || {};
+  document.getElementById("gegruendet").textContent = g.gegruendet ? "gegründet am " + new Date(g.gegruendet * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }) + " · " : "";
+}
+function sortKopf() { document.querySelectorAll("th[data-s]").forEach((x) => { x.classList.toggle("an", x.dataset.s === sortS); x.textContent = x.textContent.replace(/ [▾▴]$/, "") + (x.dataset.s === sortS ? (sortAb ? " ▾" : " ▴") : ""); }); }
+document.querySelectorAll("th[data-s]").forEach((th) => th.onclick = () => {
+  sortAb = sortS === th.dataset.s ? !sortAb : th.dataset.s !== "name"; sortS = th.dataset.s;
+  sortKopf(); liste(); merken(); });
+["suche", "klasse", "stufe", "rolle"].forEach((id) => document.getElementById(id).addEventListener("input", () => { liste(); merken(); }));
+document.getElementById("liste").addEventListener("click", (e) => { const z = e.target.closest("tr.z"); if (z) details(z.dataset.id); });
+document.getElementById("detail").addEventListener("click", (e) => { if (e.target.id === "detail") e.target.hidden = true; });
+
+const ROLLE = { tank: "🛡 Tank", heiler: "✚ Heiler", dd: "⚔ Schaden", "tank/dd": "🛡⚔ Tank/Schaden", "heiler/dd": "✚⚔ Heiler/Schaden", "tank/heiler": "🛡✚ Tank/Heiler" };
+const NEBEN = ["Kochkunst", "Angeln", "Erste Hilfe", "Reiten", "Archäologie"];
+const nameF = (c) => `<span style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</span>`;
+/* Rezeptsuche: wer kann was herstellen? Deutsche Namen (englische Namen werden mitgesucht) */
+let rzText = "";
+function rzSuchen() {
+  const box = document.getElementById("rzTreffer"); if (!box) return;
+  const q = rzText.trim().toLowerCase(); if (q.length < 2) { box.innerHTML = ""; return; }
+  const wer = {};
+  for (const c of D.mitglieder) for (const i of (c.details || {}).rz || []) (wer[i] = wer[i] || []).push(c);
+  const l = Object.entries(D.rezepte || {}).filter(([, [n, , en]]) => n.toLowerCase().includes(q) || (en || "").toLowerCase().includes(q)).sort((a, b) => a[1][0].localeCompare(b[1][0]));
+  box.innerHTML = l.length ? `<div class="rz-zahl">${l.length} Rezept${l.length === 1 ? "" : "e"}</div>` + l.slice(0, 60).map(([i, [n, b]]) => { const cs = (wer[i] || []).sort((x, y) => x.name.localeCompare(y.name, "de"));
+      return `<div class="rz-z"><div><span class="rz-n">${esc(n)}</span><small>${esc(b)}</small></div><div class="rz-wer">${cs.map((c) => `<span data-id="${c.id}" style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</span>`).join(", ")}</div></div>`; }).join("")
+    + (l.length > 60 ? `<div class="m">… und ${l.length - 60} weitere – Suche genauer eingeben</div>` : "")
+    : '<div class="m">Kein Rezept gefunden</div>';
+}
+document.getElementById("t-berufe").addEventListener("input", (e) => { if (e.target.id === "rzFeld") { rzText = e.target.value; rzSuchen(); } });
+/* Rezept-Lücken: welche Rezepte kann noch niemand in der Gilde? Antippen → Liste; Rezept antippen → Materialien + Links */
+let lkOffen = "", lkSuche = "", lkRezept = "", LK = null, lkLaedt = false;
+const BERUF_EN = { "Schneiderei": "tailoring", "Kochkunst": "cooking", "Lederverarbeitung": "leatherworking", "Kürschnerei": "skinning", "Verzauberkunst": "enchanting",
+  "Bergbau": "mining", "Schmiedekunst": "blacksmithing", "Ingenieurskunst": "engineering", "Angeln": "fishing", "Alchimie": "alchemy", "Alchemie": "alchemy",
+  "Kräuterkunde": "herbalism", "Erste Hilfe": "first aid" };
+async function lkLaden() {
+  if (LK || lkLaedt) return; lkLaedt = true;
+  try { LK = await (await fetch("luecken.json?t=" + (D.stand || Date.now()))).json(); } catch (e) { LK = {}; }
+  lkLaedt = false; berufeZeigen();
+}
+function lkZeilen(beruf) {
+  const l = (LK || {})[beruf] || [], q = lkSuche.trim().toLowerCase();
+  const f = l.filter(([, de, en]) => !q || de.toLowerCase().includes(q) || (en || "").toLowerCase().includes(q));
+  if (!LK) return '<span class="m">Liste wird geladen …</span>';
+  return f.map(([i, de, en, info]) => { const auf = lkRezept === String(i);
+    return `<div class="lk-r${auf ? " auf" : ""}" data-rz="${i}"><span>${esc(de)}</span>${auf ? `<div class="lk-info">
+      ${info && info.macht ? `<div>Stellt her: <b>${info.n > 1 ? info.n + "× " : ""}${esc(info.macht)}</b></div>` : ""}
+      ${info && info.mat && info.mat.length ? `<div>Materialien: ${info.mat.map(([n, k]) => `${k}× ${esc(n)}`).join(", ")}</div>` : info ? "" : '<div class="m">Materialien folgen mit der nächsten Aktualisierung</div>'}
+      <div class="lk-wo">Woher bekomme ich es?
+        <a href="https://www.wowhead.com/de/search?q=${encodeURIComponent(de)}" target="_blank" rel="noopener">Bei Wowhead ansehen ↗</a>
+        <a href="https://warcraft.wiki.gg/index.php?search=${encodeURIComponent("Forever " + (BERUF_EN[beruf] || beruf) + " recipes")}" target="_blank" rel="noopener">Forever-Rezeptliste im Warcraft Wiki ↗</a></div>
+      ${en ? `<div class="m">Englisch: ${esc(en)}</div>` : ""}</div>` : ""}</div>`; }).join("") || '<span class="m">nichts gefunden</span>';
+}
+function lueckenHtml() {
+  const l = Object.entries(D.luecken || {}).filter(([, x]) => x.gesamt).sort((a, b) => a[0].localeCompare(b[0], "de"));
+  if (!l.length) return "";
+  const anzahl = (x) => typeof x.fehlt === "number" ? x.fehlt : (x.fehlt || []).length;
+  return `<div class="zw-titel">Rezept-Lücken <span class="lk-hin">Rezepte, die noch niemand in der Gilde kann – antippen für die Liste</span></div><div class="lk-raster">${l.map(([b, x]) => {
+    const kann = x.gesamt - anzahl(x), pz = Math.round(kann / x.gesamt * 100);
+    return `<div class="lk${lkOffen === b ? " auf" : ""}" data-lk="${esc(b)}"><div class="lk-k"><span>${esc(b)}</span><small>${kann} von ${x.gesamt} bekannt · <b>${anzahl(x)} fehlen</b></small></div><div class="bal2"><i style="width:${pz}%"></i></div></div>`; }).join("")}</div>
+    ${lkOffen && (D.luecken || {})[lkOffen] ? `<div class="k lk-liste"><h3>${esc(lkOffen)} <small>${anzahl(D.luecken[lkOffen])} Rezepte fehlen der Gilde noch · Rezept antippen für Materialien und Herkunft</small></h3>
+        <input id="lkFeld" type="search" placeholder="In der Liste suchen …" value="${esc(lkSuche)}" autocomplete="off"><div class="lk-namen">${lkZeilen(lkOffen)}</div></div>` : ""}`;
+}
+document.getElementById("t-berufe").addEventListener("click", (e) => {
+  if (e.target.closest(".lk-info a")) return;
+  const r = e.target.closest("[data-rz]"); if (r) { lkRezept = lkRezept === r.dataset.rz ? "" : r.dataset.rz; r.closest(".lk-namen").innerHTML = lkZeilen(lkOffen); return; }
+  const k = e.target.closest("[data-lk]"); if (!k) return;
+  lkOffen = lkOffen === k.dataset.lk ? "" : k.dataset.lk; lkSuche = ""; lkRezept = ""; berufeZeigen(); if (lkOffen) lkLaden(); });
+document.getElementById("t-berufe").addEventListener("input", (e) => { if (e.target.id !== "lkFeld") return; lkSuche = e.target.value; e.target.nextElementSibling.innerHTML = lkZeilen(lkOffen); });
+function berufeZeigen() {
+  if (document.activeElement && ["rzFeld", "lkFeld"].includes(document.activeElement.id)) return;   // nicht neu zeichnen, während getippt wird
+  const b = {};
+  for (const c of D.mitglieder) for (const x of (c.details || {}).berufe || []) (b[x.name] = b[x.name] || []).push({ c, x });
+  const namen = Object.keys(b).sort((a, z) => (NEBEN.includes(a) - NEBEN.includes(z)) || b[z].length - b[a].length);
+  const karte = (n) => { const l = b[n].sort((p, q) => q.x.stufe - p.x.stufe);
+    return `<div class="k"><h3>${esc(n)} <small>${l.length} Mitglieder · ${l.filter((e) => e.x.stufe >= 300).length}× 300</small></h3><div class="liste">${l.map((e) =>
+      `<div class="zeile" data-id="${e.c.id}"><i></i>${nameF(e.c)}<b>${e.x.stufe} / ${e.x.max}</b><div class="bal2"><i style="width:${Math.round(e.x.stufe / e.x.max * 100)}%"></i></div></div>`).join("")}</div></div>`; };
+  const haupt = namen.filter((n) => !NEBEN.includes(n)), neben = namen.filter((n) => NEBEN.includes(n));
+  const rzSuche = Object.keys(D.rezepte || {}).length ? `<div class="rz-suche"><input id="rzFeld" type="search" placeholder="Rezept suchen … (z. B. Verband, Elixier, Lederstiefel)" autocomplete="off" value="${esc(rzText)}"><div id="rzTreffer"></div></div>` : "";
+  document.getElementById("t-berufe").innerHTML = namen.length ? `${rzSuche}${lueckenHtml()}<div class="zw-titel">Hauptberufe</div><div class="karten">${haupt.map(karte).join("")}</div>
+    <div class="zw-titel">Nebenberufe</div><div class="karten">${neben.map(karte).join("")}</div>` : '<div class="m">Berufe werden noch geladen …</div>';
+  rzSuchen();
+}
+const dgSiege = (c, raid) => ((c.details || {}).instanzen || []).filter((x) => istRaid(x[0]) === raid).reduce((a, x) => a + x[2], 0);
+function bestenZeigen() {
+  const m = D.mitglieder, d = (c) => c.details || {};
+  const aufstieg = (c) => { const h = c.lvHist || []; if (h.length < 2) return 0; const grenze = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+    const alt = [...h].reverse().find((x) => x[0] <= grenze) || h[0]; /* Stand vor 7 Tagen oder ältester bekannter */ return (c.level || 0) - (alt[1] || 0); };
+  const listen = [
+    ["Meiste Quests", m.filter((c) => typeof d(c).quests === "number").sort((a, b) => d(b).quests - d(a).quests), (c) => d(c).quests.toLocaleString("de-DE")],
+    ["Meiste besiegte Gegner", m.filter((c) => typeof d(c).siege === "number").sort((a, b) => d(b).siege - d(a).siege), (c) => d(c).siege.toLocaleString("de-DE")],
+    ["Wenigste Tode", m.filter((c) => typeof d(c).tode === "number" && c.level >= 30).sort((a, b) => d(a).tode - d(b).tode || b.level - a.level), (c) => `${d(c).tode} <span class="m">(Lv ${c.level})</span>`, "ab Level 30"],
+    ["Meiste Dungeon-Siege", m.filter((c) => dgSiege(c, false) > 0).sort((a, b) => dgSiege(b, false) - dgSiege(a, false)), (c) => dgSiege(c, false).toLocaleString("de-DE"), "Boss-Siege"],
+    ["Meiste Raid-Siege", m.filter((c) => dgSiege(c, true) > 0).sort((a, b) => dgSiege(b, true) - dgSiege(a, true)), (c) => dgSiege(c, true).toLocaleString("de-DE"), "Boss-Siege"],
+    ["Meiste Erfolge", m.filter((c) => (d(c).erfolge || {}).anzahl > 0).sort((a, b) => d(b).erfolge.anzahl - d(a).erfolge.anzahl), (c) => d(c).erfolge.anzahl.toLocaleString("de-DE")],
+    ["Aufsteiger der Woche", m.filter((c) => aufstieg(c) > 0).sort((a, b) => aufstieg(b) - aufstieg(a)), (c) => `+${aufstieg(c)} <span class="m">→ ${c.level}</span>`, "Level in 7 Tagen"],
+  ];
+  document.getElementById("t-besten").innerHTML = `<div class="karten">${listen.map(([t, l, w, hinweis]) => `<div class="k"><h3>${t} <small>${hinweis || "Top 10"}</small></h3>${l.length ? l.slice(0, 10).map((c, i) =>
+    `<div class="zeile" data-id="${c.id}"><i class="p${i + 1}">${i < 3 ? "★" : i + 1}</i>${nameF(c)}<b>${w(c)}</b></div>`).join("") : '<div class="m">Noch keine Daten – füllt sich in den nächsten Tagen</div>'}</div>`).join("")}</div>`;
+}
+/* Erfolge der ganzen Gilde zusammengezählt (Quests, besiegte Gegner, Tode) */
+function gesamtKarte(m) {
+  const zahl = (n) => n.toLocaleString("de-DE");
+  const feld = (k) => { const mit = m.filter((c) => typeof (c.details || {})[k] === "number");
+    const summe = mit.reduce((a, c) => a + c.details[k], 0);
+    const top = mit.slice().sort((a, b) => b.details[k] - a.details[k])[0];
+    return { summe, n: mit.length, schnitt: mit.length ? Math.round(summe / mit.length) : 0, top }; };
+  const zeile = (icon, titel, k, farbe) => { const f = feld(k);
+    return `<div class="gs"><span class="gs-i">${icon}</span><div><div class="gs-t">${titel}</div><b style="color:${farbe}">${zahl(f.summe)}</b>
+      <small>Ø ${zahl(f.schnitt)} pro Mitglied</small></div></div>`; };
+  const erfasst = m.filter((c) => typeof (c.details || {}).quests === "number").length;
+  return `<div class="k gesamt"><h3>Erfolge der Gilde <small>${erfasst} von ${m.length} Mitgliedern</small></h3>
+    ${zeile("📜", "Quests abgeschlossen", "quests", "var(--gold)")}${zeile("⚔", "Gegner besiegt", "siege", "#ff8a5a")}${zeile("💀", "Tode", "tode", "#c8c8d8")}</div>`;
+}
+function statistikZeigen() {
+  const m = D.mitglieder;
+  const balken = (paare, farbe) => { const max = Math.max(1, ...paare.map((p) => p[1]));
+    return paare.map(([n, w, f]) => `<div class="sb"><span>${n}</span><div class="bal3"><i style="width:${w / max * 100}%;background:${f || farbe}"></i></div><b>${w}</b></div>`).join(""); };
+  const zaehl = (f) => { const z = {}; for (const c of m) { const k = f(c); if (k) z[k] = (z[k] || 0) + 1; } return Object.entries(z).sort((a, b) => b[1] - a[1]); };
+  const stufen = [[1, 9], [10, 19], [20, 29], [30, 39], [40, 49], [50, 59], [60, 60]].map(([a, b]) => [a === b ? `Level ${a}` : `Level ${a}–${b}`, m.filter((c) => c.level >= a && c.level <= b).length]);
+  const kId = {}; for (const c of m) kId[c.klasse] = c.klasseId;
+  document.getElementById("t-statistik").innerHTML = `<div class="karten">
+    <div class="k"><h3>Level-Verteilung <small>Ø ${Math.round(m.reduce((a, c) => a + c.level, 0) / m.length)}</small></h3>${balken(stufen, "linear-gradient(90deg,#8a6a2a,#ffd100)")}</div>
+    <div class="k"><h3>Rollen <small>ab Level 10</small></h3>${balken(zaehl((c) => ROLLE[c.rolle]), "linear-gradient(90deg,#3a6aa8,#6fa8ff)")}</div>
+    <div class="k"><h3>Klassen</h3>${balken(zaehl((c) => c.klasse).map(([k, w]) => [k, w, FARBE[kId[k]]]))}</div>
+    <div class="k"><h3>Rassen</h3>${balken(zaehl((c) => c.rasse), "linear-gradient(90deg,#5a4526,#c9a24a)")}</div>
+    ${gesamtKarte(m)}</div>`;
+}
+
+const RAID = /Geschmolzene[rn]? Kern|Onyxia|Pechschwingen|Zul'Gurub|Ahn'Qiraj|Naxxramas|Smaragd|Hyjal|Hügelgrab|Grabhügel|Barrow|Raid/i;
+const istRaid = (n) => RAID.test(n);
+function instanzDaten() {
+  const inst = {};
+  for (const c of D.mitglieder) for (const [i, boss, n] of (c.details || {}).instanzen || []) {
+    const e = inst[i] = inst[i] || { name: i, raid: istRaid(i), bosse: {}, spieler: {}, siege: 0 };
+    const b = e.bosse[boss] = e.bosse[boss] || { name: boss, siege: 0, spieler: new Set() };
+    b.siege += n; b.spieler.add(c.id); e.spieler[c.id] = (e.spieler[c.id] || 0) + n; e.siege += n;
+  }
+  return Object.values(inst);
+}
+function instanzenZeigen() {
+  const alle = instanzDaten(), byId = Object.fromEntries(D.mitglieder.map((c) => [String(c.id), c]));
+  const karte = (e) => { const bosse = Object.values(e.bosse).sort((a, b) => b.spieler.size - a.spieler.size);
+    const top = Object.entries(e.spieler).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => byId[id] ? `${nameF(byId[id])} <span class="m">${n}×</span>` : "").join(", ");
+    return `<div class="k"><h3>${esc(e.name)} <small>${Object.keys(e.spieler).length} Mitglieder · ${e.siege.toLocaleString("de-DE")} Siege</small></h3>
+      ${bosse.map((b) => `<div class="sb"><span>${esc(b.name)}</span><div class="bal3"><i style="width:${b.spieler.size / D.mitglieder.length * 100}%;background:${e.raid ? "linear-gradient(90deg,#6a2a8a,#c08cff)" : "linear-gradient(90deg,#2a5a8a,#6fa8ff)"}"></i></div><b>${b.spieler.size}</b></div>`).join("")}
+      <div class="m" style="font-size:13px;margin-top:6px">Am häufigsten: ${top || "–"}</div></div>`; };
+  const raids = alle.filter((e) => e.raid).sort((a, b) => b.siege - a.siege), dgs = alle.filter((e) => !e.raid).sort((a, b) => b.siege - a.siege);
+  document.getElementById("t-instanzen").innerHTML = alle.length
+    ? `<div class="m" style="font-size:13px">Balken = wie viele Mitglieder den Boss schon mindestens einmal besiegt haben</div>
+       <div class="zw-titel">Raids</div>${raids.length ? `<div class="karten">${raids.map(karte).join("")}</div>` : '<div class="m">Noch kein Raid-Boss besiegt</div>'}
+       <div class="zw-titel">Dungeons</div><div class="karten">${dgs.map(karte).join("")}</div>`
+    : '<div class="m">Dungeon- und Raid-Daten werden noch geladen …</div>';
+}
+/* ---------- Reiter „Gruppen & Raids“: Gruppenfinder, Dungeon-Wegweiser, Raid-Bereitschaft ---------- */
+// Empfohlene Level (klassische Werte); Dungeons, die es nur in Forever gibt, stehen ohne Level da, bis wir sie kennen
+const DG_LEVEL = [   // Level-Bereiche laut Blizzard (Forever-Übersicht); neue Forever-Dungeons zuerst, damit z. B. „Versunkene Stadt“ nicht als Tempel gilt
+  [/thanen|thanes/i, 13, 18], [/lordaeron/i, 15, 20], [/ausgrabung|excavation/i, 24, 29], [/dalaran/i, 28, 33],
+  [/ertrunkene|versunkene stadt|drowned/i, 35, 40], [/krol.?dok/i, 40, 45], [/alcaz/i, 48, 53], [/schwarzschlund|blackmaw/i, 55, 60],
+  [/terrasse|shaper/i, 58, 60], [/scharlachrot/i, 28, 45],
+  [/todesminen/i, 17, 26], [/wehklagens/i, 17, 24], [/schattenfang/i, 22, 30], [/verlies/i, 24, 32], [/tiefschwarze/i, 24, 32],
+  [/gnomeregan/i, 29, 38], [/kral/i, 29, 38], [/hügel/i, 37, 46], [/uldaman/i, 41, 51], [/zul'?farrak/i, 44, 54],
+  [/maraudon/i, 46, 55], [/versunkene/i, 50, 56], [/schwarzfelstiefen|tiefen des schwarzfels/i, 52, 60], [/schwarzfelsspitze/i, 55, 60], [/düsterbruch/i, 55, 60],
+  [/stratholme/i, 58, 60], [/scholomance/i, 58, 60]];
+const dgLevel = (n) => { const t = DG_LEVEL.find(([r]) => r.test(n)); return t ? [t[1], t[2]] : null; };
+const ROLLEN3 = [["tank", "🛡 Tanks"], ["heiler", "✚ Heiler"], ["dd", "⚔ Schaden"]];
+const hatRolle = (c, r) => (c.rolle || "").split("/").includes(r);
+const istTwink = (c) => c.twink ?? (c.rang || "").toLowerCase() === "twink";
+let gf = { art: "level", level: "", dungeon: "", tage: "7", twinks: false }, dgOffen = "";
+try { Object.assign(gf, JSON.parse(localStorage.getItem("gilde-gf") || "{}")); } catch (e) {}
+function gfMitglieder() {
+  const jetzt = Date.now() / 1000, grenze = jetzt - (+gf.tage || 7) * 86400;
+  let von = 0, bis = 0;
+  if (gf.art === "level" && +gf.level) { von = +gf.level - 3; bis = +gf.level + 3; }
+  if (gf.art === "dungeon" && gf.dungeon) { const l = dgLevel(gf.dungeon); if (l) [von, bis] = l; }
+  if (!von) return null;
+  return D.mitglieder.filter((c) => c.level >= von && c.level <= bis && (c.login || 0) >= grenze && (gf.twinks || !istTwink(c)));
+}
+/* ---------- Reiter „Schlafsack“: Gemütlicher Schlafsack (versteckte Questreihe, 6 Schritte, ab Stufe 14) ---------- */
+// ---------- Gilden-Helfer: Mitglieder helfen, Gildenkalender und Ginvite-Termine aktuell zu halten ----------
+// Wer installiert, ergibt sich aus dem persönlichen Login (Name im eigenen Umschlag); der Pi prüft das per HMAC-Nachweis.
+let ghStand = null, ghFehler = "", ghUhr = null;
+let ghCode = (() => { try { const c = JSON.parse(sessionStorage.getItem("ghCode") || "null"); return c && c.bis * 1000 > Date.now() ? c : null; } catch (e) { return null; } })();
+async function glBeweis(zweck) {   // Nachweis fürs Gilden-Helfer-Konto: HMAC(Login-Schlüssel, Zweck|Name|Zeit)
+  const t = Math.floor(Date.now() / 1000);
+  const k = await crypto.subtle.importKey("raw", glKekAktiv.slice(32, 64), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(`${zweck}|${glName}|${t}`)));
+  return { name: glName, t, beweis: btoa(String.fromCharCode(...sig)) };
+}
+async function helferLaden() {
+  helferZeigen();
+  if (!glName || !glKekAktiv) { ghStand = { ohneLogin: true }; return helferZeigen(); }
+  try {
+    const r = await fetch(ZAEHL_API + "gilden-helfer/mein", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(await glBeweis("gh-mein")) });
+    ghStand = r.ok ? await r.json() : { fehler: true };
+  } catch (e) { ghStand = { fehler: true }; }
+  helferZeigen();
+}
+function ghKopieren(id, knopf) {
+  const t = document.getElementById(id).textContent;
+  const ok = () => { const a = knopf.textContent; knopf.textContent = "✓ Kopiert"; setTimeout(() => { knopf.textContent = a; }, 1600); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok).catch(() => {}); else { const r = document.createRange(); r.selectNodeContents(document.getElementById(id)); getSelection().removeAllRanges(); getSelection().addRange(r); }
+}
+async function ghReservieren() {
+  ghFehler = "";
+  try {
+    const r = await fetch(ZAEHL_API + "gilden-helfer/reservieren", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(await glBeweis("gh-reservieren")) });
+    const d = await r.json();
+    if (!r.ok) { ghFehler = d.fehler || "Das hat nicht geklappt."; return helferLaden(); }
+    ghCode = d; try { sessionStorage.setItem("ghCode", JSON.stringify(d)); } catch (e) {}
+  } catch (e) { ghFehler = "Der Gilden-Server ist gerade nicht erreichbar – bitte später noch einmal versuchen."; }
+  helferLaden();
+}
+function helferZeigen() {
+  const box = document.getElementById("t-helfer"); if (!box) return;
+  const st = ghStand;
+  if (ghCode && (ghCode.bis * 1000 <= Date.now() || ghCode.name !== glName)) { ghCode = null; try { sessionStorage.removeItem("ghCode"); } catch (e) {} }
+  const intro = `<div class="k"><h3>🤝 Hilf mit, den Gildenkalender aktuell zu halten</h3>
+    <p class="gh-p">Der Gilden-Helfer schickt alle 2 Minuten den Gildenkalender und die Ginvite-Termine an unsere Gildenseite – auch wenn die Offiziere gerade nicht online sind. Updates kommen automatisch. Nur für Windows.</p>
+    <div class="gh-warn">Keine Übertragung persönlicher Daten!</div></div>`;
+  const STAT = { aktiv: "aktiv", wartet: "wartet auf erste Daten", reserviert: "reserviert" };
+  let schritt = "";
+  if (!st) schritt = `<div class="k"><div class="m">Lädt …</div></div>`;
+  else if (st.ohneLogin) schritt = `<div class="k"><div class="m">Der Gilden-Helfer ist nur mit deinem persönlichen Login verfügbar.</div></div>`;
+  else if (st.fehler) schritt = `<div class="k"><div class="m">Der Gilden-Server ist gerade nicht erreichbar – bitte später noch einmal versuchen.</div></div>`;
+  else if (!st.bereit) schritt = `<div class="k"><div class="m">Der Gilden-Helfer wird gerade vorbereitet und ist bald verfügbar.</div></div>`;
+  else if (st.status === "aktiv" || st.status === "wartet") {
+    schritt = `<div class="k"><h3>✓ ${esc(glName)}: Gilden-Helfer ist eingerichtet</h3>
+      <p class="gh-p">Status: <b style="color:${st.status === "aktiv" ? "#5fd068" : "#efa53a"};font-weight:normal">${STAT[st.status]}</b>. Danke fürs Mithelfen!${st.status === "wartet" ? " Einmal im Spiel /reload oder neu einloggen – dann kommen die ersten Daten." : ""}</p></div>`;
+  } else if (ghCode) {
+    const befehl = `irm "${ghCode.url}/gilden-helfer/install?c=${ghCode.code}" | iex`;
+    const rest = Math.max(0, Math.round(ghCode.bis - Date.now() / 1000));
+    schritt = `<div class="k"><div class="gh-schritt">Schritt 2</div>
+      <p class="gh-p gh-ok">Für ${esc(ghCode.name)} bereit. Dein Installations-Code gilt noch <b id="ghRest" style="color:var(--gold);font-weight:normal">${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, "0")}</b> Minuten und nur einmal.</p>
+      <h3>Weg 1 (empfohlen): Befehl einfügen</h3>
+      <ol class="gh-ol"><li>Rechtsklick auf Start → „Terminal (Administrator)“ → „Ja“</li><li>Diese Zeile einfügen und Enter drücken:</li></ol>
+      <div class="gh-cmd" id="ghBefehl">${esc(befehl)}</div>
+      <button class="gh-knopf" type="button" data-gh="kopieren" data-ziel="ghBefehl">Kopieren</button>
+      <h3 style="margin-top:18px">Weg 2: Datei herunterladen</h3>
+      <p class="gh-p">Doppelklick auf die Datei im Download-Ordner. Zeigt Windows „Der Computer wurde durch Windows geschützt“: auf „Weitere Informationen“ → „Trotzdem ausführen“ klicken, dann „Ja“. Beide Wege installieren genau dasselbe – du musst nichts selbst kopieren oder entpacken.</p>
+      <a class="gh-knopf zwei" href="${esc(ghCode.url)}/gilden-helfer/install.cmd?c=${esc(ghCode.code)}">Gilden-Helfer-Installieren.cmd herunterladen</a>
+      <div class="gh-schritt" style="margin-top:18px">Schritt 3</div>
+      <p class="gh-p">Danach im Spiel einmal <b style="color:var(--gold);font-weight:normal">/reload</b> eintippen oder neu einloggen – fertig. Dein Status springt dann auf „aktiv“.</p></div>`;
+  } else {
+    schritt = `<div class="k"><div class="gh-schritt">Schritt 1</div><h3>Gilden-Helfer für ${esc(glName)} installieren</h3>
+      <p class="gh-p">Du brauchst Windows und WoW Forever. Die Installation dauert etwa 1 Minute. Deine Twinks gehören automatisch dazu.</p>
+      <button class="gh-knopf" type="button" data-gh="installieren">Installieren</button><div class="gh-fehler" aria-live="polite">${esc(ghFehler)}</div></div>`;
+  }
+  const daten = `<div class="gf-spalten ss-spalten" style="margin-bottom:14px">
+      <div class="k" style="margin:0"><h3 style="color:#5fd068">Wird übertragen</h3><p class="gh-p">Gildenkalender<br>Ginvite-Termine und Gruppen<br>Ginvite-Newsfeed<br>Ginvite-Rollen und Spec</p></div>
+      <div class="k" style="margin:0"><h3 style="color:#ff8a7a">Bleibt auf dem PC</h3><p class="gh-p">Gold, Taschen, Bank, Post<br>Makros, Quests, Berufe, Tode<br>Alles aus anderen Gilden</p></div></div>`;
+  const dabei = st && st.dabei ? `<div class="k"><h3>Schon dabei – ${st.dabei.length} von ${st.gesamt}</h3>
+      ${st.dabei.map((x) => `<span class="gh-chip ${esc(x.status)}">${esc(x.name)} · ${STAT[x.status] || esc(x.status)}</span>`).join("") || '<div class="m">noch niemand</div>'}</div>` : "";
+  const raus = `<div class="k gh-raus"><h3>Gilden-Helfer wieder entfernen</h3>
+      <p class="gh-p">„Terminal (Administrator)“ öffnen, diese Zeile einfügen und Enter drücken:</p>
+      <div class="gh-cmd" id="ghRaus">&amp; "C:\\Gilden-Helfer\\deinstallieren.ps1"</div>
+      <button class="gh-knopf" type="button" data-gh="kopieren" data-ziel="ghRaus">Kopieren</button>
+      <p class="gh-p" style="margin-top:8px">Danach im Spiel einmal <b style="color:var(--gold);font-weight:normal">/reload</b>.</p>
+      <div class="gh-klein">Entfernt: die Aufgabe „Gilden-Helfer Upload“, das Addon Gilden-Helfer, den Ordner C:\\Gilden-Helfer und deinen Schlüssel auf unserem Server.</div></div>`;
+  box.innerHTML = intro + schritt + daten + dabei + raus;
+  clearInterval(ghUhr);
+  if (ghCode) ghUhr = setInterval(() => { const el = document.getElementById("ghRest"); if (!el) return clearInterval(ghUhr);
+    const rest = Math.round(ghCode.bis - Date.now() / 1000); if (rest <= 0) { clearInterval(ghUhr); return helferLaden(); }
+    el.textContent = Math.floor(rest / 60) + ":" + String(rest % 60).padStart(2, "0"); }, 1000);
+}
+document.getElementById("t-helfer").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-gh]"); if (!b) return;
+  if (b.dataset.gh === "installieren") { b.disabled = true; ghReservieren(); }
+  else if (b.dataset.gh === "kopieren") ghKopieren(b.dataset.ziel, b);
+});
+function schlafsackZeigen() {
+  const box = document.getElementById("t-schlafsack"); if (!box || !D) return;
+  const ss = (c) => (c.details || {}).schlafsack;
+  const fertig = D.mitglieder.filter((c) => (ss(c) || {}).fertig).sort((a, b) => b.level - a.level || a.name.localeCompare(b.name, "de"));
+  const offen = D.mitglieder.filter((c) => ss(c) && !ss(c).fertig && c.level >= 14)
+    .sort((a, b) => ss(b).schritte - ss(a).schritte || b.level - a.level || a.name.localeCompare(b.name, "de"));
+  const zuJung = D.mitglieder.filter((c) => c.level < 14 && !(ss(c) || {}).fertig).sort((a, b) => b.level - a.level);
+  const ohne = D.mitglieder.filter((c) => !ss(c) && c.level >= 14);
+  const z = (c, info) => `<div class="gf-z" data-id="${c.id}">${nameF(c)}<small>Lv ${c.level}${info ? " · " + info : ""}</small></div>`;
+  const schritt = (c) => { const n = ss(c).schritte; return n ? `<span class="ss-balken"><i style="width:${n / 6 * 100}%"></i></span> Schritt ${n} von 6 erledigt` : "noch nicht begonnen"; };
+  box.innerHTML = `<div class="k"><h3>🛏️ Gemütlicher Schlafsack <small>versteckte Questreihe aus 6 Schritten, ab Stufe 14 · Antippen öffnet die Charakterkarte</small></h3>
+    <div class="gf-spalten ss-spalten">
+      <div class="gf-sp"><h4>✓ Schlafsack-Quest erledigt <small>${fertig.length}</small></h4>${fertig.map((c) => z(c, "")).join("") || '<div class="m">noch niemand</div>'}</div>
+      <div class="gf-sp"><h4>○ Schlafsack-Quest offen <small>${offen.length}</small></h4>${offen.map((c) => z(c, schritt(c))).join("") || '<div class="m">niemand</div>'}
+        ${zuJung.length ? `<h4 class="ss-unter">Noch unter Stufe 14 <small>${zuJung.length}</small></h4>${zuJung.map((c) => z(c, "ab Stufe 14")).join("")}` : ""}
+        ${ohne.length ? `<div class="m ss-hinweis">${ohne.length} ${ohne.length === 1 ? "Charakter wird" : "Charaktere werden"} noch abgefragt …</div>` : ""}</div>
+    </div></div>`;
+}
+function zusammenZeigen() {
+  const box = document.getElementById("t-zusammen"); if (!box || !D) return;
+  if (box.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;   // nicht beim Tippen neu zeichnen
+  const alleDg = [...new Set(D.mitglieder.flatMap((c) => ((c.details || {}).instanzen || []).map((x) => x[0])).concat([]))].filter((n) => !istRaid(n));
+  const dgListe = [...new Set([...alleDg])].sort((a, b) => ((dgLevel(a) || [99])[0] - (dgLevel(b) || [99])[0]) || a.localeCompare(b, "de"));
+  // 1) Gruppenfinder
+  const tr = gfMitglieder();
+  const spalte = (r, titel) => { const l = (tr || []).filter((c) => hatRolle(c, r)).sort((a, b) => (b.login || 0) - (a.login || 0));
+    return `<div class="gf-sp"><h4>${titel} <small>${l.length}</small></h4>${l.map((c) => `<div class="gf-z" data-id="${c.id}">${nameF(c)}<small>Lv ${c.level} · ${vor(c.login).replace(/<[^>]+>/g, "")}</small></div>`).join("") || '<div class="m">niemand</div>'}</div>`; };
+  const gfHtml = `<div class="k gf"><h3>Gruppenfinder <small>Wer passt gerade zusammen?</small></h3>
+    <div class="gf-wahl"><select id="gfArt"><option value="level"${gf.art === "level" ? " selected" : ""}>nach Level</option><option value="dungeon"${gf.art === "dungeon" ? " selected" : ""}>nach Dungeon</option></select>
+      ${gf.art === "level" ? `<input id="gfLevel" type="number" min="1" max="60" placeholder="Level, z. B. 34" value="${esc(gf.level)}"><span class="m">± 3 Level</span>`
+        : `<select id="gfDungeon"><option value="">Dungeon wählen …</option>${dgListe.filter(dgLevel).map((n) => `<option${n === gf.dungeon ? " selected" : ""} value="${esc(n)}">${esc(n)} (${dgLevel(n).join("–")})</option>`).join("")}</select>`}
+      <select id="gfTage">${[["1", "heute online"], ["3", "letzte 3 Tage"], ["7", "letzte 7 Tage"], ["14", "letzte 14 Tage"]].map(([v, t]) => `<option value="${v}"${gf.tage === v ? " selected" : ""}>${t}</option>`).join("")}</select>
+      <label class="gf-tw"><input id="gfTwinks" type="checkbox"${gf.twinks ? " checked" : ""}> Twinks</label></div>
+    ${tr ? `<div class="gf-spalten">${ROLLEN3.map(([r, t]) => spalte(r, t)).join("")}</div>` : '<div class="m" style="margin-top:8px">Level eingeben oder Dungeon wählen.</div>'}</div>`;
+  // 2) Dungeon-Wegweiser
+  const dgZeile = (n) => { const l = dgLevel(n);
+    const offen = l ? D.mitglieder.filter((c) => c.level >= l[0] && c.level <= l[1] && !istTwink(c) && !((c.details || {}).instanzen || []).some((x) => x[0] === n)) : [];
+    const warSchon = D.mitglieder.filter((c) => ((c.details || {}).instanzen || []).some((x) => x[0] === n)).length;
+    return `<div class="dw-z${dgOffen === n ? " auf" : ""}" data-dg="${esc(n)}"><span class="dw-n">${esc(n)}</span><span class="dw-l">${l ? `Level ${l[0]}–${l[1]}` : '<span class="m">Level noch offen</span>'}</span>
+      <span class="dw-b">${l ? (offen.length ? `<b>${offen.length}</b> brauchen ihn noch` : '<span class="m">alle im Level-Bereich waren schon drin</span>') : ""}</span><span class="m dw-w">${warSchon} waren schon drin</span></div>
+      ${dgOffen === n && offen.length ? `<div class="dw-namen">${offen.sort((a, b) => b.level - a.level).map((c) => `<span data-id="${c.id}">${nameF(c)} <small class="m">${c.level}</small></span>`).join("")}</div>` : ""}`; };
+  const dwHtml = `<div class="k dw"><h3>Dungeon-Wegweiser <small>Antippen zeigt, wer ihn noch braucht (ohne Twinks)</small></h3>${dgListe.map(dgZeile).join("") || '<div class="m">Noch keine Dungeon-Daten</div>'}</div>`;
+  // 3) Raid-Bereitschaft
+  const s60 = D.mitglieder.filter((c) => c.level === 60);
+  const raids = [...new Set(D.mitglieder.flatMap((c) => ((c.details || {}).instanzen || []).map((x) => x[0])))].filter(istRaid).sort();
+  const rufNamen = [...new Set(s60.flatMap((c) => Object.keys((c.details || {}).rufRaid || {})))].sort();
+  const rbSpalte = (r, t) => { const l = s60.filter((c) => hatRolle(c, r)).sort((a, b) => a.name.localeCompare(b.name, "de"));
+    return `<div class="gf-sp"><h4>${t} <small>${l.length}</small></h4>${l.map((c) => { const d = c.details || {};
+      const raidBosse = raids.map((n) => [n, new Set((d.instanzen || []).filter((x) => x[0] === n).map((x) => x[1])).size]).filter(([, k]) => k);
+      const ruf = Object.entries(d.rufRaid || {}).map(([f, st]) => `${f}: ${st}`).join(" · ");
+      return `<div class="gf-z" data-id="${c.id}" title="${esc(ruf)}">${nameF(c)}${istTwink(c) ? ' <small class="m">Twink</small>' : ""}<small>${raidBosse.length ? raidBosse.map(([n, k]) => `${esc(n.replace(/^(Der|Die|Das) /, ""))}: ${k} Boss${k === 1 ? "" : "e"}`).join(" · ") : "noch kein Raid"}${c.ilvl ? " · Itemlevel " + c.ilvl : ""}</small></div>`; }).join("") || '<div class="m">niemand</div>'}</div>`; };
+  const rufTabelle = rufNamen.length ? `<div class="zw-titel">Raid-Ruf der 60er</div><div class="rb-ruf">${rufNamen.map((f) => { const z = {}; for (const c of s60) { const st = ((c.details || {}).rufRaid || {})[f]; if (st) z[st] = (z[st] || 0) + 1; }
+      return `<div class="wert">${esc(f)}<span>${Object.entries(z).map(([st, n]) => `${n}× ${esc(st)}`).join(" · ")}</span></div>`; }).join("")}</div>` : "";
+  const rbHtml = `<div class="k rb"><h3>Raid-Bereitschaft <small>${s60.length} Charaktere auf Level 60</small></h3><div class="gf-spalten">${ROLLEN3.map(([r, t]) => rbSpalte(r, t)).join("")}</div>${rufTabelle}</div>`;
+  box.innerHTML = gfHtml + dwHtml + rbHtml;
+}
+document.getElementById("t-zusammen").addEventListener("change", (e) => { const t = e.target;
+  if (t.id === "gfArt") gf.art = t.value; else if (t.id === "gfDungeon") gf.dungeon = t.value; else if (t.id === "gfTage") gf.tage = t.value; else if (t.id === "gfTwinks") gf.twinks = t.checked; else return;
+  try { localStorage.setItem("gilde-gf", JSON.stringify(gf)); } catch (x) {} zusammenZeigen(); });
+document.getElementById("t-zusammen").addEventListener("input", (e) => { if (e.target.id !== "gfLevel") return; gf.level = e.target.value;
+  try { localStorage.setItem("gilde-gf", JSON.stringify(gf)); } catch (x) {}
+  const pos = e.target.selectionStart; e.target.blur(); zusammenZeigen(); const n = document.getElementById("gfLevel"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } });
+document.getElementById("t-zusammen").addEventListener("click", (e) => { const z = e.target.closest("[data-dg]"); if (!z || e.target.closest("[data-id]")) return; dgOffen = dgOffen === z.dataset.dg ? "" : z.dataset.dg; zusammenZeigen(); });
+/* ---------- Reiter „Unsere Gilde“: Fundamente und Satzung (Texte stehen oben in der Datei als einfacher Text) ---------- */
+function gildeText(id) {
+  const t = (document.getElementById(id) || {}).textContent || "";
+  const fett = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  let html = "", liste = false, abschnitt = 0;
+  const zu = () => { if (liste) { html += "</ul>"; liste = false; } };
+  for (const roh of t.split("\n")) {
+    const z = roh.trim(); if (!z) continue;
+    if (z.startsWith("- ")) { if (!liste) { html += "<ul>"; liste = true; } html += `<li>${fett(z.slice(2))}</li>`; continue; }
+    zu();
+    if (z.startsWith("### ")) html += `<h4>${fett(z.slice(4))}</h4>`;
+    else if (z.startsWith("## ")) html += `<h3 id="sz-${++abschnitt}">${fett(z.slice(3))}</h3>`;
+    else if (z.startsWith("# ")) html += `<h2>${fett(z.slice(2))}</h2>`;
+    else if (z.startsWith("> ")) html += `<div class="gt-hinweis">${fett(z.slice(2))}</div>`;
+    else if (z.startsWith("! ")) html += `<div class="gt-motto">${fett(z.slice(2))}</div>`;
+    else if (z.startsWith("~ ")) html += `<div class="gt-unterschrift">${fett(z.slice(2))}</div>`;
+    else html += `<p>${fett(z)}</p>`;
+  }
+  zu(); return html;
+}
+function gildeZeigen() {
+  const box = document.getElementById("t-gilde"); if (box.dataset.fertig) return;
+  // Fundamente: jeder Unterpunkt (### …) wird eine Kachel
+  const tmp = document.createElement("div"); tmp.innerHTML = gildeText("txt-fundamente");
+  const titel = tmp.querySelector("h2"), kacheln = [], motto = [...tmp.querySelectorAll(".gt-motto")].map((m) => m.innerHTML);
+  for (const h of tmp.querySelectorAll("h4")) { let t = "", n = h.nextElementSibling; while (n && n.tagName === "P") { t += n.outerHTML; n = n.nextElementSibling; } kacheln.push(`<div class="gt-wert">${h.outerHTML}${t}</div>`); }
+  const sz = gildeText("txt-satzung"), abschn = [...sz.matchAll(/<h3 id="(sz-\d+)">(.*?)<\/h3>/g)];
+  box.innerHTML = `<div class="gt-fund">${titel ? titel.outerHTML : ""}<div class="gt-werte">${kacheln.join("")}</div>${motto.length ? `<div class="gt-motto-box">${motto.map((m) => `<div>${m}</div>`).join("")}</div>` : ""}</div>
+    <div class="gt-satz">${sz.replace(/(<\/h2>)/, `$1<div class="gt-nav">${abschn.map(([, id, t]) => `<a href="#${id}" data-sz="${id}">${t.replace(/^(\d+)\.\s*/, "§ $1 · ")}</a>`).join("")}</div>`)}</div>`;
+  box.dataset.fertig = "1";
+}
+document.getElementById("t-gilde").addEventListener("click", (e) => { const a = e.target.closest("[data-sz]"); if (!a) return; e.preventDefault();
+  const z = document.getElementById(a.dataset.sz); if (z) z.scrollIntoView({ behavior: "smooth", block: "start" }); });
+document.getElementById("regelnLink").addEventListener("click", (e) => { e.preventDefault(); reiterSetzen("gilde"); merken();
+  document.getElementById("reiter").scrollIntoView({ behavior: "smooth", block: "start" }); });
+let reiter = "mitglieder";
+function reiterSetzen(r) { if (!document.getElementById("t-" + r)) return; reiter = r;
+  document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x.dataset.r === r));   // (ausgegraute Reiter werden nie aktiv)
+  for (const x of ["mitglieder", "berufe", "instanzen", "zusammen", "schlafsack", "besten", "kalender", "statistik", "gilde", "helfer"]) document.getElementById("t-" + x).hidden = x !== reiter;
+  if (r === "gilde") gildeZeigen();
+  if (r === "helfer") helferLaden(); }
+document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b || b.disabled) return; reiterSetzen(b.dataset.r); merken(); besuch("reiter", { r: b.dataset.r }); });
+["t-berufe", "t-besten", "t-instanzen", "t-zusammen", "t-schlafsack", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
+const SEITE = ((document.querySelector(".fuss .version") || {}).textContent || "").replace(/^.*Version\s*/, "").trim();   // aus der Fußzeile, damit sie nie auseinanderlaufen
+const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
+const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
+function kalender() {
+  const k = D.kalender, el = document.getElementById("kal");
+  const tn = (k && k.termine) || [], jetzt = Date.now() / 1000;
+  document.getElementById("kalStand").textContent = k && k.stand ? "Stand " + new Date(k.stand * 1000).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : "";
+  const kurz = (d) => d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+  const kommend = tn.filter(e => e.art !== "f" && e.art !== "m" && e.t + 3 * 3600 >= jetzt);
+  const vorbei = tn.filter(e => e.art !== "f" && e.art !== "m" && e.t + 3 * 3600 < jetzt).reverse().slice(0, 2);
+  const feste = tn.filter(e => e.art === "f" && (e.ende || e.t) >= jetzt && e.t <= jetzt + 14 * 86400);
+  const heute = new Date().toDateString();
+  let h = kommend.length ? kommend.slice(0, 1).map(e => { const d = new Date(e.t * 1000);
+    const typ = e.art === "a" ? "Ankündigung" : e.art === "g" ? "Gruppe" + (KAL_TYP[e.typ] ? " · " + KAL_TYP[e.typ] : "") : (KAL_TYP[e.typ] || "");
+    const zu = e.zu || [], vorl = e.vorl || [];
+    const anm = (zu.length || vorl.length) ? `<div class="anm">${zu.length ? `<span class="ok" title="${esc(zu.join(", "))}">✓ ${zu.length} bestätigt</span>` : ""}${vorl.length ? `<span class="vl" title="${esc(vorl.join(", "))}">? ${vorl.length} vorläufig</span>` : ""}${e.ab ? `<span class="nein">✗ ${e.ab}</span>` : ""}<div class="namen">${namenVerlinken(esc(zu.concat(vorl.map(n => n + " (?)")).join(", ")))}</div></div>` : "";
+    return `<div class="kal${d.toDateString() === heute ? " heute" : ""}${e.art === "a" ? " ank" : ""}"><div class="datum"><b>${d.getDate()}</b><span>${d.toLocaleDateString("de-DE", { month: "short" }).replace(".", "")}</span></div>
+      <div><div class="was">${esc(e.titel)}${typ ? ` <em class="typ ${e.art === "g" ? "tg" : "t" + (e.typ ?? "a")}">${typ}</em>` : ""}</div><div class="wann">${d.toLocaleDateString("de-DE", { weekday: "long" })}${e.art === "a" ? "" : ", " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + (e.quelle === "ginvite" && e.ende ? "–" + new Date(e.ende * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : "") + " Uhr"}${e.von ? (e.art === "g" ? " · Anführer " : " · von ") + namenVerlinken(esc(e.von)) : ""}</div>
+      ${e.beschr ? `<div class="beschr">${esc(e.beschr)}</div>` : ""}${anm}</div></div>`; }).join("")
+    : '<div class="kal-leer">Kein Gildentermin geplant.</div>';
+  el.innerHTML = h;
+  monatZeigen();
+}
+/* ---------- Monatskalender (wie im Ginvite-Kalender) ---------- */
+const KAL_FARBE = { 0: "#a335ee", 1: "#3c8dff", 2: "#ff5a5a", 3: "#8fd18f", 4: "#40b4a6", f: "#1eff00", g: "#40c7eb", a: "#ffd100", m: "#ffd100" };
+const kalFarbe = (e) => e.art === "f" ? KAL_FARBE.f : e.art === "g" ? KAL_FARBE.g : e.art === "a" || e.art === "m" ? KAL_FARBE.m : (KAL_FARBE[e.typ] || KAL_FARBE[4]);
+const tagSchl = (d) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+let kalMonat = null, kalTag = null;
+function kalEintraege() {   // pro Tag (yyyymmdd) alle Termine; mehrtägige Feiertage an jedem Tag
+  const tage = {}, tn = (D.kalender && D.kalender.termine) || [];
+  for (const e of tn) {
+    const a = new Date(e.t * 1000);
+    const b = e.art === "f" && e.ende ? new Date(e.ende * 1000 - 1) : a;
+    for (let d = new Date(a.getFullYear(), a.getMonth(), a.getDate()); d <= b && Object.keys(tage).length < 400; d.setDate(d.getDate() + 1)) {
+      (tage[tagSchl(d)] = tage[tagSchl(d)] || []).push(e);
+    }
+  }
+  for (const k in tage) tage[k].sort((x, y) => (x.art === "f") - (y.art === "f") || x.t - y.t);
+  return tage;
+}
+function monatZeigen() {
+  const el = document.getElementById("t-kalender"); if (!el || !D) return;
+  const heute = new Date();
+  if (!kalMonat) kalMonat = new Date(heute.getFullYear(), heute.getMonth(), 1);
+  if (!kalTag) kalTag = tagSchl(heute);
+  const tage = kalEintraege(), j = kalMonat.getFullYear(), m = kalMonat.getMonth();
+  const erster = new Date(j, m, 1), start = new Date(j, m, 1 - ((erster.getDay() + 6) % 7));
+  const uhr = (e) => e.art === "f" || e.art === "a" || e.art === "m" ? "" : new Date(e.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " ";
+  let zellen = "";
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), k = tagSchl(d), liste = tage[k] || [];
+    const zeig = liste.length > 3 ? liste.slice(0, 2) : liste;
+    zellen += `<div class="mz${d.getMonth() !== m ? " aus" : ""}${(i % 7) >= 5 ? " we" : ""}${k === tagSchl(heute) ? " heute" : ""}${k === kalTag ? " gew" : ""}" data-tag="${k}">
+      <div class="mz-nr">${d.getDate()}</div>${zeig.map((e) => `<div class="mz-e"><i style="background:${kalFarbe(e)}"></i><span>${uhr(e)}${esc(e.titel)}</span></div>`).join("")}${liste.length > 3 ? `<div class="mz-mehr">+${liste.length - 2} weitere</div>` : ""}</div>`;
+  }
+  // Tagesansicht rechts
+  const gd = new Date(Math.floor(kalTag / 10000), Math.floor(kalTag / 100) % 100 - 1, kalTag % 100);
+  const tl = tage[kalTag] || [];
+  const zeile = (e) => { const zu = e.zu || [], vorl = e.vorl || [];
+    const quelle = e.art === "m" ? "WoW: Forever Roadmap" : e.art === "f" ? "Weltereignis" : e.art === "g" ? "Gruppe" + (KAL_TYP[e.typ] ? " · " + KAL_TYP[e.typ] : "") : e.art === "a" ? "Ankündigung" : (KAL_TYP[e.typ] || "Termin") + (e.quelle === "ginvite" ? " · Ginvite" : " · Blizzard-Kalender");
+    const zeit = e.art === "f" || e.art === "m" ? "Ganztägig" : e.art === "a" ? "–" : new Date(e.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+    return `<div class="tz"><b style="background:${kalFarbe(e)}"></b><div class="tz-zeit">${zeit}</div><div class="tz-was"><div class="tz-titel">${esc(e.titel)}</div>
+      <div class="tz-meta">${quelle}${e.von ? " · " + namenVerlinken(esc(e.von)) : ""}${e.art === "f" && e.ende ? " · bis " + new Date(e.ende * 1000).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : ""}</div>
+      ${e.beschr ? `<div class="tz-beschr">${esc(e.beschr)}</div>` : ""}${zu.length || vorl.length ? `<div class="tz-anm"><span class="ok">✓ ${zu.length}</span>${vorl.length ? ` <span class="vl">? ${vorl.length}</span>` : ""} · ${namenVerlinken(esc(zu.concat(vorl.map((n) => n + " (?)")).join(", ")))}</div>` : ""}</div></div>`; };
+  el.innerHTML = `<div class="mk-kopf"><button data-m="-1">‹</button><button data-m="1">›</button><h3>${erster.toLocaleDateString("de-DE", { month: "long", year: "numeric" })}</h3><button data-m="0" class="mk-heute">Heute</button>
+      <div class="mk-leg"><span><i style="background:${KAL_FARBE[0]}"></i>Raid</span><span><i style="background:${KAL_FARBE[1]}"></i>Dungeon</span><span><i style="background:${KAL_FARBE.g}"></i>Gruppe</span><span><i style="background:${KAL_FARBE[3]}"></i>Treffen</span><span><i style="background:${KAL_FARBE[4]}"></i>Sonstiges</span><span><i style="background:${KAL_FARBE.f}"></i>Weltereignis</span><span><i style="background:${KAL_FARBE.m}"></i>Roadmap</span></div></div>
+    <div class="mk"><div class="mk-gitter">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((w, i) => `<div class="mk-wt${i >= 5 ? " we" : ""}">${w}</div>`).join("")}${zellen}</div>
+      <div class="mk-tag"><h4>${gd.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "long" })}</h4>${tl.length ? tl.map(zeile).join("") : '<div class="kal-leer">Keine Termine an diesem Tag.</div>'}</div></div>
+    <div class="mk-hinweis">Termine aus dem Blizzard-Kalender und aus Ginvite · vergangene Tage bis 2 Wochen zurück, voraus bis 4 Wochen</div>`;
+}
+document.getElementById("t-kalender").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-m]");
+  if (b) { const n = Number(b.dataset.m); const h = new Date(); kalMonat = n === 0 ? new Date(h.getFullYear(), h.getMonth(), 1) : new Date(kalMonat.getFullYear(), kalMonat.getMonth() + n, 1); if (n === 0) kalTag = tagSchl(h); monatZeigen(); return; }
+  if (e.target.closest(".nl")) return;
+  const z = e.target.closest(".mz[data-tag]"); if (z) { kalTag = Number(z.dataset.tag); monatZeigen(); }
+});
+function versionPruefen(neu) {   /* neue Seitenfassung hochgeladen → einmal selbst neu laden (am Zwischenspeicher vorbei) */
+  const v = neu || (D && D.seite);
+  if (!v || v === SEITE) return;
+  if (new URLSearchParams(location.search).get("v") === v) return;   // schon versucht – keine Endlosschleife
+  const t = document.createElement("div"); t.className = "toast-v"; t.textContent = "Neue Version " + v + " – Seite lädt neu …"; document.body.appendChild(t);
+  setTimeout(() => location.replace(location.pathname + "?v=" + v), 2500);
+}
+// ---------- Gildenseite nur für Mitglieder: persönliches Passwort öffnet den Umschlag mit dem Datenschlüssel ----------
+let glHuelle = null, glHinweis = "", glName = null, glKekAktiv = null;
+const GL_SPEICHER = "gilde-zugang";
+const glB64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+async function glOeffnen(siegel, schl) {   // HMAC prüfen, dann AES-CBC entschlüsseln; falscher Schlüssel → null
+  const iv = glB64(siegel.iv), ct = glB64(siegel.ct), mac = glB64(siegel.mac);
+  const mk = await crypto.subtle.importKey("raw", schl.slice(32, 64), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  const ivct = new Uint8Array(iv.length + ct.length); ivct.set(iv); ivct.set(ct, iv.length);
+  if (!(await crypto.subtle.verify("HMAC", mk, mac, ivct))) return null;
+  const ak = await crypto.subtle.importKey("raw", schl.slice(0, 32), { name: "AES-CBC" }, false, ["decrypt"]);
+  return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-CBC", iv }, ak, ct));
+}
+async function glDaten(h, kek) {
+  for (const tor of h.tore || []) {
+    const inhalt = await glOeffnen(tor, kek);
+    if (inhalt) {
+      const roh = await glOeffnen(h.daten, inhalt.slice(0, 64));   // Umschlag: 64 Byte Datenschlüssel + eigener Name
+      if (roh) { glName = new TextDecoder().decode(inhalt.slice(64)) || null; glKekAktiv = kek; return JSON.parse(new TextDecoder().decode(roh)); }
+    }
+  }
+  return null;
+}
+async function glKek(pw, h) {
+  const norm = pw.trim();   // genau wie vergeben: Groß/Klein und Bindestriche zählen
+  const basis = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: glB64(h.salz), iterations: h.iter }, basis, 512));
+}
+function glGemerkt() { try { return localStorage.getItem(GL_SPEICHER) || sessionStorage.getItem(GL_SPEICHER); } catch (e) { return null; } }
+function glVergessen() { try { localStorage.removeItem(GL_SPEICHER); sessionStorage.removeItem(GL_SPEICHER); } catch (e) {} }
+async function glMitGemerktem(h) {
+  const k = glGemerkt(); if (!k) return null;
+  try { const d = await glDaten(h, glB64(k)); if (d) return d; } catch (e) {}
+  glVergessen(); glHinweis = "Dein Zugang gilt nicht mehr – bitte bei einem Offizier ein neues Passwort holen.";
+  return null;
+}
+function glTorZeigen() {
+  document.body.classList.add("gesperrt");
+  let t = document.getElementById("glTor");
+  if (!t) {
+    t = document.createElement("div"); t.id = "glTor"; t.className = "gl-tor";
+    t.innerHTML = `<form class="gl-box" autocomplete="on"><div class="gl-titel">Jenseits der Zeit</div><div class="gl-unter">Allianz · WoW Forever · nur für Gildenmitglieder</div>
+      <input type="text" name="username" value="Jenseits der Zeit" autocomplete="username" hidden>
+      <label for="glPw">Dein persönliches Passwort <small style="color:var(--leise)">(genau so eingeben, mit Bindestrichen)</small></label><input id="glPw" type="password" autocomplete="current-password" placeholder="z. B. Bakor-Tilem-Wusan-47" aria-describedby="glFehler">
+      <label class="gl-merk"><input type="checkbox" id="glMerk" checked> Angemeldet bleiben</label>
+      <button type="submit" class="gl-knopf">Eintreten</button><div class="gl-fehler" id="glFehler" aria-live="polite"></div>
+      <div class="gl-klein">Kein Passwort? Frag im Spiel einen Offizier.</div></form>`;
+    document.body.appendChild(t);
+    t.querySelector("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById("glPw").value, f = document.getElementById("glFehler"), k = t.querySelector(".gl-knopf");
+      if (!pw.trim()) { f.textContent = "Bitte dein Passwort eingeben."; return; }
+      k.disabled = true; f.textContent = "Wird geprüft …";
+      try {
+        const kek = await glKek(pw, glHuelle), d = await glDaten(glHuelle, kek);
+        if (!d) { f.textContent = "Das Passwort stimmt nicht."; k.disabled = false; return; }
+        const b64 = btoa(String.fromCharCode(...kek));
+        try { (document.getElementById("glMerk").checked ? localStorage : sessionStorage).setItem(GL_SPEICHER, b64); } catch (e2) {}
+        glHinweis = ""; laden();
+      } catch (e2) { f.textContent = "Anmelden hat nicht geklappt – bitte Seite neu laden."; k.disabled = false; }
+    });
+    document.getElementById("glPw").addEventListener("input", () => { document.getElementById("glFehler").textContent = ""; });
+  }
+  if (glHinweis) document.getElementById("glFehler").textContent = glHinweis;
+  document.getElementById("stand").textContent = "";
+}
+function glTorWeg() {
+  document.body.classList.remove("gesperrt");
+  const t = document.getElementById("glTor"); if (t) t.remove();
+  const a = document.getElementById("glAbmelden"); if (a) { a.hidden = false; a.textContent = "· " + (glName ? glName + " · " : "") + "Abmelden"; }
+}
+document.getElementById("glAbmelden").addEventListener("click", (e) => { e.preventDefault(); glVergessen(); location.reload(); });
+async function laden() { try { let neuD = await (await fetch("daten.json?t=" + Date.now())).json();
+    if (neuD && neuD.verschluesselt) {   // Gildenseite nur für Mitglieder: mit dem gemerkten Schlüssel öffnen, sonst Anmeldung
+      versionPruefen(neuD.seite);
+      glHuelle = neuD;
+      const offen = await glMitGemerktem(neuD);
+      if (!offen) return glTorZeigen();
+      neuD = offen; glTorWeg();
+    }
+    const innen = innenScroll(), y = window.scrollY;
+    D = neuD;
+    if (ersterStart) ansichtWiederherstellen();
+    zeigen(); kalender();
+    if (ersterStart) { ersterStart = false; if (merk.y) requestAnimationFrame(() => window.scrollTo(0, merk.y)); }
+    else { innenScrollZurueck(innen); window.scrollTo(0, y); }
+    versionPruefen(); } catch (e) { document.getElementById("stand").textContent = "Daten nicht erreichbar"; } }
+/* Besucherzähler: zufällige Geräte-Nummer im Browser, keine IP, keine Namen, keine fremden Cookies – gezählt wird auf Leroys Pi */
+const ZAEHL_API = "https://pihole.tail667b26.ts.net/";
+const GERAET = (() => { try { let v = localStorage.getItem("gilde-geraet");
+  if (!/^[0-9a-f]{16}$/.test(v || "")) { v = [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join(""); localStorage.setItem("gilde-geraet", v); }
+  return v; } catch (e) { return [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join(""); } })();
+function besuch(art, mehr) {
+  try { fetch(ZAEHL_API + "gilde-besuch?" + new URLSearchParams({ v: GERAET, a: art, m: matchMedia("(pointer: coarse)").matches ? "1" : "0", ...(mehr || {}) }), { mode: "no-cors", keepalive: true }).catch(() => {}); } catch (e) {}
+}
+async function zaehlerZeigen() {
+  try { const z = await (await fetch(ZAEHL_API + "gilde-zaehler", { cache: "no-store" })).json();
+    if (typeof z.heute === "number") document.getElementById("zaehler").textContent = ` · 👥 ${z.heute.toLocaleString("de-DE")} Besucher heute · ${z.gesamt.toLocaleString("de-DE")} insgesamt`;
+  } catch (e) { /* Pi nicht erreichbar – Zähler einfach weglassen */ }
+}
+besuch("aufruf"); setTimeout(zaehlerZeigen, 1500); setInterval(zaehlerZeigen, 5 * 60000);
+laden(); setInterval(laden, 5 * 60000);
+</script></body></html>
