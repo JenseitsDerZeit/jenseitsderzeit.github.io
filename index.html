@@ -312,7 +312,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.33</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.34</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -852,7 +852,7 @@ const AD_HANDBUCH = [
 <h4>Beitritt</h4>
 <p>Taucht ein neuer Charakter in der Gildenliste auf, erscheint in den Neuigkeiten <b>„Name hat sich der Gilde angeschlossen!“</b>. Gleichzeitig holt die Seite seine Daten (Klasse, Ausrüstung, Berufe, Erfolge) und zeigt ihn in der Mitgliederliste.</p>
 <ul><li><b>Über Blizzard:</b> Blizzard nimmt neue Mitglieder oft erst nach einigen Stunden in seine Liste auf.</li>
-<li><b>Über das Spiel:</b> Sieht das WoW-Addon oder sehen zwei Gilden-Helfer den Neuen schon im Spiel, kommt die Neuigkeit sofort – seine Karte erscheint, sobald Blizzard ihn kennt.</li>
+<li><b>Über den Gilden-Helfer:</b> Sehen zwei Gilden-Helfer den Neuen schon im Spiel, kommt die Neuigkeit sofort – seine Karte erscheint, sobald Blizzard ihn kennt.</li>
 <li>Im <b>Adminbereich</b> steht er dann als „noch kein Passwort“. Twinks bekommen kein eigenes Passwort, sie gehören zum Main (Zuordnung über Ginvite).</li></ul>
 ${adBsp("Neuigkeiten in der Seitenleiste", adBspNeu([["n", "Klingenfrost hat sich der Gilde angeschlossen!", "", "18:19"]]))}
 <h4>Austritt über Blizzard</h4>
@@ -860,9 +860,9 @@ ${adBsp("Neuigkeiten in der Seitenleiste", adBspNeu([["n", "Klingenfrost hat sic
 <li><b>Fehlt 4 Runden (~60 Min.):</b> „Name: Charakterdaten gelöscht!“ – alle älteren Neuigkeiten über ihn verschwinden (nur die Austrittsmeldung bleibt), der Zugang wird gelöscht und steht unter „gelöscht“, ein installierter Gilden-Helfer entfernt sich von seinem PC.</li>
 <li>Fehlt jemand nur kurz (Blizzard-Schluckauf) und ist wieder da, wird die Austrittsmeldung zurückgenommen.</li></ul>
 ${adBsp("Austritt über Blizzard – erst die Meldung, eine halbe Stunde später das Löschen", adBspNeu([["w", "Klingenfrost: Charakterdaten gelöscht!", "", "19:48"], ["w", "Klingenfrost hat die Gilde verlassen!", "Blizzard", "19:17"]]))}
-<h4>Austritt über das Spiel</h4>
-<p>Sieht das WoW-Addon oder sehen zwei Gilden-Helfer, dass jemand nicht mehr in der Gilde ist, passiert alles <b>sofort</b> („… verlassen! <small>(WoW Addon / Gilden-Helfer)</small>“) und die Daten werden <b>15 Minuten später</b> gelöscht.</p>
-${adBsp("Austritt aus dem Spiel gemeldet", adBspNeu([["w", "Mondsplitter: Charakterdaten gelöscht!", "", "17:51"], ["w", "Mondsplitter hat die Gilde verlassen!", "WoW Addon", "17:36"]]))}
+<h4>Austritt über den Gilden-Helfer</h4>
+<p>Melden zwei Gilden-Helfer, dass jemand nicht mehr in der Gilde ist, passiert alles <b>sofort</b> („… verlassen! <small>(Gilden-Helfer)</small>“) und die Daten werden <b>15 Minuten später</b> gelöscht.</p>
+${adBsp("Austritt von Gilden-Helfern gemeldet", adBspNeu([["w", "Mondsplitter: Charakterdaten gelöscht!", "", "17:51"], ["w", "Mondsplitter hat die Gilde verlassen!", "Gilden-Helfer", "17:36"]]))}
 <h4>Austritt durch einen Admin</h4>
 <p>Siehe Kapitel „Mitglieder-Verwaltung“ – <b>Austritt eintragen</b> und <b>Ausschließen</b>.</p>
 <h4>Sonderfälle</h4>
@@ -898,17 +898,17 @@ ${adBsp("Besucher-Kacheln im Adminbereich", `<div class="ad-zahlen"><div><b>12</
   ["daten", "Aktualisierung der Daten", `
 <h4>Woher die Daten kommen</h4>
 <ul><li><b>Blizzard</b> (alle 15 Minuten): Gildenliste, Ränge, Level, Ausrüstung, Berufe, Erfolge, Dungeons. Blizzard aktualisiert Charakterdaten erst nach dem Ausloggen und oft mit Verzögerung.</li>
-<li><b>Aus dem Spiel</b> (WoW-Addon und Gilden-Helfer): kommen nach dem Ausloggen oder <code>/reload</code> und stehen meist <b>2–8 Minuten</b> später auf der Seite. Auf Charakterkarten steht dann „⚡ aus dem Spiel“.</li>
-<li><b>Nur aus dem Spiel</b> gibt es: Gildenkalender, Ginvite-Termine und -Rollen, Nachricht des Tages und Gilden-Info.</li></ul>
+<li><b>Aus dem Spiel</b> (Gilden-Helfer): kommen nach dem Ausloggen oder <code>/reload</code> und stehen meist <b>2–8 Minuten</b> später auf der Seite. Auf Charakterkarten steht dann „⚡ aus dem Spiel“.</li>
+<li><b>Nur über den Gilden-Helfer</b> gibt es: Gildenkalender, Ginvite-Termine und -Rollen, Nachricht des Tages und Gilden-Info.</li></ul>
 ${adBsp("Kopf einer Charakterkarte mit frischen Daten aus dem Spiel", `<div class="titel">Ausrüstung <small>Itemlevel 58 · <i class="live-mark">⚡ aus dem Spiel</i></small></div>`)}
 <h4>Die Seite selbst</h4>
 <ul><li>Die Seite schaut alle 2 Minuten nach neuen Daten, solange sie geöffnet und sichtbar ist. Sofort neu laden: <b>Strg+F5</b>.</li>
 <li>Unten in der Fußzeile steht, von wann der aktuelle Stand ist.</li></ul>
-${adBsp("Fußzeile", `<div class="fuss ad-bsp-fuss"><span class="version">Gildenseite Version 3.33</span> · Stand 27.12., 19:45 Uhr <a class="gl-ab">· Abmelden</a></div>`)}<ul>
+${adBsp("Fußzeile", `<div class="fuss ad-bsp-fuss"><span class="version">Gildenseite Version 3.34</span> · Stand 27.12., 19:45 Uhr <a class="gl-ab">· Abmelden</a></div>`)}<ul>
 <li>Ein <b>neues Passwort</b> funktioniert nach etwa <b>5–8 Minuten</b> – so lange dauert es, bis die Seite neu verschlüsselt hochgeladen ist.</li></ul>`],
   ["helfer", "Gilden-Helfer", `
 <h4>Was ist das?</h4>
-<p>Ein kleines Windows-Programm mit eigenem Addon. Es schickt nach jedem Ausloggen die Gildendaten aus dem Spiel an die Seite – so ist sie aktuell, auch wenn die Offiziere nicht online sind.</p>
+<p>Ein kleines Windows-Programm mit eigenem Addon. Es schickt nach jedem Ausloggen die Gildendaten aus dem Spiel an die Seite – je mehr Mitglieder ihn nutzen, desto aktueller ist sie.</p>
 <ul><li><b>Was gesendet wird:</b> Gildenkalender, Ginvite-Termine/-Newsfeed/-Rollen, Gildenliste (Name, Rang, Level, Klasse), Nachricht des Tages und Gilden-Info sowie Level, Ausrüstung, Talente und Berufe der <b>eigenen</b> Charaktere.</li>
 <li><b>Nicht dabei:</b> Gold, Taschen, Post, Chat, Ruf, Notizen, Online-Status, Aufenthaltsort.</li></ul>
 ${adBsp("Hinweis im Reiter „GinVite + Gilden-Helfer“", `<div class="gh-info"><span>ℹ️</span><div>Alle Daten stammen von den Blizzard-Servern.<br>Der Gilden-Helfer bringt sie nur schneller auf unsere Seite.</div></div>`)}
@@ -965,11 +965,11 @@ ${adBsp("Kacheln mit „gelöscht ▾“ aufgeklappt", `<div class="ad-zahlen"><
   <div class="ad-gel"><div><span>Klingenfrost</span><span>27.12.2026</span><span>19:48 Uhr</span></div><div><span>Mondsplitter</span><span>26.12.2026</span><span>17:51 Uhr</span></div></div>`)}`],
   ["fragen", "Häufige Fragen", `
 <h4>Ein neues Mitglied fehlt auf der Seite</h4>
-<p>Blizzard nimmt Neue oft erst nach einigen Stunden auf. Schneller geht es, wenn jemand mit WoW-Addon oder Gilden-Helfer sich einmal ausloggt oder <code>/reload</code> macht – dann kommt zumindest die Beitrittsmeldung sofort.</p>
+<p>Blizzard nimmt Neue oft erst nach einigen Stunden auf. Schneller geht es, wenn sich Mitglieder mit Gilden-Helfer einmal ausloggen oder <code>/reload</code> macht – sehen zwei Helfer den Neuen, kommt zumindest die Beitrittsmeldung sofort.</p>
 <h4>Daten eines Charakters sind alt</h4>
 <p>Blizzard aktualisiert erst nach dem Ausloggen, manchmal mit Stunden Verzögerung. Hat der Spieler den Gilden-Helfer, sind seine Daten wenige Minuten nach dem Ausloggen da (erkennbar an „⚡ aus dem Spiel“).</p>
 <h4>Kalender, Ginvite oder Nachricht des Tages stimmen nicht</h4>
-<p>Die kommen <b>nur aus dem Spiel</b>. Sie werden erst aktualisiert, wenn sich jemand mit WoW-Addon oder Gilden-Helfer ausloggt oder <code>/reload</code> macht.</p>
+<p>Die kommen <b>nur aus dem Spiel</b>. Sie werden erst aktualisiert, wenn sich jemand mit Gilden-Helfer ausloggt oder <code>/reload</code> macht.</p>
 <h4>Gilden-Helfer zeigt „wartet“</h4>
 <p>WoW nach der Installation <b>komplett neu starten</b> und einmal ausloggen oder <code>/reload</code>. Steht das Addon im Spiel nicht in der Addon-Liste, die Installation noch einmal mit neuem Code wiederholen.</p>
 <h4>Jemand ist ausgetreten, steht aber noch da</h4>
