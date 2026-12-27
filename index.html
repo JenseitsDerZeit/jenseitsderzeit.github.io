@@ -297,7 +297,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.30</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.31</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -802,7 +802,15 @@ async function glBeweis(zweck) {   // Nachweis fürs Gilden-Helfer-Konto: HMAC(L
   return { name: glName, t, beweis: btoa(String.fromCharCode(...sig)) };
 }
 /* ---------- Admin (nur Rang „Ewigkeit“ – der Pi prüft das bei jeder Anfrage selbst) ---------- */
-function istAdmin() { return !!(glName && D && (D.mitglieder || []).some((c) => c.name === glName && !c.twink && c.rangNr === 0)); }
+let adErlaubt = false, adGeprueft = "";   // ob jemand Admin ist, entscheidet allein der Pi
+function istAdmin() { return adErlaubt && !!glName; }
+async function adminPruefen() {   // nach der Anmeldung einmal fragen – der Reiter erscheint nur, wenn der Pi „ja“ sagt
+  if (!glName || !glKekAktiv || adGeprueft === glName) return;
+  adGeprueft = glName;
+  try { adSt = await adminAufruf("status"); adErlaubt = true; } catch (e) { adErlaubt = false; adSt = null; }
+  document.getElementById("adminKnopf").hidden = !adErlaubt;
+  if (adErlaubt && (reiter === "admin" || merk.reiter === "admin")) reiterSetzen("admin");
+}
 let adSt = null, adFehler = "", adPw = null, adGelAuf = false, adListe = "";
 const adOffen = {};
 const AD_REITER = { mitglieder: "Mitglieder", berufe: "Berufe", instanzen: "Dungeons & Raids", zusammen: "Gruppen & Raids", besten: "Bestenlisten", kalender: "Kalender", statistik: "Statistik", gilde: "Unsere Gilde", schlafsack: "Schlafsack", helfer: "GinVite + Gilden-Helfer", admin: "Admin" };
@@ -834,7 +842,7 @@ function adminZeigen() {
   const gel = z.geloescht || [], ohne = (z.gesamt || 0) - (z.mitPasswort || 0);
   const fehlend = (z.spieler || []).filter((x) => !x.passwort && !x.eigen).length;
   const gelListe = adGelAuf ? `<div class="ad-gel">${gel.length ? gel.map((x) => { const d = new Date(x.t * 1000); return `<div><span>${esc(x.name)}</span><span>${d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })}</span><span>${d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</span></div>`; }).join("") : '<div class="m">Noch keine Zugänge gelöscht</div>'}</div>` : "";
-  const zeilen = (z.spieler || []).map((x) => `<div class="ad-zl"><span>${esc(x.name)} <small>· ${x.eigen ? "nur über die Schaltzentrale" : x.passwort ? "Passwort vergeben" + (x.von ? " von " + esc(x.von) : "") : "noch kein Passwort"}</small></span>
+  const zeilen = (z.spieler || []).map((x) => `<div class="ad-zl"><span>${esc(x.name)} <small>· ${x.eigen ? "geschützt" : x.passwort ? "Passwort vergeben" + (x.von ? " von " + esc(x.von) : "") : "noch kein Passwort"}</small></span>
     <span class="ad-kn">${x.eigen ? "" : x.passwort ? `<button class="gh-knopf zwei" data-ad="zeigen" data-n="${esc(x.name)}">${adOffen[x.name] ? "Passwort ▴" : "Passwort ▾"}</button><button class="gh-knopf zwei" data-ad="neu" data-n="${esc(x.name)}" data-t="Neues Passwort">Neues Passwort</button><button class="gh-knopf zwei" data-ad="sperren" data-n="${esc(x.name)}" data-t="Sperren">Sperren</button>`
       : `<button class="gh-knopf" data-ad="neu" data-n="${esc(x.name)}" data-t="Passwort erzeugen">Passwort erzeugen</button>`}</span></div>
     ${adOffen[x.name] ? `<div class="ad-auf">${adOffen[x.name].pw ? `<code>${esc(adOffen[x.name].pw)}</code><button class="gh-knopf zwei" data-ad="kopieren" data-pw="${esc(adOffen[x.name].pw)}">Kopieren</button>` : `<em>${esc(adOffen[x.name].fehler)}</em>`}</div>` : ""}`).join("")
@@ -847,7 +855,7 @@ function adminZeigen() {
     <div class="ad-knoepfe">${fehlend ? `<button class="gh-knopf" data-ad="alle">Alle fehlenden erzeugen (${fehlend})</button>` : ""}<button class="gh-knopf zwei" data-ad="liste">${adListe ? "Liste schließen" : "Liste für Admins"}</button></div>
     ${adListe ? `<pre class="ad-liste">${esc(adListe)}</pre><div class="ad-knoepfe"><button class="gh-knopf" data-ad="kopieren" data-pw="${esc(adListe)}">Liste kopieren</button></div>` : ""}
     <div class="ad-liste-z">${zeilen}</div>
-    <div class="gh-klein">Jede Aktion hier wird protokolliert · die Zugänge von Marjah und Uthares werden nur über die Schaltzentrale verwaltet</div></div>`;
+    <div class="gh-klein">Jede Aktion hier wird protokolliert</div></div>`;
   box.innerHTML = besuch + zug;
   adFehler = "";
 }
@@ -1256,7 +1264,7 @@ async function laden() { try { let neuD = await (await fetch("daten.json?t=" + D
     if (ersterStart) ansichtWiederherstellen();
     zeigen(); kalender(); nachricht();
     document.getElementById("adminKnopf").hidden = !istAdmin();
-    if (reiter === "admin" && !istAdmin()) reiterSetzen("mitglieder");
+    adminPruefen();
     if (ersterStart) { ersterStart = false; if (merk.y) requestAnimationFrame(() => window.scrollTo(0, merk.y)); }
     else { innenScrollZurueck(innen); window.scrollTo(0, y); }
     versionPruefen(); } catch (e) { document.getElementById("stand").textContent = "Daten nicht erreichbar"; } }
