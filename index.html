@@ -265,7 +265,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.21</span> · <span id="stand">lädt …</span><span id="zaehler"></span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.22</span> · <span id="stand">lädt …</span><span id="zaehler"></span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -761,7 +761,7 @@ function gfMitglieder() {
 /* ---------- Reiter „Schlafsack“: Gemütlicher Schlafsack (versteckte Questreihe, 6 Schritte, ab Stufe 14) ---------- */
 // ---------- Gilden-Helfer: Mitglieder helfen, Gildenkalender und Ginvite-Termine aktuell zu halten ----------
 // Wer installiert, ergibt sich aus dem persönlichen Login (Name im eigenen Umschlag); der Pi prüft das per HMAC-Nachweis.
-let ghStand = null, ghFehler = "", ghUhr = null;
+let ghStand = null, ghFehler = "", ghUhr = null, ghTest = false;   // ghTest: Testmodus für dich/deinen Kumpel
 let ghCode = (() => { try { const c = JSON.parse(sessionStorage.getItem("ghCode") || "null"); return c && c.bis * 1000 > Date.now() ? c : null; } catch (e) { return null; } })();
 async function glBeweis(zweck) {   // Nachweis fürs Gilden-Helfer-Konto: HMAC(Login-Schlüssel, Zweck|Name|Zeit)
   const t = Math.floor(Date.now() / 1000);
@@ -773,7 +773,7 @@ async function helferLaden() {
   helferZeigen();
   if (!glName || !glKekAktiv) { ghStand = { ohneLogin: true }; return helferZeigen(); }
   try {
-    const r = await fetch(ZAEHL_API + "gilden-helfer/mein", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(await glBeweis("gh-mein")) });
+    const r = await fetch(ZAEHL_API + "gilden-helfer/mein", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...(await glBeweis("gh-mein")), test: ghTest }) });
     ghStand = r.ok ? await r.json() : { fehler: true };
   } catch (e) { ghStand = { fehler: true }; }
   helferZeigen();
@@ -786,7 +786,7 @@ function ghKopieren(id, knopf) {
 async function ghReservieren() {
   ghFehler = "";
   try {
-    const r = await fetch(ZAEHL_API + "gilden-helfer/reservieren", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(await glBeweis("gh-reservieren")) });
+    const r = await fetch(ZAEHL_API + "gilden-helfer/reservieren", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...(await glBeweis("gh-reservieren")), test: ghTest }) });
     const d = await r.json();
     if (!r.ok) { ghFehler = d.fehler || "Das hat nicht geklappt."; return helferLaden(); }
     ghCode = d; try { sessionStorage.setItem("ghCode", JSON.stringify(d)); } catch (e) {}
@@ -796,7 +796,7 @@ async function ghReservieren() {
 function helferZeigen() {
   const box = document.getElementById("t-helfer"); if (!box) return;
   const st = ghStand;
-  if (ghCode && (ghCode.bis * 1000 <= Date.now() || ghCode.name !== glName)) { ghCode = null; try { sessionStorage.removeItem("ghCode"); } catch (e) {} }
+  if (ghCode && (ghCode.bis * 1000 <= Date.now() || ghCode.name !== (ghTest ? "Test: " + glName : glName))) { ghCode = null; try { sessionStorage.removeItem("ghCode"); } catch (e) {} }
   const intro = `<div class="k"><h3>🤝 Hilf mit, den Gildenkalender aktuell zu halten</h3>
     <p class="gh-p">Der Gilden-Helfer schickt alle 2 Minuten den Gildenkalender und die Ginvite-Termine an unsere Gildenseite – auch wenn die Offiziere gerade nicht online sind. Updates kommen automatisch. Nur für Windows.</p>
     <div class="gh-warn">Keine Übertragung persönlicher Daten!</div></div>`;
@@ -807,8 +807,10 @@ function helferZeigen() {
   else if (st.fehler) schritt = `<div class="k"><div class="m">Der Gilden-Server ist gerade nicht erreichbar – bitte später noch einmal versuchen.</div></div>`;
   else if (!st.bereit) schritt = `<div class="k"><div class="m">Der Gilden-Helfer wird gerade vorbereitet und ist bald verfügbar.</div></div>`;
   else if (st.status === "aktiv" || st.status === "wartet") {
-    schritt = `<div class="k"><h3>✓ ${esc(glName)}: Gilden-Helfer ist eingerichtet</h3>
-      <p class="gh-p">Status: <b style="color:${st.status === "aktiv" ? "#5fd068" : "#efa53a"};font-weight:normal">${STAT[st.status]}</b>. Danke fürs Mithelfen!${st.status === "wartet" ? " Einmal im Spiel /reload oder neu einloggen – dann kommen die ersten Daten." : ""}</p></div>`;
+    schritt = `<div class="k"><h3>✓ ${esc(glName)}: ${ghTest ? "Test-Helfer" : "Gilden-Helfer"} ist eingerichtet</h3>
+      <p class="gh-p">Status: <b style="color:${st.status === "aktiv" ? "#5fd068" : "#efa53a"};font-weight:normal">${STAT[st.status]}</b>. ${ghTest ? "Zum Abschluss des Tests unten „wieder entfernen“ ausprobieren." : "Danke fürs Mithelfen!"}${st.status === "wartet" ? " Einmal im Spiel /reload oder neu einloggen – dann kommen die ersten Daten." : ""}</p>
+      ${st.kannTesten ? `<button class="gh-knopf zwei" type="button" data-gh="test">🧪 Testmodus: Installation wie ein Mitglied durchspielen</button>
+      <div class="gh-klein">Nur für dich sichtbar. Legt einen eigenen Test-Zugang an – dein Schaltzentrale-Addon bleibt unverändert.</div>` : ""}</div>`;
   } else if (ghCode) {
     const befehl = `irm "${ghCode.url}/gilden-helfer/install?c=${ghCode.code}" | iex`;
     const rest = Math.max(0, Math.round(ghCode.bis - Date.now() / 1000));
@@ -839,7 +841,10 @@ function helferZeigen() {
       <button class="gh-knopf" type="button" data-gh="kopieren" data-ziel="ghRaus">Kopieren</button>
       <p class="gh-p" style="margin-top:8px">Danach im Spiel einmal <b style="color:var(--gold);font-weight:normal">/reload</b>.</p>
       <div class="gh-klein">Entfernt: die Aufgabe „Gilden-Helfer Upload“, das Addon Gilden-Helfer, den Ordner C:\\Gilden-Helfer und deinen Schlüssel auf unserem Server.</div></div>`;
-  box.innerHTML = intro + schritt + daten + dabei + raus;
+  const testBand = ghTest ? `<div class="k" style="border-color:#7a5a24;background:rgba(120,90,36,.18)"><h3>🧪 Testmodus</h3>
+      <p class="gh-p">Du siehst den Reiter genau so wie ein Mitglied ohne Gilden-Helfer. Installation, Status und Entfernen laufen über einen eigenen Test-Zugang „Test: ${esc(glName)}“ – nur für dich sichtbar.</p>
+      <button class="gh-knopf zwei" type="button" data-gh="test-aus">Testmodus beenden</button></div>` : "";
+  box.innerHTML = testBand + intro + schritt + daten + dabei + raus;
   clearInterval(ghUhr);
   if (ghCode) ghUhr = setInterval(() => { const el = document.getElementById("ghRest"); if (!el) return clearInterval(ghUhr);
     const rest = Math.round(ghCode.bis - Date.now() / 1000); if (rest <= 0) { clearInterval(ghUhr); return helferLaden(); }
@@ -848,6 +853,7 @@ function helferZeigen() {
 document.getElementById("t-helfer").addEventListener("click", (e) => {
   const b = e.target.closest("[data-gh]"); if (!b) return;
   if (b.dataset.gh === "installieren") { b.disabled = true; ghReservieren(); }
+  else if (b.dataset.gh === "test" || b.dataset.gh === "test-aus") { ghTest = b.dataset.gh === "test"; ghFehler = ""; ghStand = null; helferLaden(); }
   else if (b.dataset.gh === "kopieren") ghKopieren(b.dataset.ziel, b);
 });
 function schlafsackZeigen() {
