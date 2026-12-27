@@ -274,7 +274,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.24</span> · <span id="stand">lädt …</span><span id="zaehler"></span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.25</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -1164,11 +1164,7 @@ const GERAET = (() => { try { let v = localStorage.getItem("gilde-geraet");
 function besuch(art, mehr) {
   try { fetch(ZAEHL_API + "gilde-besuch?" + new URLSearchParams({ v: GERAET, a: art, m: matchMedia("(pointer: coarse)").matches ? "1" : "0", ...(mehr || {}) }), { mode: "no-cors", keepalive: true }).catch(() => {}); } catch (e) {}
 }
-async function zaehlerZeigen() {
-  try { const z = await (await fetch(ZAEHL_API + "gilde-zaehler", { cache: "no-store" })).json();
-    if (typeof z.heute === "number") document.getElementById("zaehler").textContent = ` · 👥 ${z.heute.toLocaleString("de-DE")} Besucher heute · ${z.gesamt.toLocaleString("de-DE")} insgesamt`;
-  } catch (e) { /* Pi nicht erreichbar – Zähler einfach weglassen */ }
-}
-besuch("aufruf"); setTimeout(zaehlerZeigen, 1500); setInterval(zaehlerZeigen, 5 * 60000);
-laden(); setInterval(laden, 5 * 60000);
+besuch("aufruf");   // Besuche werden weiter gezählt – angezeigt nur im WoW-Bereich der Schaltzentrale
+laden(); setInterval(() => { if (!document.hidden) laden(); }, 2 * 60000);   // alle 2 Min. nachsehen (nur wenn die Seite sichtbar ist)
+document.addEventListener("visibilitychange", () => { if (!document.hidden) laden(); });
 </script></body></html>
