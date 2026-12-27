@@ -270,14 +270,14 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
   </div>
   <div class="seitenleiste">
     <div class="rahmen" id="motdBox" hidden><div class="titel">Nachricht des Tages <small id="motdStand"></small></div><div class="motd" id="motd"></div>
-      <details class="motd-info" id="motdInfoW" hidden><summary>Gilden-Info</summary><div id="motdInfo"></div></details></div>
+      <details class="motd-info" id="motdInfoW" open hidden><summary>Gilden-Info</summary><div id="motdInfo"></div></details></div>
     <div class="rahmen"><div class="titel">Gildenkalender <small id="kalStand"></small></div>
       <button class="kal-link" onclick="reiterSetzen('kalender'); merken(); document.getElementById('reiter').scrollIntoView({ behavior: 'smooth' })">📅 Zum Monatskalender <span>›</span></button>
       <div class="kal-liste" id="kal"></div></div>
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.28</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.29</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -582,7 +582,7 @@ function zeigen() {
   const m = D.mitglieder, online = m.filter((c) => c.login && Date.now() / 1000 - c.login < 86400).length;
   const twinks = m.filter((c) => c.twink ?? (c.rang || "").toLowerCase() === "twink").length;
   const summe = (k) => m.reduce((a, c) => a + (typeof (c.details || {})[k] === "number" ? c.details[k] : 0), 0);
-  document.getElementById("zahlen").innerHTML = [["Spieler", m.length - twinks], ["Twinks", twinks], ["Gesamt", m.length], ["Level 60", m.filter((c) => c.level === 60).length],
+  document.getElementById("zahlen").innerHTML = [["Spieler", m.length - twinks], ["Twinks", twinks], ["Level 60", m.filter((c) => c.level === 60).length],
     ["Ø Level", Math.round(m.reduce((a, c) => a + c.level, 0) / m.length)], ["heute aktiv", online], ["Quests Gilde", summe("quests").toLocaleString("de-DE")], ["Gegner besiegt Gilde", summe("siege").toLocaleString("de-DE")]]
     .map(([t, w]) => t === "Level 60" ? `<div class="zahl z60" id="z60"><b>${w}</b><span>${t}</span>${z60Liste(m)}</div>` : `<div class="zahl"><b>${w}</b><span>${t}</span></div>`).join("");
   const kl = [...new Set(m.map((c) => c.klasse))].sort();
