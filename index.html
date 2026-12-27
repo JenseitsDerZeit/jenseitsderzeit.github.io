@@ -101,6 +101,7 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .live-mark { color: #7fd38a; font-style: normal; }
 .gh-info { display: flex; gap: .5em; align-items: flex-start; margin: 10px 0 0; padding: 8px 12px; border: 1px solid #3f7a4a; border-radius: 6px; background: rgba(60,140,80,.12); color: #bfe8c6; font-size: 15px; line-height: 1.5; }
 #adminKnopf { color: #ff9a6a; }
+.ad-kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .gh-knopf.zwei.ad-null { padding: 4px 10px; font-size: 13px; margin: 0; border-color: #a33a2d; color: #ff9a8a; }
 .ad-zahlen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 10px; }
 .ad-zahlen > div, .ad-gelk { text-align: center; padding: 8px 4px; border: 1px solid rgba(200,160,80,.3); border-radius: 6px; background: rgba(0,0,0,.25); }
 .ad-zahlen b { display: block; font-size: 22px; font-weight: normal; color: var(--gold); } .ad-zahlen small { color: var(--leise); font-size: 12px; }
@@ -297,7 +298,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.31</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.32</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -832,7 +833,7 @@ function adminZeigen() {
   const rmax = Math.max(1, ...(b.reiter || []).map((x) => x[1])), kmax = Math.max(1, ...(b.karten || []).map((x) => x[1]));
   const zeile = (n, w, a) => `<div class="ad-z"><span>${esc(n)}</span><em>${w}</em><i><b style="width:${Math.round(a * 100)}%"></b></i></div>`;
   const ger = (b.mobil || 0) + (b.pc || 0), mob = ger ? Math.round(b.mobil / ger * 100) : 0;
-  const besuch = `<div class="k"><h3>👥 Besucher der Gildenseite</h3>
+  const besuch = `<div class="k"><h3 class="ad-kopf">👥 Besucher der Gildenseite <button class="gh-knopf zwei ad-null" data-ad="statistik-null" data-t="Zurücksetzen">Zurücksetzen</button></h3>
     <div class="ad-zahlen"><div><b>${b.heute ? b.heute.besucher : 0}</b><small>Besucher heute</small></div><div><b>${b.heute ? b.heute.aufrufe : 0}</b><small>Aufrufe heute</small></div><div><b>${b.woche || 0}</b><small>Besucher 7 Tage</small></div><div><b>${b.gesamt || 0}</b><small>Besucher insgesamt</small></div></div>
     <div class="ad-t">Verlauf · letzte ${v.length} Tage</div><div class="ad-verlauf">${balken}</div>
     <div class="ad-zwei"><div><div class="ad-t">Beliebteste Reiter (30 Tage)</div>${(b.reiter || []).map(([r, n]) => zeile(AD_REITER[r] || r, n, n / rmax)).join("")}</div>
@@ -842,7 +843,7 @@ function adminZeigen() {
   const gel = z.geloescht || [], ohne = (z.gesamt || 0) - (z.mitPasswort || 0);
   const fehlend = (z.spieler || []).filter((x) => !x.passwort && !x.eigen).length;
   const gelListe = adGelAuf ? `<div class="ad-gel">${gel.length ? gel.map((x) => { const d = new Date(x.t * 1000); return `<div><span>${esc(x.name)}</span><span>${d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })}</span><span>${d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</span></div>`; }).join("") : '<div class="m">Noch keine Zugänge gelöscht</div>'}</div>` : "";
-  const zeilen = (z.spieler || []).map((x) => `<div class="ad-zl"><span>${esc(x.name)} <small>· ${x.eigen ? "geschützt" : x.passwort ? "Passwort vergeben" + (x.von ? " von " + esc(x.von) : "") : "noch kein Passwort"}</small></span>
+  const zeilen = (z.spieler || []).map((x) => `<div class="ad-zl"><span>${esc(x.name)} <small>· ${x.eigen ? "geschützt" : x.passwort ? "Passwort vergeben" : "noch kein Passwort"}</small></span>
     <span class="ad-kn">${x.eigen ? "" : x.passwort ? `<button class="gh-knopf zwei" data-ad="zeigen" data-n="${esc(x.name)}">${adOffen[x.name] ? "Passwort ▴" : "Passwort ▾"}</button><button class="gh-knopf zwei" data-ad="neu" data-n="${esc(x.name)}" data-t="Neues Passwort">Neues Passwort</button><button class="gh-knopf zwei" data-ad="sperren" data-n="${esc(x.name)}" data-t="Sperren">Sperren</button>`
       : `<button class="gh-knopf" data-ad="neu" data-n="${esc(x.name)}" data-t="Passwort erzeugen">Passwort erzeugen</button>`}</span></div>
     ${adOffen[x.name] ? `<div class="ad-auf">${adOffen[x.name].pw ? `<code>${esc(adOffen[x.name].pw)}</code><button class="gh-knopf zwei" data-ad="kopieren" data-pw="${esc(adOffen[x.name].pw)}">Kopieren</button>` : `<em>${esc(adOffen[x.name].fehler)}</em>`}</div>` : ""}`).join("")
@@ -854,8 +855,7 @@ function adminZeigen() {
     ${adPw ? `<div class="ad-pw">Neues Passwort für <b>${esc(adPw.name)}</b>: <code>${esc(adPw.passwort)}</code><button class="gh-knopf zwei" data-ad="kopieren" data-pw="${esc(adPw.passwort)}">Kopieren</button><small>Im Spiel flüstern · funktioniert in etwa 5–8 Minuten</small></div>` : ""}
     <div class="ad-knoepfe">${fehlend ? `<button class="gh-knopf" data-ad="alle">Alle fehlenden erzeugen (${fehlend})</button>` : ""}<button class="gh-knopf zwei" data-ad="liste">${adListe ? "Liste schließen" : "Liste für Admins"}</button></div>
     ${adListe ? `<pre class="ad-liste">${esc(adListe)}</pre><div class="ad-knoepfe"><button class="gh-knopf" data-ad="kopieren" data-pw="${esc(adListe)}">Liste kopieren</button></div>` : ""}
-    <div class="ad-liste-z">${zeilen}</div>
-    <div class="gh-klein">Jede Aktion hier wird protokolliert</div></div>`;
+    <div class="ad-liste-z">${zeilen}</div></div>`;
   box.innerHTML = besuch + zug;
   adFehler = "";
 }
@@ -868,6 +868,14 @@ document.getElementById("t-admin").addEventListener("click", async (e) => {
   if ((art === "neu" || art === "sperren") && !k.dataset.sicher) {   // zweimal antippen
     k.dataset.sicher = "1"; k.textContent = "Sicher? Nochmal tippen";
     setTimeout(() => { if (document.body.contains(k)) { delete k.dataset.sicher; k.textContent = k.dataset.t; } }, 4000); return;
+  }
+  if (art === "statistik-null") {   // dreimal antippen – lässt sich nicht rückgängig machen
+    const stufen = ["Wirklich alles auf null? Nochmal", "Letzte Bestätigung – tippen"], n0 = Number(k.dataset.stufe || 0);
+    if (n0 < stufen.length) { k.dataset.stufe = String(n0 + 1); k.textContent = stufen[n0]; clearTimeout(k._uhr);
+      k._uhr = setTimeout(() => { if (document.body.contains(k)) { delete k.dataset.stufe; k.textContent = k.dataset.t; } }, 4000); return; }
+    k.disabled = true;
+    try { await adminAufruf("statistik-null"); } catch (err) { adFehler = "Nicht geklappt: " + err.message; }
+    return adminLaden();
   }
   k.disabled = true;
   try {
