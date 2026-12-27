@@ -276,7 +276,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.26</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.27</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -854,7 +854,7 @@ function helferZeigen() {
       <div class="gh-cmd" id="ghRaus">&amp; "C:\\Gilden-Helfer\\deinstallieren.ps1"</div>
       <button class="gh-knopf" type="button" data-gh="kopieren" data-ziel="ghRaus">Kopieren</button>
       <p class="gh-p" style="margin-top:8px">Danach im Spiel einmal <b style="color:var(--gold);font-weight:normal">/reload</b>.</p>
-      <div class="gh-klein">Entfernt: die Aufgabe „Gilden-Helfer Upload“, das Addon Gilden-Helfer, den Ordner C:\\Gilden-Helfer und deinen Schlüssel auf unserem Server.</div></div>`;
+      <div class="gh-klein">Entfernt: die Aufgabe „Gilden-Helfer Upload“, das Addon Gilden-Helfer samt Spielstand-Datei, den Ordner C:\\Gilden-Helfer und deinen Schlüssel auf unserem Server.<br>Verlässt du die Gilde, entfernt sich der Gilden-Helfer beim nächsten Start deines PCs automatisch.</div></div>`;
   const testBand = ghTest ? `<div class="k" style="border-color:#7a5a24;background:rgba(120,90,36,.18)"><h3>🧪 Testmodus</h3>
       <p class="gh-p">Du siehst den Reiter genau so wie ein Mitglied ohne Gilden-Helfer. Installation, Status und Entfernen laufen über einen eigenen Test-Zugang „Test: ${esc(glName)}“ – nur für dich sichtbar.</p>
       <button class="gh-knopf zwei" type="button" data-gh="test-aus">Testmodus beenden</button></div>` : "";
