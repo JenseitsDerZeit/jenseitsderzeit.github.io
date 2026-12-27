@@ -99,6 +99,8 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .motd-info summary { cursor: pointer; color: var(--gold); font-size: 14px; }
 .motd-info div { margin-top: 6px; font-size: 14px; line-height: 1.5; color: #d8c9a5; white-space: pre-line; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; }
 .live-mark { color: #7fd38a; font-style: normal; }
+.gh-info { display: flex; gap: .5em; align-items: flex-start; margin: 10px 0 0; padding: 8px 12px; border: 1px solid #3f7a4a; border-radius: 6px; background: rgba(60,140,80,.12); color: #bfe8c6; font-size: 15px; line-height: 1.5; }
+.gh-zusatz { font-size: 13px; color: var(--leise); margin: -4px 0 8px; }
 .gv-box h3 small { font-size: 13px; color: var(--leise); margin-left: 6px; font-weight: normal; } .gv-box .gh-p { margin: 4px 0; }
 #t-helfer ul.gh-was { margin: .3em 0 .5em; padding: 0 0 0 1.3em; list-style-position: outside; } #t-helfer ul.gh-was li { margin: .15em 0; padding-left: .2em; } .gh-nicht { font-size: 14px; opacity: .85; }
 .kal-link { display: flex; align-items: center; gap: 8px; width: 100%; margin: 2px 0 12px; padding: 9px 12px; border: 1px solid var(--gold); border-radius: 8px;
@@ -274,7 +276,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.25</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.26</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -810,6 +812,7 @@ function helferZeigen() {
     <p class="gh-p">Der Gilden-Helfer hält unsere Gildenseite aktuell – auch wenn die Offiziere gerade nicht online sind. Nach jedem Ausloggen (oder /reload) schickt er:</p>
     <ul class="gh-p gh-was"><li>Gildenkalender und Ginvite-Termine</li><li>Gildenliste: nur Name, Rang, Level, Klasse</li><li>Nachricht des Tages und Gilden-Info</li><li>von deinen eigenen Charakteren: Level, angelegte Ausrüstung, Talentpunkte, Berufe-Stufen</li></ul>
     <p class="gh-p gh-nicht">Nicht dabei: Gold, Taschen, Post, Chat, Ruf, Notizen aus der Gildenliste, Online-Status, Aufenthaltsort. Updates kommen automatisch. Nur für Windows.</p>
+    <div class="gh-info"><span>ℹ️</span><div>Alle Daten stammen von den Blizzard-Servern.<br>Die meisten davon stellt Blizzard über seine offizielle Schnittstelle sowieso kostenlos bereit.<br>Der Gilden-Helfer bringt sie nur schneller auf unsere Seite.</div></div>
     <div class="gh-warn">Keine Übertragung persönlicher Daten!</div></div>`;
   const STAT = { aktiv: "aktiv", wartet: "wartet auf erste Daten", reserviert: "reserviert" };
   let schritt = "";
@@ -842,8 +845,8 @@ function helferZeigen() {
       <button class="gh-knopf" type="button" data-gh="installieren">Installieren</button><div class="gh-fehler" aria-live="polite">${esc(ghFehler)}</div></div>`;
   }
   const daten = `<div class="gf-spalten ss-spalten" style="margin-bottom:14px">
-      <div class="k" style="margin:0"><h3 style="color:#5fd068">Wird übertragen</h3><p class="gh-p">Gildenkalender<br>Ginvite-Termine, -Newsfeed, -Rollen<br>Gildenliste (Name, Rang, Level, Klasse)<br>Nachricht des Tages und Gilden-Info<br>Eigene Charaktere: Level, Ausrüstung, Talente, Berufe-Stufen</p></div>
-      <div class="k" style="margin:0"><h3 style="color:#ff8a7a">Bleibt auf dem PC</h3><p class="gh-p">Gold, Taschen, Bank, Post<br>Makros, Quests, Rezepte, Tode, Ruf<br>Chat, Notizen, Online-Status, Aufenthaltsort<br>Alles aus anderen Gilden</p></div></div>`;
+      <div class="k" style="margin:0"><h3 style="color:#5fd068">Wird übertragen</h3><div class="gh-zusatz">(Daten von den Blizzard-Servern – der Gilden-Helfer bringt sie nur schneller auf unsere Seite)</div><p class="gh-p">Gildenkalender<br>Ginvite-Termine, -Newsfeed, -Rollen<br>Gildenliste (Name, Rang, Level, Klasse)<br>Nachricht des Tages und Gilden-Info<br>Eigene Charaktere: Level, Ausrüstung, Talente, Berufe-Stufen</p></div>
+      <div class="k" style="margin:0"><h3 style="color:#ff8a7a">Bleibt auf dem PC</h3><p class="gh-p">Gold, Taschen, Bank, Post<br>Makros, Quests, Rezepte, Tode, Ruf<br>Chat, Notizen, Online-Status, Aufenthaltsort</p></div></div>`;
   const dabei = st && st.dabei ? `<div class="k"><h3>Schon dabei – ${st.dabei.length} von ${st.gesamt}</h3>
       ${st.dabei.map((x) => `<span class="gh-chip ${esc(x.status)}">${esc(x.name)} · ${STAT[x.status] || esc(x.status)}</span>`).join("") || '<div class="m">noch niemand</div>'}</div>` : "";
   const raus = `<div class="k gh-raus"><h3>Gilden-Helfer wieder entfernen</h3>
@@ -856,7 +859,7 @@ function helferZeigen() {
       <p class="gh-p">Du siehst den Reiter genau so wie ein Mitglied ohne Gilden-Helfer. Installation, Status und Entfernen laufen über einen eigenen Test-Zugang „Test: ${esc(glName)}“ – nur für dich sichtbar.</p>
       <button class="gh-knopf zwei" type="button" data-gh="test-aus">Testmodus beenden</button></div>` : "";
   const ginvite = `<div class="k gv-box"><h3>🗓️ Ginvite – unser Gilden-Addon <small>für alle Mitglieder empfohlen</small></h3>
-    <p class="gh-p">Kalender mit Anmeldung und Warteliste, Gruppensuche, Raid-Werkzeuge, „Wer kann das herstellen?“ und Gildenbank – auf Deutsch. Kein automatisches Einladen, Looten oder Handeln, kein Chat-Spam.</p>
+    <p class="gh-p">Kalender mit Anmeldung und Warteliste, Gruppensuche, Raid-Werkzeuge, „Wer kann das herstellen?“ und Gildenbank – auf Deutsch.<br>Kein automatisches Einladen, Looten oder Handeln, kein Chat-Spam.</p>
     <a class="gh-knopf" href="https://www.curseforge.com/wow/addons/ginvite" target="_blank" rel="noopener">Ginvite auf CurseForge öffnen ›</a>
     <div class="gh-klein">Tipp: Mit Ginvite und dem Gilden-Helfer (unten) landen die Ginvite-Termine auch hier auf der Gildenseite.</div></div>`;
   box.innerHTML = ginvite + testBand + intro + schritt + daten + dabei + raus;
