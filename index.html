@@ -100,6 +100,26 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .motd-info div { margin-top: 6px; font-size: 14px; line-height: 1.5; color: #d8c9a5; white-space: pre-line; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; }
 .live-mark { color: #7fd38a; font-style: normal; }
 .gh-info { display: flex; gap: .5em; align-items: flex-start; margin: 10px 0 0; padding: 8px 12px; border: 1px solid #3f7a4a; border-radius: 6px; background: rgba(60,140,80,.12); color: #bfe8c6; font-size: 15px; line-height: 1.5; }
+#adminKnopf { color: #ff9a6a; }
+.ad-zahlen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 10px; }
+.ad-zahlen > div, .ad-gelk { text-align: center; padding: 8px 4px; border: 1px solid rgba(200,160,80,.3); border-radius: 6px; background: rgba(0,0,0,.25); }
+.ad-zahlen b { display: block; font-size: 22px; font-weight: normal; color: var(--gold); } .ad-zahlen small { color: var(--leise); font-size: 12px; }
+.ad-gelk { font: inherit; color: inherit; cursor: pointer; border-color: rgba(224,96,80,.5); background: rgba(120,30,20,.2); } .ad-gelk b { color: #ff8a7a; } .ad-gelk.auf { background: rgba(120,30,20,.4); }
+.ad-gel { border: 1px solid rgba(224,96,80,.35); border-radius: 6px; margin: -2px 0 10px; max-height: 12rem; overflow-y: auto; scrollbar-width: none; }
+.ad-gel > div { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; padding: 6px 10px; font-size: 14px; border-top: 1px solid rgba(200,160,80,.15); } .ad-gel > div:first-child { border-top: 0; } .ad-gel span:not(:first-child) { color: var(--leise); }
+.ad-t { color: var(--gold); font-size: 13px; letter-spacing: 1px; margin: 12px 0 6px; }
+.ad-verlauf { display: flex; align-items: flex-end; gap: 4px; height: 90px; padding: 6px; border: 1px solid rgba(200,160,80,.25); border-radius: 6px; background: rgba(0,0,0,.25); }
+.ad-verlauf i { flex: 1; background: linear-gradient(#ffd100, #a8741a); border-radius: 2px 2px 0 0; }
+.ad-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } @media (max-width: 700px) { .ad-zwei { grid-template-columns: 1fr; } .ad-zahlen { grid-template-columns: repeat(2, 1fr); } }
+.ad-z { display: grid; grid-template-columns: 1fr auto; font-size: 14px; margin: 3px 0; } .ad-z em { font-style: normal; color: var(--gold); } .ad-z i { grid-column: 1 / 3; height: 4px; background: rgba(255,255,255,.07); border-radius: 2px; } .ad-z i b { display: block; height: 100%; background: #d4a23a; border-radius: 2px; }
+.ad-geraet { display: flex; border-radius: 6px; overflow: hidden; font-size: 13px; } .ad-geraet span { padding: 5px 8px; min-width: 7.5em; background: #8a6a2a; white-space: nowrap; } .ad-geraet span + span { flex: 1; text-align: right; background: #3a5a7a; }
+.ad-knoepfe { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.ad-liste-z { max-height: min(50vh, 28rem); overflow-y: auto; scrollbar-width: none; } .ad-liste-z::-webkit-scrollbar, .ad-gel::-webkit-scrollbar { display: none; }
+.ad-zl { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid rgba(200,160,80,.15); flex-wrap: wrap; } .ad-zl small { color: var(--leise); } .ad-zl small.weg { color: #c07050; }
+.ad-kn { display: flex; gap: 6px; flex-wrap: wrap; } .ad-kn .gh-knopf { padding: 5px 10px; font-size: 14px; margin: 0; }
+.ad-auf, .ad-pw { padding: 8px 10px; margin: 4px 0 8px; border: 1px dashed rgba(200,160,80,.4); border-radius: 6px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ad-auf code, .ad-pw code { color: var(--gold); font-size: 16px; } .ad-pw small { color: var(--leise); }
+.ad-liste { white-space: pre-wrap; font-size: 13px; max-height: 16rem; overflow: auto; background: rgba(0,0,0,.3); padding: 8px; border-radius: 6px; }
 .neu-quelle { font-size: 12px; color: var(--leise); white-space: nowrap; }
 .gh-zusatz { font-size: 13px; color: var(--leise); margin: -4px 0 8px; }
 .gv-box h3 small { font-size: 13px; color: var(--leise); margin-left: 6px; font-weight: normal; } .gv-box .gh-p { margin: 4px 0; }
@@ -263,10 +283,10 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
 <div class="kopf"><h1>Jenseits der Zeit</h1><div class="unter"><b id="fraktion">Allianz</b> · WoW Forever · <span id="gegruendet"></span><a href="#" id="regelnLink" class="regeln-link">📜 Gildenregeln</a></div></div>
 <div class="zahlen" id="zahlen"></div>
 <div class="haupt">
-  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="zusammen">Gruppen &amp; Raids</button><button data-r="schlafsack">Schlafsack</button><button data-r="besten">Bestenlisten</button><button data-r="statistik">Statistik</button><button data-r="gilde">Unsere Gilde</button><button data-r="helfer">GinVite + Gilden-Helfer</button><small id="anzahl"></small></div>
+  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="zusammen">Gruppen &amp; Raids</button><button data-r="schlafsack">Schlafsack</button><button data-r="besten">Bestenlisten</button><button data-r="statistik">Statistik</button><button data-r="gilde">Unsere Gilde</button><button data-r="helfer">GinVite + Gilden-Helfer</button><button data-r="admin" id="adminKnopf" hidden>⚙ Admin</button><small id="anzahl"></small></div>
     <div id="t-mitglieder"><div class="werkzeug"><input id="suche" placeholder="Name suchen …"><select id="klasse"><option value="">Alle Klassen</option></select><select id="rolle"><option value="">Alle Rollen</option><option value="tank">Tanks</option><option value="heiler">Heiler</option><option value="dd">Schaden</option></select><select id="stufe"><option value="">Alle Level</option><option value="60">Level 60</option><option value="40">ab 40</option><option value="20">ab 20</option></select></div>
     <div class="tabelle"><table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rolle" class="ausblend">Rolle</th><th data-s="rang" class="ausblend">Rang</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table></div></div>
-    <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div><div id="t-schlafsack" hidden></div><div id="t-zusammen" hidden></div><div id="t-gilde" hidden></div><div id="t-helfer" hidden></div>
+    <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div><div id="t-schlafsack" hidden></div><div id="t-zusammen" hidden></div><div id="t-gilde" hidden></div><div id="t-helfer" hidden></div><div id="t-admin" hidden></div>
   </div>
   <div class="seitenleiste">
     <div class="rahmen" id="motdBox" hidden><div class="titel">Nachricht des Tages <small id="motdStand"></small></div><div class="motd" id="motd"></div>
@@ -277,7 +297,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.29</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.30</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -781,6 +801,83 @@ async function glBeweis(zweck) {   // Nachweis fürs Gilden-Helfer-Konto: HMAC(L
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(`${zweck}|${glName}|${t}`)));
   return { name: glName, t, beweis: btoa(String.fromCharCode(...sig)) };
 }
+/* ---------- Admin (nur Rang „Ewigkeit“ – der Pi prüft das bei jeder Anfrage selbst) ---------- */
+function istAdmin() { return !!(glName && D && (D.mitglieder || []).some((c) => c.name === glName && !c.twink && c.rangNr === 0)); }
+let adSt = null, adFehler = "", adPw = null, adGelAuf = false, adListe = "";
+const adOffen = {};
+const AD_REITER = { mitglieder: "Mitglieder", berufe: "Berufe", instanzen: "Dungeons & Raids", zusammen: "Gruppen & Raids", besten: "Bestenlisten", kalender: "Kalender", statistik: "Statistik", gilde: "Unsere Gilde", schlafsack: "Schlafsack", helfer: "GinVite + Gilden-Helfer", admin: "Admin" };
+async function adminAufruf(teil, extra) {
+  const r = await fetch(ZAEHL_API + "gilde-admin/" + teil, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...(await glBeweis("gz-admin")), ...(extra || {}) }) });
+  const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.fehler || "HTTP " + r.status); return d;
+}
+async function adminLaden() {
+  if (!adSt) adminZeigen();
+  try { adSt = await adminAufruf("status"); } catch (e) { adFehler = e.message; }
+  adminZeigen();
+}
+function adminZeigen() {
+  const box = document.getElementById("t-admin");
+  if (!adSt) { box.innerHTML = `<div class="k">${adFehler ? esc(adFehler) : "Wird geladen …"}</div>`; return; }
+  const b = adSt.besuch || {}, z = adSt.zugaenge || {};
+  const v = b.verlauf || [], max = Math.max(1, ...v.map((x) => x.besucher));
+  const balken = v.map((x) => `<i title="${x.tag.slice(8, 10)}.${x.tag.slice(5, 7)}.: ${x.besucher} Besucher · ${x.aufrufe} Aufrufe" style="height:${Math.max(3, Math.round(x.besucher / max * 100))}%"></i>`).join("");
+  const rmax = Math.max(1, ...(b.reiter || []).map((x) => x[1])), kmax = Math.max(1, ...(b.karten || []).map((x) => x[1]));
+  const zeile = (n, w, a) => `<div class="ad-z"><span>${esc(n)}</span><em>${w}</em><i><b style="width:${Math.round(a * 100)}%"></b></i></div>`;
+  const ger = (b.mobil || 0) + (b.pc || 0), mob = ger ? Math.round(b.mobil / ger * 100) : 0;
+  const besuch = `<div class="k"><h3>👥 Besucher der Gildenseite</h3>
+    <div class="ad-zahlen"><div><b>${b.heute ? b.heute.besucher : 0}</b><small>Besucher heute</small></div><div><b>${b.heute ? b.heute.aufrufe : 0}</b><small>Aufrufe heute</small></div><div><b>${b.woche || 0}</b><small>Besucher 7 Tage</small></div><div><b>${b.gesamt || 0}</b><small>Besucher insgesamt</small></div></div>
+    <div class="ad-t">Verlauf · letzte ${v.length} Tage</div><div class="ad-verlauf">${balken}</div>
+    <div class="ad-zwei"><div><div class="ad-t">Beliebteste Reiter (30 Tage)</div>${(b.reiter || []).map(([r, n]) => zeile(AD_REITER[r] || r, n, n / rmax)).join("")}</div>
+      <div><div class="ad-t">Meistgeöffnete Charakterkarten (30 Tage)</div>${(b.karten || []).map(([n, w]) => zeile(n, w, w / kmax)).join("")}</div></div>
+    <div class="ad-t">Geräte (30 Tage)</div><div class="ad-geraet"><span style="width:${mob}%">📱 Handy ${mob} %</span><span>💻 PC ${100 - mob} %</span></div>
+    <div class="gh-klein">Gezählt auf dem Pi · keine IP-Adressen, keine Namen · Besucher = verschiedene Geräte</div></div>`;
+  const gel = z.geloescht || [], ohne = (z.gesamt || 0) - (z.mitPasswort || 0);
+  const fehlend = (z.spieler || []).filter((x) => !x.passwort && !x.eigen).length;
+  const gelListe = adGelAuf ? `<div class="ad-gel">${gel.length ? gel.map((x) => { const d = new Date(x.t * 1000); return `<div><span>${esc(x.name)}</span><span>${d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })}</span><span>${d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</span></div>`; }).join("") : '<div class="m">Noch keine Zugänge gelöscht</div>'}</div>` : "";
+  const zeilen = (z.spieler || []).map((x) => `<div class="ad-zl"><span>${esc(x.name)} <small>· ${x.eigen ? "nur über die Schaltzentrale" : x.passwort ? "Passwort vergeben" + (x.von ? " von " + esc(x.von) : "") : "noch kein Passwort"}</small></span>
+    <span class="ad-kn">${x.eigen ? "" : x.passwort ? `<button class="gh-knopf zwei" data-ad="zeigen" data-n="${esc(x.name)}">${adOffen[x.name] ? "Passwort ▴" : "Passwort ▾"}</button><button class="gh-knopf zwei" data-ad="neu" data-n="${esc(x.name)}" data-t="Neues Passwort">Neues Passwort</button><button class="gh-knopf zwei" data-ad="sperren" data-n="${esc(x.name)}" data-t="Sperren">Sperren</button>`
+      : `<button class="gh-knopf" data-ad="neu" data-n="${esc(x.name)}" data-t="Passwort erzeugen">Passwort erzeugen</button>`}</span></div>
+    ${adOffen[x.name] ? `<div class="ad-auf">${adOffen[x.name].pw ? `<code>${esc(adOffen[x.name].pw)}</code><button class="gh-knopf zwei" data-ad="kopieren" data-pw="${esc(adOffen[x.name].pw)}">Kopieren</button>` : `<em>${esc(adOffen[x.name].fehler)}</em>`}</div>` : ""}`).join("")
+    + (z.ausgetreten || []).map((x) => `<div class="ad-zl"><span>${esc(x.name)} <small class="weg">· ausgetreten – kein Zugang mehr</small></span></div>`).join("");
+  const zug = `<div class="k"><h3>🔑 Gildenseiten-Zugänge</h3>
+    <div class="ad-zahlen"><div><b>${z.mitPasswort || 0}</b><small>mit Passwort</small></div><div><b>${ohne}</b><small>ohne</small></div><div><b>${(z.ausgetreten || []).length}</b><small>ausgetreten</small></div>
+      <button class="ad-gelk${adGelAuf ? " auf" : ""}" data-ad="geloescht"><b>${gel.length}</b><small>gelöscht ${adGelAuf ? "▴" : "▾"}</small></button></div>${gelListe}
+    ${adFehler ? `<div class="gh-warn">${esc(adFehler)}</div>` : ""}
+    ${adPw ? `<div class="ad-pw">Neues Passwort für <b>${esc(adPw.name)}</b>: <code>${esc(adPw.passwort)}</code><button class="gh-knopf zwei" data-ad="kopieren" data-pw="${esc(adPw.passwort)}">Kopieren</button><small>Im Spiel flüstern · funktioniert in etwa 5–8 Minuten</small></div>` : ""}
+    <div class="ad-knoepfe">${fehlend ? `<button class="gh-knopf" data-ad="alle">Alle fehlenden erzeugen (${fehlend})</button>` : ""}<button class="gh-knopf zwei" data-ad="liste">${adListe ? "Liste schließen" : "Liste für Admins"}</button></div>
+    ${adListe ? `<pre class="ad-liste">${esc(adListe)}</pre><div class="ad-knoepfe"><button class="gh-knopf" data-ad="kopieren" data-pw="${esc(adListe)}">Liste kopieren</button></div>` : ""}
+    <div class="ad-liste-z">${zeilen}</div>
+    <div class="gh-klein">Jede Aktion hier wird protokolliert · die Zugänge von Marjah und Uthares werden nur über die Schaltzentrale verwaltet</div></div>`;
+  box.innerHTML = besuch + zug;
+  adFehler = "";
+}
+document.getElementById("t-admin").addEventListener("click", async (e) => {
+  const k = e.target.closest("[data-ad]"); if (!k) return;
+  const art = k.dataset.ad, n = k.dataset.n;
+  if (art === "geloescht") { adGelAuf = !adGelAuf; return adminZeigen(); }
+  if (art === "kopieren") { navigator.clipboard && navigator.clipboard.writeText(k.dataset.pw).then(() => { k.textContent = "✓ Kopiert"; }).catch(() => {}); return; }
+  if (art === "zeigen" && adOffen[n]) { delete adOffen[n]; return adminZeigen(); }
+  if ((art === "neu" || art === "sperren") && !k.dataset.sicher) {   // zweimal antippen
+    k.dataset.sicher = "1"; k.textContent = "Sicher? Nochmal tippen";
+    setTimeout(() => { if (document.body.contains(k)) { delete k.dataset.sicher; k.textContent = k.dataset.t; } }, 4000); return;
+  }
+  k.disabled = true;
+  try {
+    if (art === "zeigen") { const d = await adminAufruf("zeigen", { ziel: n }); adOffen[n] = { pw: d.passwort }; return adminZeigen(); }
+    if (art === "neu") { adPw = await adminAufruf("neu", { ziel: n }); delete adOffen[n]; }
+    if (art === "sperren") { await adminAufruf("sperren", { ziel: n }); delete adOffen[n]; }
+    if (art === "alle") await adminAufruf("alle");
+    if (art === "liste") {
+      if (adListe) { adListe = ""; return adminZeigen(); }
+      const d = await adminAufruf("liste");
+      adListe = ["🔑 Gildenseite „Jenseits der Zeit“ – Passwörter", "Bitte nur per Flüstern/DM an das jeweilige Mitglied weitergeben und diese Liste danach löschen.", "",
+        ...d.liste.slice().sort((a, b) => a.name.localeCompare(b.name, "de")).map((x) => `${x.name}: ${x.passwort}`),
+        ...(d.ohnePasswort.length ? ["", "Noch ohne Passwort:", ...d.ohnePasswort] : [])].join("\n");
+      return adminZeigen();
+    }
+  } catch (err) { if (art === "zeigen") adOffen[n] = { fehler: err.message }; else adFehler = "Nicht geklappt: " + err.message; return adminZeigen(); }
+  adminLaden();
+});
 async function helferLaden() {
   helferZeigen();
   if (!glName || !glKekAktiv) { ghStand = { ohneLogin: true }; return helferZeigen(); }
@@ -974,11 +1071,12 @@ document.getElementById("t-gilde").addEventListener("click", (e) => { const a = 
 document.getElementById("regelnLink").addEventListener("click", (e) => { e.preventDefault(); reiterSetzen("gilde"); merken();
   document.getElementById("reiter").scrollIntoView({ behavior: "smooth", block: "start" }); });
 let reiter = "mitglieder";
-function reiterSetzen(r) { if (!document.getElementById("t-" + r)) return; reiter = r;
+function reiterSetzen(r) { if (!document.getElementById("t-" + r) || (r === "admin" && !istAdmin())) return; reiter = r;
   document.querySelectorAll("#reiter button").forEach((x) => x.classList.toggle("an", x.dataset.r === r));   // (ausgegraute Reiter werden nie aktiv)
-  for (const x of ["mitglieder", "berufe", "instanzen", "zusammen", "schlafsack", "besten", "kalender", "statistik", "gilde", "helfer"]) document.getElementById("t-" + x).hidden = x !== reiter;
+  for (const x of ["mitglieder", "berufe", "instanzen", "zusammen", "schlafsack", "besten", "kalender", "statistik", "gilde", "helfer", "admin"]) document.getElementById("t-" + x).hidden = x !== reiter;
   if (r === "gilde") gildeZeigen();
-  if (r === "helfer") helferLaden(); }
+  if (r === "helfer") helferLaden();
+  if (r === "admin") adminLaden(); }
 document.getElementById("reiter").addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (!b || b.disabled) return; reiterSetzen(b.dataset.r); merken(); besuch("reiter", { r: b.dataset.r }); });
 ["t-berufe", "t-besten", "t-instanzen", "t-zusammen", "t-schlafsack", "neu", "kal", "t-statistik"].forEach((id) => document.getElementById(id).addEventListener("click", (e) => { const z = e.target.closest("[data-id]"); if (z) details(z.dataset.id); }));
 const SEITE = ((document.querySelector(".fuss .version") || {}).textContent || "").replace(/^.*Version\s*/, "").trim();   // aus der Fußzeile, damit sie nie auseinanderlaufen
@@ -1157,6 +1255,8 @@ async function laden() { try { let neuD = await (await fetch("daten.json?t=" + D
     D = neuD;
     if (ersterStart) ansichtWiederherstellen();
     zeigen(); kalender(); nachricht();
+    document.getElementById("adminKnopf").hidden = !istAdmin();
+    if (reiter === "admin" && !istAdmin()) reiterSetzen("mitglieder");
     if (ersterStart) { ersterStart = false; if (merk.y) requestAnimationFrame(() => window.scrollTo(0, merk.y)); }
     else { innenScrollZurueck(innen); window.scrollTo(0, y); }
     versionPruefen(); } catch (e) { document.getElementById("stand").textContent = "Daten nicht erreichbar"; } }
