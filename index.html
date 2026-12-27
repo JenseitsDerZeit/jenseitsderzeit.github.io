@@ -99,7 +99,8 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .motd-info summary { cursor: pointer; color: var(--gold); font-size: 14px; }
 .motd-info div { margin-top: 6px; font-size: 14px; line-height: 1.5; color: #d8c9a5; white-space: pre-line; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; }
 .live-mark { color: #7fd38a; font-style: normal; }
-.gh-was { margin: 4px 0 6px 1.6em; padding: 0; } .gh-was li { margin: 2px 0; } .gh-nicht { font-size: 14px; opacity: .85; }
+.gv-box h3 small { font-size: 13px; color: var(--leise); margin-left: 6px; font-weight: normal; } .gv-box .gh-p { margin: 4px 0; }
+#t-helfer ul.gh-was { margin: .3em 0 .5em; padding: 0 0 0 1.3em; list-style-position: outside; } #t-helfer ul.gh-was li { margin: .15em 0; padding-left: .2em; } .gh-nicht { font-size: 14px; opacity: .85; }
 .kal-link { display: flex; align-items: center; gap: 8px; width: 100%; margin: 2px 0 12px; padding: 9px 12px; border: 1px solid var(--gold); border-radius: 8px;
   background: linear-gradient(90deg, rgba(255,209,0,.16), rgba(255,209,0,.04)); color: var(--gold); font: inherit; font-size: 15px; letter-spacing: .03em; cursor: pointer; text-align: left; }
 .kal-link span { margin-left: auto; font-size: 20px; line-height: 1; } .kal-link:hover { background: linear-gradient(90deg, rgba(255,209,0,.28), rgba(255,209,0,.08)); box-shadow: 0 0 12px rgba(255,209,0,.25); }
@@ -259,7 +260,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
 <div class="kopf"><h1>Jenseits der Zeit</h1><div class="unter"><b id="fraktion">Allianz</b> · WoW Forever · <span id="gegruendet"></span><a href="#" id="regelnLink" class="regeln-link">📜 Gildenregeln</a></div></div>
 <div class="zahlen" id="zahlen"></div>
 <div class="haupt">
-  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="zusammen">Gruppen &amp; Raids</button><button data-r="schlafsack">Schlafsack</button><button data-r="besten">Bestenlisten</button><button data-r="kalender">Kalender</button><button data-r="statistik">Statistik</button><button data-r="gilde">Unsere Gilde</button><button data-r="helfer">Gilden-Helfer</button><small id="anzahl"></small></div>
+  <div class="rahmen"><div class="reiter" id="reiter"><button data-r="mitglieder" class="an">Mitglieder</button><button data-r="berufe">Berufe</button><button data-r="instanzen">Dungeons &amp; Raids</button><button data-r="zusammen">Gruppen &amp; Raids</button><button data-r="schlafsack">Schlafsack</button><button data-r="besten">Bestenlisten</button><button data-r="statistik">Statistik</button><button data-r="gilde">Unsere Gilde</button><button data-r="helfer">GinVite + Gilden-Helfer</button><small id="anzahl"></small></div>
     <div id="t-mitglieder"><div class="werkzeug"><input id="suche" placeholder="Name suchen …"><select id="klasse"><option value="">Alle Klassen</option></select><select id="rolle"><option value="">Alle Rollen</option><option value="tank">Tanks</option><option value="heiler">Heiler</option><option value="dd">Schaden</option></select><select id="stufe"><option value="">Alle Level</option><option value="60">Level 60</option><option value="40">ab 40</option><option value="20">ab 20</option></select></div>
     <div class="tabelle"><table><thead><tr><th data-s="name">Name</th><th data-s="level" class="an">Level ▾</th><th data-s="klasse" class="ausblend">Klasse</th><th data-s="rasse" class="ausblend">Rasse</th><th data-s="rolle" class="ausblend">Rolle</th><th data-s="rang" class="ausblend">Rang</th><th data-s="login">Zuletzt online</th></tr></thead><tbody id="liste"></tbody></table></div></div>
     <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div><div id="t-schlafsack" hidden></div><div id="t-zusammen" hidden></div><div id="t-gilde" hidden></div><div id="t-helfer" hidden></div>
@@ -273,7 +274,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.23</span> · <span id="stand">lädt …</span><span id="zaehler"></span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.24</span> · <span id="stand">lädt …</span><span id="zaehler"></span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -841,8 +842,8 @@ function helferZeigen() {
       <button class="gh-knopf" type="button" data-gh="installieren">Installieren</button><div class="gh-fehler" aria-live="polite">${esc(ghFehler)}</div></div>`;
   }
   const daten = `<div class="gf-spalten ss-spalten" style="margin-bottom:14px">
-      <div class="k" style="margin:0"><h3 style="color:#5fd068">Wird übertragen</h3><p class="gh-p">Gildenkalender<br>Ginvite-Termine und Gruppen<br>Ginvite-Newsfeed<br>Ginvite-Rollen und Spec</p></div>
-      <div class="k" style="margin:0"><h3 style="color:#ff8a7a">Bleibt auf dem PC</h3><p class="gh-p">Gold, Taschen, Bank, Post<br>Makros, Quests, Berufe, Tode<br>Alles aus anderen Gilden</p></div></div>`;
+      <div class="k" style="margin:0"><h3 style="color:#5fd068">Wird übertragen</h3><p class="gh-p">Gildenkalender<br>Ginvite-Termine, -Newsfeed, -Rollen<br>Gildenliste (Name, Rang, Level, Klasse)<br>Nachricht des Tages und Gilden-Info<br>Eigene Charaktere: Level, Ausrüstung, Talente, Berufe-Stufen</p></div>
+      <div class="k" style="margin:0"><h3 style="color:#ff8a7a">Bleibt auf dem PC</h3><p class="gh-p">Gold, Taschen, Bank, Post<br>Makros, Quests, Rezepte, Tode, Ruf<br>Chat, Notizen, Online-Status, Aufenthaltsort<br>Alles aus anderen Gilden</p></div></div>`;
   const dabei = st && st.dabei ? `<div class="k"><h3>Schon dabei – ${st.dabei.length} von ${st.gesamt}</h3>
       ${st.dabei.map((x) => `<span class="gh-chip ${esc(x.status)}">${esc(x.name)} · ${STAT[x.status] || esc(x.status)}</span>`).join("") || '<div class="m">noch niemand</div>'}</div>` : "";
   const raus = `<div class="k gh-raus"><h3>Gilden-Helfer wieder entfernen</h3>
@@ -854,7 +855,11 @@ function helferZeigen() {
   const testBand = ghTest ? `<div class="k" style="border-color:#7a5a24;background:rgba(120,90,36,.18)"><h3>🧪 Testmodus</h3>
       <p class="gh-p">Du siehst den Reiter genau so wie ein Mitglied ohne Gilden-Helfer. Installation, Status und Entfernen laufen über einen eigenen Test-Zugang „Test: ${esc(glName)}“ – nur für dich sichtbar.</p>
       <button class="gh-knopf zwei" type="button" data-gh="test-aus">Testmodus beenden</button></div>` : "";
-  box.innerHTML = testBand + intro + schritt + daten + dabei + raus;
+  const ginvite = `<div class="k gv-box"><h3>🗓️ Ginvite – unser Gilden-Addon <small>für alle Mitglieder empfohlen</small></h3>
+    <p class="gh-p">Kalender mit Anmeldung und Warteliste, Gruppensuche, Raid-Werkzeuge, „Wer kann das herstellen?“ und Gildenbank – auf Deutsch. Kein automatisches Einladen, Looten oder Handeln, kein Chat-Spam.</p>
+    <a class="gh-knopf" href="https://www.curseforge.com/wow/addons/ginvite" target="_blank" rel="noopener">Ginvite auf CurseForge öffnen ›</a>
+    <div class="gh-klein">Tipp: Mit Ginvite und dem Gilden-Helfer (unten) landen die Ginvite-Termine auch hier auf der Gildenseite.</div></div>`;
+  box.innerHTML = ginvite + testBand + intro + schritt + daten + dabei + raus;
   clearInterval(ghUhr);
   if (ghCode) ghUhr = setInterval(() => { const el = document.getElementById("ghRest"); if (!el) return clearInterval(ghUhr);
     const rest = Math.round(ghCode.bis - Date.now() / 1000); if (rest <= 0) { clearInterval(ghUhr); return helferLaden(); }
