@@ -94,6 +94,12 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .gs-t { font-size: 13px; color: var(--leise); letter-spacing: .04em; } .gs b { display: block; font-weight: normal; font-size: 30px; line-height: 1.15; }
 .gs small { color: var(--leise); font-size: 12.5px; }
 @media (max-width: 760px) { .k.gesamt { grid-column: auto; } }
+.motd { font-size: 15px; line-height: 1.5; color: #f3e6c4; white-space: pre-line; overflow-wrap: anywhere; padding: 2px 0 4px; }
+.motd-info { margin-top: 8px; border-top: 1px solid rgba(200,160,80,.25); padding-top: 8px; }
+.motd-info summary { cursor: pointer; color: var(--gold); font-size: 14px; }
+.motd-info div { margin-top: 6px; font-size: 14px; line-height: 1.5; color: #d8c9a5; white-space: pre-line; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; }
+.live-mark { color: #7fd38a; font-style: normal; }
+.gh-was { margin: 4px 0 6px 1.6em; padding: 0; } .gh-was li { margin: 2px 0; } .gh-nicht { font-size: 14px; opacity: .85; }
 .kal-link { display: flex; align-items: center; gap: 8px; width: 100%; margin: 2px 0 12px; padding: 9px 12px; border: 1px solid var(--gold); border-radius: 8px;
   background: linear-gradient(90deg, rgba(255,209,0,.16), rgba(255,209,0,.04)); color: var(--gold); font: inherit; font-size: 15px; letter-spacing: .03em; cursor: pointer; text-align: left; }
 .kal-link span { margin-left: auto; font-size: 20px; line-height: 1; } .kal-link:hover { background: linear-gradient(90deg, rgba(255,209,0,.28), rgba(255,209,0,.08)); box-shadow: 0 0 12px rgba(255,209,0,.25); }
@@ -259,13 +265,15 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div id="t-berufe" hidden></div><div id="t-instanzen" hidden></div><div id="t-besten" hidden></div><div id="t-kalender" hidden></div><div id="t-statistik" hidden></div><div id="t-schlafsack" hidden></div><div id="t-zusammen" hidden></div><div id="t-gilde" hidden></div><div id="t-helfer" hidden></div>
   </div>
   <div class="seitenleiste">
+    <div class="rahmen" id="motdBox" hidden><div class="titel">Nachricht des Tages <small id="motdStand"></small></div><div class="motd" id="motd"></div>
+      <details class="motd-info" id="motdInfoW" hidden><summary>Gilden-Info</summary><div id="motdInfo"></div></details></div>
     <div class="rahmen"><div class="titel">Gildenkalender <small id="kalStand"></small></div>
       <button class="kal-link" onclick="reiterSetzen('kalender'); merken(); document.getElementById('reiter').scrollIntoView({ behavior: 'smooth' })">📅 Zum Monatskalender <span>›</span></button>
       <div class="kal-liste" id="kal"></div></div>
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.22</span> · <span id="stand">lädt …</span><span id="zaehler"></span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) · nur öffentlich sichtbare Charakterdaten · automatisch alle 15 Minuten aktualisiert<br><span class="version">Gildenseite Version 3.23</span> · <span id="stand">lädt …</span><span id="zaehler"></span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -456,7 +464,7 @@ function details(id) {
   const berufe = (d.berufe || []).map((b, i) => `<div class="beruf tippbar" data-bf="${i}" title="Antippen: gelernte und offene Rezepte">${esc(b.name)} <span class="m">${b.stufe} / ${b.max}</span> <span class="bf-pf">▸</span><div class="bal"><i style="width:${Math.round(b.stufe / b.max * 100)}%"></i></div></div>`).join("") || '<div class="m">keine</div>';
   document.getElementById("karte").innerHTML = `<button class="zu" type="button">✕</button>
     <div class="k-kopf"><h2 style="color:${FARBE[c.klasseId] || "#fff"}">${esc(c.name)}</h2><div>Level ${c.level} · ${esc(c.rasse)} · ${esc(c.klasse)} ${c.baum ? " · " + esc(c.baum) + (ROLLE[c.rolle] ? " (" + ROLLE[c.rolle] + ")" : "") : ""} · ${esc(c.rang)} · zuletzt online ${vor(c.login).replace(/<[^>]+>/g, "")}</div></div>
-    <div class="k-inhalt"><div><div class="titel">Ausrüstung <small>${c.ilvl ? "Itemlevel " + c.ilvl.toLocaleString("de-DE") : ""}</small></div>${teile}</div>
+    <div class="k-inhalt"><div><div class="titel">Ausrüstung <small>${c.ilvl ? "Itemlevel " + c.ilvl.toLocaleString("de-DE") : ""}${c.live ? `${c.ilvl ? " · " : ""}<i class="live-mark" title="Ausrüstung, Talente und Berufe direkt aus dem Spiel (Stand ${new Date(c.live * 1000).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })} Uhr)">⚡ aus dem Spiel</i>` : ""}</small></div>${teile}</div>
       <div>${formen}${puppe}
         <div class="titel" style="margin-top:12px">Berufe</div>${berufe}</div>
       <div><div class="titel">Werte</div>${werte || '<div class="m">–</div>'}
@@ -797,8 +805,10 @@ function helferZeigen() {
   const box = document.getElementById("t-helfer"); if (!box) return;
   const st = ghStand;
   if (ghCode && (ghCode.bis * 1000 <= Date.now() || ghCode.name !== (ghTest ? "Test: " + glName : glName))) { ghCode = null; try { sessionStorage.removeItem("ghCode"); } catch (e) {} }
-  const intro = `<div class="k"><h3>🤝 Hilf mit, den Gildenkalender aktuell zu halten</h3>
-    <p class="gh-p">Der Gilden-Helfer schickt alle 2 Minuten den Gildenkalender und die Ginvite-Termine an unsere Gildenseite – auch wenn die Offiziere gerade nicht online sind. Updates kommen automatisch. Nur für Windows.</p>
+  const intro = `<div class="k"><h3>🤝 Hilf mit, die Gildenseite aktuell zu halten</h3>
+    <p class="gh-p">Der Gilden-Helfer hält unsere Gildenseite aktuell – auch wenn die Offiziere gerade nicht online sind. Nach jedem Ausloggen (oder /reload) schickt er:</p>
+    <ul class="gh-p gh-was"><li>Gildenkalender und Ginvite-Termine</li><li>Gildenliste: nur Name, Rang, Level, Klasse</li><li>Nachricht des Tages und Gilden-Info</li><li>von deinen eigenen Charakteren: Level, angelegte Ausrüstung, Talentpunkte, Berufe-Stufen</li></ul>
+    <p class="gh-p gh-nicht">Nicht dabei: Gold, Taschen, Post, Chat, Ruf, Notizen aus der Gildenliste, Online-Status, Aufenthaltsort. Updates kommen automatisch. Nur für Windows.</p>
     <div class="gh-warn">Keine Übertragung persönlicher Daten!</div></div>`;
   const STAT = { aktiv: "aktiv", wartet: "wartet auf erste Daten", reserviert: "reserviert" };
   let schritt = "";
@@ -965,6 +975,16 @@ document.getElementById("reiter").addEventListener("click", (e) => { const b = e
 const SEITE = ((document.querySelector(".fuss .version") || {}).textContent || "").replace(/^.*Version\s*/, "").trim();   // aus der Fußzeile, damit sie nie auseinanderlaufen
 const KAL_TYP = ["Schlachtzug", "Dungeon", "PvP", "Treffen", "Sonstiges"];
 const FEST_ICON = (n) => /dunkelmond/i.test(n) ? "🎪" : /angl|fisch/i.test(n) ? "🎣" : /winterhauch/i.test(n) ? "🎄" : /waffen/i.test(n) ? "⚔" : /neujahr|silvester/i.test(n) ? "🎆" : "🎉";
+/* Nachricht des Tages + Gilden-Info (aus dem Spiel, über Addon/Gilden-Helfer) */
+function nachricht() {
+  const n = D.nachricht || {}, box = document.getElementById("motdBox");
+  box.hidden = !n.motd && !n.info;
+  document.getElementById("motd").textContent = n.motd || "";
+  document.getElementById("motd").hidden = !n.motd;
+  document.getElementById("motdInfoW").hidden = !n.info;
+  document.getElementById("motdInfo").textContent = n.info || "";
+  document.getElementById("motdStand").textContent = n.stand ? "Stand " + new Date(n.stand * 1000).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : "";
+}
 function kalender() {
   const k = D.kalender, el = document.getElementById("kal");
   const tn = (k && k.termine) || [], jetzt = Date.now() / 1000;
@@ -1127,7 +1147,7 @@ async function laden() { try { let neuD = await (await fetch("daten.json?t=" + D
     const innen = innenScroll(), y = window.scrollY;
     D = neuD;
     if (ersterStart) ansichtWiederherstellen();
-    zeigen(); kalender();
+    zeigen(); kalender(); nachricht();
     if (ersterStart) { ersterStart = false; if (merk.y) requestAnimationFrame(() => window.scrollTo(0, merk.y)); }
     else { innenScrollZurueck(innen); window.scrollTo(0, y); }
     versionPruefen(); } catch (e) { document.getElementById("stand").textContent = "Daten nicht erreichbar"; } }
