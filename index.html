@@ -293,6 +293,9 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
 .kq.spaeter small,.kq.lehrer small{color:#8a7f6c}
 .kq small.kq-lv{color:#8a7f6c;font-size:10px;margin-top:-2px}.kq.stall img{opacity:.85}
 .kq i b{position:absolute;right:1px;bottom:0;color:#ffd100;font-size:15px;text-shadow:0 0 3px #000}.kq-offen{color:#ffd100}
+.fr-kopf { grid-column: 1 / -1; column-span: all; margin: 8px 0 2px; padding-bottom: 2px; font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid; flex-basis: 100%; width: 100%; }
+.fr-kopf.alliance { color: #6fa8ff; border-color: rgba(111,168,255,.45); } .fr-kopf.horde { color: #ff6b5b; border-color: rgba(255,107,91,.45); }
+.bf-z.fremd > .bf-n, .lk-r.fremd > span { opacity: .6; }
 </style></head>
 <body>
 <div class="kopf"><h1>Jenseits der Zeit</h1><div class="unter"><b id="fraktion">Allianz</b> · WoW Forever · <span id="gegruendet"></span><a href="#" id="regelnLink" class="regeln-link">📜 Gildenregeln</a></div></div>
@@ -312,7 +315,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.35</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.36</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -570,26 +573,30 @@ async function berufFenster(c, b) {
   const meine = new Set(((c.details || {}).rz || []).map(String));
   // wer in der Gilde kann ein Rezept noch?
   const wer = (id) => D.mitglieder.filter((x) => x.id !== c.id && ((x.details || {}).rz || []).some((r) => String(r) === String(id)));
-  let gel = kat.filter(([i]) => meine.has(String(i))), off = kat.filter(([i]) => !meine.has(String(i)));
+  const eigen = c.fraktion ? frVon(c.fraktion) : gildenFraktion();
+  let gel = kat.filter(([i]) => meine.has(String(i))), offAlle = kat.filter(([i]) => !meine.has(String(i)));
+  let [off, offFremd, fremd] = frTrennen(offAlle, eigen);
   if (!kat.length) {   // ohne Katalog: wenigstens die gelernten Rezepte aus den Gildendaten
     gel = [...meine].filter((i) => (D.rezepte || {})[i] && (D.rezepte[i][1] === b.name)).map((i) => [i, D.rezepte[i][0], D.rezepte[i][2] || "", null]).sort((a, z) => a[1].localeCompare(z[1], "de"));
   }
   const zeigen = () => {
     const q = feld.value.trim().toLowerCase(), passt = ([, de, en]) => !q || de.toLowerCase().includes(q) || (en || "").toLowerCase().includes(q);
-    const g = gel.filter(passt), o = off.filter(passt);
+    const g = gel.filter(passt), o = off.filter(passt), oF = offFremd.filter(passt);
     kG.textContent = `✓ Gelernt ${q ? g.length + " / " : ""}${gel.length}`; kO.textContent = `○ Offen ${kat.length ? (q ? o.length + " / " : "") + off.length : "–"}`;
     kG.classList.toggle("an", reiter === "gelernt"); kO.classList.toggle("an", reiter === "offen");
-    const l = reiter === "gelernt" ? g : o, anderer = reiter === "gelernt" ? o.length : g.length;
-    liste.innerHTML = l.map(([i, de, en, info]) => { const auf = offen === String(i), w = reiter === "gelernt" ? wer(i) : [];
-      return `<div class="bf-z${auf ? " auf" : ""}" data-rid="${i}"><span class="bf-n">${esc(de)}</span>${w.length ? `<small>auch: ${w.slice(0, 4).map((x) => esc(x.name.split(" ")[0])).join(", ")}${w.length > 4 ? ` +${w.length - 4}` : ""}</small>` : ""}
+    const l = reiter === "gelernt" ? g : o.concat(oF), anderer = reiter === "gelernt" ? o.length : g.length;
+    const kopfVor = (i) => reiter !== "offen" ? "" : (i === 0 && (o.length || oF.length) ? frKopf(eigen, o.length) : "") + (i === o.length && oF.length ? frKopf(fremd, oF.length) : "");
+    liste.innerHTML = l.map(([i, de, en, info], nr) => { const auf = offen === String(i), w = reiter === "gelernt" ? wer(i) : [];
+      return `${kopfVor(nr)}<div class="bf-z${auf ? " auf" : ""}${info && info.fraktion === fremd ? " fremd" : ""}" data-rid="${i}"><span class="bf-n">${esc(de)}</span>${w.length ? `<small>auch: ${w.slice(0, 4).map((x) => esc(x.name.split(" ")[0])).join(", ")}${w.length > 4 ? ` +${w.length - 4}` : ""}</small>` : ""}
         ${auf ? `<div class="bf-info">${info && info.macht ? `<div>Stellt her: <b>${info.n > 1 ? info.n + "× " : ""}${esc(info.macht)}</b></div>` : ""}
+          ${info && info.fraktion ? `<div class="m">Nur für ${FR_NAME[info.fraktion]}${info.fraktion === fremd ? " – für diesen Charakter nicht erlernbar" : ""}</div>` : ""}
           ${info && (info.mat || []).length ? `<div>Materialien: ${info.mat.map(([m, k]) => `${k}× ${esc(m)}`).join(", ")}</div>` : info ? "" : '<div class="m">Materialien folgen mit der nächsten Aktualisierung</div>'}
           ${reiter === "gelernt" && w.length ? `<div>Können auch: ${w.map((x) => `<span data-id="${x.id}" style="color:${FARBE[x.klasseId] || "#fff"}">${esc(x.name)}</span>`).join(", ")}</div>` : ""}
-          ${reiter === "offen" ? `<div class="m">Woher bekomme ich es?</div><a href="https://www.wowhead.com/de/search?q=${encodeURIComponent(de)}" target="_blank" rel="noopener">Bei Wowhead ansehen ↗</a>
+          ${reiter === "offen" ? `<div class="m">Woher bekomme ich es?</div><a href="${whLink(info, de)}" target="_blank" rel="noopener">Bei Wowhead (Forever) ansehen ↗</a>
             <a href="https://warcraft.wiki.gg/index.php?search=${encodeURIComponent("Forever " + (BERUF_WIKI[b.name] || b.name) + " recipes")}" target="_blank" rel="noopener">Forever-Rezeptliste im Warcraft Wiki ↗</a>` : ""}
           ${en ? `<div class="m">Englisch: ${esc(en)}</div>` : ""}</div>` : ""}</div>`; }).join("")
       || `<div class="m">${(reiter === "gelernt" ? gel : off).length ? `Kein Rezept gefunden${q && anderer ? ` – aber ${anderer} bei „${reiter === "gelernt" ? "Offen" : "Gelernt"}“` : ""}` : reiter === "gelernt" ? "Noch keine gelernten Rezepte erfasst" : kat.length ? "Alle Rezepte gelernt 🎉" : "Rezeptliste wird noch geladen"}</div>`;
-    fuss.textContent = kat.length ? `${gel.length} von ${kat.length} Rezepten gelernt · Rezeptliste von Blizzard · Rezept antippen für Details` : "";
+    fuss.textContent = kat.length ? `${gel.length} von ${gel.length + off.length} Rezepten gelernt · Rezeptliste von Blizzard · Rezept antippen für Details` : "";
   };
   kG.onclick = () => { reiter = "gelernt"; offen = ""; zeigen(); }; kO.onclick = () => { reiter = "offen"; offen = ""; zeigen(); };
   feld.addEventListener("input", zeigen);
@@ -658,6 +665,13 @@ function rzSuchen() {
 }
 document.getElementById("t-berufe").addEventListener("input", (e) => { if (e.target.id === "rzFeld") { rzText = e.target.value; rzSuchen(); } });
 /* Rezept-Lücken: welche Rezepte kann noch niemand in der Gilde? Antippen → Liste; Rezept antippen → Materialien + Links */
+/* Fraktionsrezepte: oben die eigene Fraktion (inkl. Rezepte für beide), unten die andere */
+const FR_NAME = { alliance: "Allianz", horde: "Horde" };
+const frVon = (t) => /horde/i.test(String(t || "")) ? "horde" : "alliance";
+const gildenFraktion = () => frVon((D.info || {}).fraktion);
+function frTrennen(l, eigen) { const fremd = eigen === "horde" ? "alliance" : "horde", ist = (z) => !!(z[3] && z[3].fraktion === fremd); return [l.filter((z) => !ist(z)), l.filter(ist), fremd]; }
+const frKopf = (fr, n) => `<div class="fr-kopf ${fr}">${FR_NAME[fr]}-Rezepte · ${n}</div>`;
+const whLink = (info, de) => info && info.item ? "https://www.wowhead.com/forever/de/item=" + encodeURIComponent(info.item) : "https://www.wowhead.com/forever/de/search?q=" + encodeURIComponent((info && info.macht) || de);
 let lkOffen = "", lkSuche = "", lkRezept = "", LK = null, lkLaedt = false;
 const BERUF_EN = { "Schneiderei": "tailoring", "Kochkunst": "cooking", "Lederverarbeitung": "leatherworking", "Kürschnerei": "skinning", "Verzauberkunst": "enchanting",
   "Bergbau": "mining", "Schmiedekunst": "blacksmithing", "Ingenieurskunst": "engineering", "Angeln": "fishing", "Alchimie": "alchemy", "Alchemie": "alchemy",
@@ -669,14 +683,17 @@ async function lkLaden() {
 }
 function lkZeilen(beruf) {
   const l = (LK || {})[beruf] || [], q = lkSuche.trim().toLowerCase();
-  const f = l.filter(([, de, en]) => !q || de.toLowerCase().includes(q) || (en || "").toLowerCase().includes(q));
+  const fAlle = l.filter(([, de, en]) => !q || de.toLowerCase().includes(q) || (en || "").toLowerCase().includes(q));
   if (!LK) return '<span class="m">Liste wird geladen …</span>';
-  return f.map(([i, de, en, info]) => { const auf = lkRezept === String(i);
-    return `<div class="lk-r${auf ? " auf" : ""}" data-rz="${i}"><span>${esc(de)}</span>${auf ? `<div class="lk-info">
+  const eigen = gildenFraktion(), [f, fF, fremd] = frTrennen(fAlle, eigen);
+  const kopfVor = (nr) => (nr === 0 && (f.length || fF.length) ? frKopf(eigen, f.length) : "") + (nr === f.length && fF.length ? frKopf(fremd, fF.length) : "");
+  return f.concat(fF).map(([i, de, en, info], nr) => { const auf = lkRezept === String(i);
+    return `${kopfVor(nr)}<div class="lk-r${auf ? " auf" : ""}${info && info.fraktion === fremd ? " fremd" : ""}" data-rz="${i}"><span>${esc(de)}</span>${auf ? `<div class="lk-info">
       ${info && info.macht ? `<div>Stellt her: <b>${info.n > 1 ? info.n + "× " : ""}${esc(info.macht)}</b></div>` : ""}
+      ${info && info.fraktion ? `<div class="m">Nur für ${FR_NAME[info.fraktion]}${info.fraktion === fremd ? " – kann in unserer Gilde niemand lernen" : ""}</div>` : ""}
       ${info && info.mat && info.mat.length ? `<div>Materialien: ${info.mat.map(([n, k]) => `${k}× ${esc(n)}`).join(", ")}</div>` : info ? "" : '<div class="m">Materialien folgen mit der nächsten Aktualisierung</div>'}
       <div class="lk-wo">Woher bekomme ich es?
-        <a href="https://www.wowhead.com/de/search?q=${encodeURIComponent(de)}" target="_blank" rel="noopener">Bei Wowhead ansehen ↗</a>
+        <a href="${whLink(info, de)}" target="_blank" rel="noopener">Bei Wowhead (Forever) ansehen ↗</a>
         <a href="https://warcraft.wiki.gg/index.php?search=${encodeURIComponent("Forever " + (BERUF_EN[beruf] || beruf) + " recipes")}" target="_blank" rel="noopener">Forever-Rezeptliste im Warcraft Wiki ↗</a></div>
       ${en ? `<div class="m">Englisch: ${esc(en)}</div>` : ""}</div>` : ""}</div>`; }).join("") || '<span class="m">nichts gefunden</span>';
 }
@@ -904,7 +921,7 @@ ${adBsp("Kopf einer Charakterkarte mit frischen Daten aus dem Spiel", `<div clas
 <h4>Die Seite selbst</h4>
 <ul><li>Die Seite schaut alle 2 Minuten nach neuen Daten, solange sie geöffnet und sichtbar ist. Sofort neu laden: <b>Strg+F5</b>.</li>
 <li>Unten in der Fußzeile steht, von wann der aktuelle Stand ist.</li></ul>
-${adBsp("Fußzeile", `<div class="fuss ad-bsp-fuss"><span class="version">Gildenseite Version 3.35</span> · Stand 27.12., 19:45 Uhr <a class="gl-ab">· Abmelden</a></div>`)}<ul>
+${adBsp("Fußzeile", `<div class="fuss ad-bsp-fuss"><span class="version">Gildenseite Version 3.36</span> · Stand 27.12., 19:45 Uhr <a class="gl-ab">· Abmelden</a></div>`)}<ul>
 <li>Ein <b>neues Passwort</b> funktioniert nach etwa <b>5–8 Minuten</b> – so lange dauert es, bis die Seite neu verschlüsselt hochgeladen ist.</li></ul>`],
   ["helfer", "Gilden-Helfer", `
 <h4>Was ist das?</h4>
