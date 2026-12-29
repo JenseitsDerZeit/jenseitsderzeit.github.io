@@ -315,7 +315,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.36</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.37</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -833,7 +833,7 @@ async function glBeweis(zweck) {   // Nachweis fürs Gilden-Helfer-Konto: HMAC(L
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(`${zweck}|${glName}|${t}`)));
   return { name: glName, t, beweis: btoa(String.fromCharCode(...sig)) };
 }
-/* ---------- Admin (nur Ränge „Ewigkeit“ und „Zeitwahrer“ – der Pi prüft das bei jeder Anfrage selbst) ---------- */
+/* ---------- Admin (der Pi prüft bei jeder Anfrage selbst, wer Admin ist) ---------- */
 let adErlaubt = false, adGeprueft = "";   // ob jemand Admin ist, entscheidet allein der Pi
 function istAdmin() { return adErlaubt && !!glName; }
 async function adminPruefen() {   // nach der Anmeldung einmal fragen – der Reiter erscheint nur, wenn der Pi „ja“ sagt
@@ -856,147 +856,12 @@ async function adminLaden() {
   try { adSt = await adminAufruf("status"); } catch (e) { adFehler = e.message; }
   adminZeigen();
 }
-/* Beispielbilder im Handbuch: echte Bausteine der Seite, erfundene Namen, nicht anklickbar */
-function adBsp(titel, html) { return `<div class="ad-bsp"><div class="ad-bsp-t">Beispiel · ${titel}</div><div class="ad-bsp-i" inert>${html}</div></div>`; }
-function adBspNeu(z) { return `<div class="neu-liste ad-bsp-neu">${z.map(([art, text, quelle, uhr]) => `<div class="neu ${art}"><i></i><div>${text}${quelle ? ` <span class="neu-quelle">(${quelle})</span>` : ""}<small>${uhr} Uhr</small></div></div>`).join("")}</div>`; }
-function adBspZl(name, stand, knoepfe) { return `<div class="ad-zl"><span>${name} <small${stand.startsWith("aus") ? ' class="weg"' : ""}>· ${stand}</small></span><span class="ad-kn">${knoepfe}</span></div>`; }
-const AD_K = {
-  erz: '<button class="gh-knopf">Passwort erzeugen</button>',
-  voll: '<button class="gh-knopf zwei">Passwort ▾</button><button class="gh-knopf zwei">Neues Passwort</button><button class="gh-knopf zwei">Zugang sperren</button>',
-  entf: '<button class="gh-knopf zwei ad-rot">Entfernen ▾</button>' };
-const AD_HANDBUCH = [
-  ["einaus", "Gilden Ein- & Austritt", `
-<h4>Beitritt</h4>
-<p>Taucht ein neuer Charakter in der Gildenliste auf, erscheint in den Neuigkeiten <b>„Name hat sich der Gilde angeschlossen!“</b>. Gleichzeitig holt die Seite seine Daten (Klasse, Ausrüstung, Berufe, Erfolge) und zeigt ihn in der Mitgliederliste.</p>
-<ul><li><b>Über Blizzard:</b> Blizzard nimmt neue Mitglieder oft erst nach einigen Stunden in seine Liste auf.</li>
-<li><b>Über den Gilden-Helfer:</b> Sehen zwei Gilden-Helfer den Neuen schon im Spiel, kommt die Neuigkeit sofort – seine Karte erscheint, sobald Blizzard ihn kennt.</li>
-<li>Im <b>Adminbereich</b> steht er dann als „noch kein Passwort“. Twinks bekommen kein eigenes Passwort, sie gehören zum Main (Zuordnung über Ginvite).</li></ul>
-${adBsp("Neuigkeiten in der Seitenleiste", adBspNeu([["n", "Klingenfrost hat sich der Gilde angeschlossen!", "", "18:19"]]))}
-<h4>Austritt über Blizzard</h4>
-<ul><li><b>Fehlt 2 Runden (~30 Min.):</b> „Name hat die Gilde verlassen! <small>(Blizzard)</small>“ – Karte ausgeblendet, Zugang zur Seite gesperrt.</li>
-<li><b>Fehlt 4 Runden (~60 Min.):</b> „Name: Charakterdaten gelöscht!“ – alle älteren Neuigkeiten über ihn verschwinden (nur die Austrittsmeldung bleibt), der Zugang wird gelöscht und steht unter „gelöscht“, ein installierter Gilden-Helfer entfernt sich von seinem PC.</li>
-<li>Fehlt jemand nur kurz (Blizzard-Schluckauf) und ist wieder da, wird die Austrittsmeldung zurückgenommen.</li></ul>
-${adBsp("Austritt über Blizzard – erst die Meldung, eine halbe Stunde später das Löschen", adBspNeu([["w", "Klingenfrost: Charakterdaten gelöscht!", "", "19:48"], ["w", "Klingenfrost hat die Gilde verlassen!", "Blizzard", "19:17"]]))}
-<h4>Austritt über den Gilden-Helfer</h4>
-<p>Melden zwei Gilden-Helfer, dass jemand nicht mehr in der Gilde ist, passiert alles <b>sofort</b> („… verlassen! <small>(Gilden-Helfer)</small>“) und die Daten werden <b>15 Minuten später</b> gelöscht.</p>
-${adBsp("Austritt von Gilden-Helfern gemeldet", adBspNeu([["w", "Mondsplitter: Charakterdaten gelöscht!", "", "17:51"], ["w", "Mondsplitter hat die Gilde verlassen!", "Gilden-Helfer", "17:36"]]))}
-<h4>Austritt durch einen Admin</h4>
-<p>Siehe Kapitel „Mitglieder-Verwaltung“ – <b>Austritt eintragen</b> und <b>Ausschließen</b>.</p>
-<h4>Sonderfälle</h4>
-<ul><li><b>Wiedereintritt:</b> Wer austritt und später zurückkommt, ist für die Seite ein neues Mitglied – neue Beitrittsmeldung, und er braucht ein <b>neues Passwort</b>. Das alte gilt nicht mehr.</li>
-<li><b>Namensänderung im Spiel:</b> Das Passwort hängt am Namen. Der alte Name verliert den Zugang, der neue steht als „noch kein Passwort“ im Adminbereich.</li>
-<li><b>Twink ohne Ginvite-Zuordnung:</b> Er erscheint als eigener Spieler mit „noch kein Passwort“. Besser in Ginvite dem Main zuordnen, statt ihm ein eigenes Passwort zu geben – danach verschwindet er nach der nächsten Aktualisierung aus der Liste.</li></ul>
-${adBsp("Twink ohne Zuordnung im Adminbereich (sollte in Ginvite zugeordnet werden)", adBspZl("Mondsplitter", "Passwort vergeben", AD_K.voll + AD_K.entf) + adBspZl("Mondsplitterchen", "noch kein Passwort", AD_K.erz + AD_K.entf))}`],
-  ["anmelden", "Anmelden & Passwort", `
-<h4>So meldet sich ein Mitglied an</h4>
-<ul><li>Seite öffnen, das <b>persönliche Passwort</b> eingeben, „Eintreten“. Einen Namen muss man nicht wählen – das Passwort gehört zu genau einem Spieler.</li>
-<li>„Angemeldet bleiben“ ist vorausgewählt: Auf diesem Gerät muss man das Passwort dann nicht mehr eingeben.</li>
-<li>Abmelden: unten in der Fußzeile „· Abmelden“.</li></ul>
-${adBsp("Anmeldefenster", `<div class="gl-box ad-bsp-gl"><div class="gl-titel">Jenseits der Zeit</div><div class="gl-unter">Allianz · WoW Forever · nur für Gildenmitglieder</div>
-  <label>Dein persönliches Passwort <small style="color:var(--leise)">(genau so eingeben, mit Bindestrichen)</small></label><input type="password" value="xxxxxxxxxxxx">
-  <label class="gl-merk"><input type="checkbox" checked> Angemeldet bleiben</label><button class="gl-knopf">Eintreten</button>
-  <div class="gl-fehler">Das Passwort stimmt nicht.</div><div class="gl-klein">Kein Passwort? Frag im Spiel einen Offizier.</div></div>`)}
-<h4>„Das Passwort stimmt nicht.“ – was tun?</h4>
-<ul><li><b>Zu frisch:</b> Ein neues Passwort funktioniert erst nach ca. <b>5–8 Minuten</b>.</li>
-<li><b>Tippfehler:</b> genau so eingeben wie vergeben – Groß/Klein und Bindestriche zählen, keine Leerzeichen.</li>
-<li><b>Alte Seite im Speicher:</b> <b>Strg+F5</b> drücken (am Handy: Seite neu laden).</li>
-<li><b>Altes Passwort:</b> Wurde inzwischen ein neues erzeugt, gilt nur noch das neue – unter „Passwort ▾“ nachsehen.</li></ul>
-<h4>„Dein Zugang gilt nicht mehr“</h4>
-<p>Erscheint, wenn der gemerkte Zugang abgelaufen ist – z. B. nach „Neues Passwort“, „Zugang sperren“ oder einem Austritt. Lösung: aktuelles Passwort im Adminbereich nachsehen oder neu erzeugen und im Spiel flüstern.</p>
-<h4>Passwort vergessen</h4>
-<p>Ein Admin schaut unter <b>Passwort ▾</b> nach und flüstert es – oder erzeugt mit <b>Neues Passwort</b> ein neues (das alte wird dann ungültig).</p>`],
-  ["besucher", "Besucher-Statistik", `
-<h4>Was gezählt wird</h4>
-<ul><li><b>Besucher</b> = verschiedene Geräte, <b>Aufrufe</b> = wie oft die Seite geöffnet wurde – jeweils heute, in den letzten 7 Tagen und insgesamt.</li>
-<li>Es werden <b>keine IP-Adressen und keine Namen</b> gespeichert – man sieht also nicht, <i>wer</i> da war.</li></ul>
-${adBsp("Besucher-Kacheln im Adminbereich", `<div class="ad-zahlen"><div><b>12</b><small>Besucher heute</small></div><div><b>37</b><small>Aufrufe heute</small></div><div><b>24</b><small>Besucher 7 Tage</small></div><div><b>58</b><small>Besucher insgesamt</small></div></div>`)}
-<h4>Zurücksetzen</h4>
-<p>„Zurücksetzen“ setzt <b>alle</b> Besucherzahlen auf null. Zum Schutz vor Versehen muss der Knopf <b>dreimal</b> angetippt werden. Das lässt sich <b>nicht rückgängig</b> machen.</p>`],
-  ["daten", "Aktualisierung der Daten", `
-<h4>Woher die Daten kommen</h4>
-<ul><li><b>Blizzard</b> (alle 15 Minuten): Gildenliste, Ränge, Level, Ausrüstung, Berufe, Erfolge, Dungeons. Blizzard aktualisiert Charakterdaten erst nach dem Ausloggen und oft mit Verzögerung.</li>
-<li><b>Aus dem Spiel</b> (Gilden-Helfer): kommen nach dem Ausloggen oder <code>/reload</code> und stehen meist <b>2–8 Minuten</b> später auf der Seite. Auf Charakterkarten steht dann „⚡ aus dem Spiel“.</li>
-<li><b>Nur über den Gilden-Helfer</b> gibt es: Gildenkalender, Ginvite-Termine und -Rollen, Nachricht des Tages und Gilden-Info.</li></ul>
-${adBsp("Kopf einer Charakterkarte mit frischen Daten aus dem Spiel", `<div class="titel">Ausrüstung <small>Itemlevel 58 · <i class="live-mark">⚡ aus dem Spiel</i></small></div>`)}
-<h4>Die Seite selbst</h4>
-<ul><li>Die Seite schaut alle 2 Minuten nach neuen Daten, solange sie geöffnet und sichtbar ist. Sofort neu laden: <b>Strg+F5</b>.</li>
-<li>Unten in der Fußzeile steht, von wann der aktuelle Stand ist.</li></ul>
-${adBsp("Fußzeile", `<div class="fuss ad-bsp-fuss"><span class="version">Gildenseite Version 3.36</span> · Stand 27.12., 19:45 Uhr <a class="gl-ab">· Abmelden</a></div>`)}<ul>
-<li>Ein <b>neues Passwort</b> funktioniert nach etwa <b>5–8 Minuten</b> – so lange dauert es, bis die Seite neu verschlüsselt hochgeladen ist.</li></ul>`],
-  ["helfer", "Gilden-Helfer", `
-<h4>Was ist das?</h4>
-<p>Ein kleines Windows-Programm mit eigenem Addon. Es schickt nach jedem Ausloggen die Gildendaten aus dem Spiel an die Seite – je mehr Mitglieder ihn nutzen, desto aktueller ist sie.</p>
-<ul><li><b>Was gesendet wird:</b> Gildenkalender, Ginvite-Termine/-Newsfeed/-Rollen, Gildenliste (Name, Rang, Level, Klasse), Nachricht des Tages und Gilden-Info sowie Level, Ausrüstung, Talente und Berufe der <b>eigenen</b> Charaktere.</li>
-<li><b>Nicht dabei:</b> Gold, Taschen, Post, Chat, Ruf, Notizen, Online-Status, Aufenthaltsort.</li></ul>
-${adBsp("Hinweis im Reiter „GinVite + Gilden-Helfer“", `<div class="gh-info"><span>ℹ️</span><div>Alle Daten stammen von den Blizzard-Servern.<br>Der Gilden-Helfer bringt sie nur schneller auf unsere Seite.</div></div>`)}
-<h4>Einrichten</h4>
-<ul><li>Im Reiter „GinVite + Gilden-Helfer“ auf „Installieren“ – der Code gilt 30 Minuten und nur einmal.</li>
-<li>Befehl im <b>Terminal als Administrator</b> einfügen oder die <code>.cmd</code>-Datei starten. Danach WoW <b>komplett neu starten</b> (neue Addons erkennt WoW nur beim Start).</li>
-<li>Status: erst „wartet“, nach dem ersten Ausloggen bzw. <code>/reload</code> „aktiv“.</li></ul>
-${adBsp("Wichtig nach der Installation", `<div class="gh-info"><span>🔄</span><div>Jetzt WoW einmal <b>komplett neu starten</b> – <code>/reload</code> reicht dafür nicht.</div></div>`)}
-<h4>Updates und Entfernen</h4>
-<ul><li>Updates kommen automatisch und sind digital unterschrieben – niemand sonst kann etwas unterschieben.</li>
-<li>Entfernen: Befehl aus dem Reiter „GinVite + Gilden-Helfer“. Verlässt jemand die Gilde, entfernt sich der Helfer automatisch, sobald seine Charakterdaten gelöscht sind.</li>
-<li>Angaben von Gilden-Helfern über andere Mitglieder (z. B. Austritte) zählen nur, wenn <b>zwei</b> Helfer dasselbe melden.</li></ul>`],
-  ["seite", "Strukturierung der Seite", `
-<h4>Oben</h4>
-<p>Spieler, Twinks, Level 60, Ø Level, heute aktiv, Quests und besiegte Gegner der ganzen Gilde.</p>
-<h4>Reiter</h4>
-${adBsp("Reiterleiste (Admins sehen ganz rechts „⚙ Admin“)", `<div class="reiter ad-bsp-reiter"><button class="an">Mitglieder</button><button>Berufe</button><button>Dungeons &amp; Raids</button><button>Gruppen &amp; Raids</button><button>Schlafsack</button><button>Bestenlisten</button><button>Statistik</button><button>Unsere Gilde</button><button>GinVite + Gilden-Helfer</button><button>⚙ Admin</button></div>`)}
-<ul><li><b>Mitglieder:</b> alle Charaktere mit Suche und Filtern (Klasse, Rolle, Level) – Klick öffnet die Charakterkarte.</li>
-<li><b>Berufe:</b> wer welchen Beruf auf welcher Stufe hat. <b>Dungeons &amp; Raids</b> / <b>Gruppen &amp; Raids:</b> wer was abgeschlossen hat und wer zusammen unterwegs war.</li>
-<li><b>Schlafsack:</b> Fortschritt der Schlafsack-Quest. <b>Bestenlisten</b> und <b>Statistik:</b> Ranglisten und Auswertungen der Gilde.</li>
-<li><b>Unsere Gilde:</b> Infos und Regeln. <b>GinVite + Gilden-Helfer:</b> Ginvite-Empfehlung, Installation und Entfernen des Helfers.</li>
-<li><b>Admin:</b> nur für Admins sichtbar – Adminbereich und dieses Handbuch.</li></ul>
-<h4>Wer ist Admin?</h4>
-<p>Admin-Rechte hängen am <b>Rang im Spiel: Ewigkeit oder Zeitwahrer</b> (auf dem Main). Wird jemand befördert oder zurückgestuft, gilt das nach der nächsten Aktualisierung (bis ca. 15 Minuten) und einmal Seite neu laden – der Reiter „⚙ Admin“ erscheint bzw. verschwindet dann von selbst.</p>
-<h4>Seitenleiste</h4>
-<ul><li><b>Nachricht des Tages</b> mit Gilden-Info.</li>
-<li><b>Gildenkalender</b> – den ganzen Monat über „Zum Monatskalender“.</li>
-<li><b>Neuigkeiten</b> der letzten 14 Tage – in Klammern steht, woher eine Austrittsmeldung kommt.</li></ul>
-<h4>Fußzeile</h4>
-<p>Version, Stand der Daten und wer gerade angemeldet ist – dort auch „Abmelden“.</p>`],
-  ["verwaltung", "Mitglieder-Verwaltung", `
-<h4>Passwörter</h4>
-<ul><li><b>Passwort erzeugen</b> / <b>Alle fehlenden erzeugen:</b> neues persönliches Passwort (Beispielform <code>Wort-Wort-Wort-12</code>). Im Spiel per Flüstern weitergeben – es muss genau so eingegeben werden, mit Groß/Klein und Bindestrichen.</li>
-<li><b>Passwort ▾:</b> zeigt das aktive Passwort zum Kopieren.</li>
-<li><b>Neues Passwort:</b> das alte wird ungültig (nach ca. 5–8 Minuten), das neue gilt ab dann.</li>
-<li><b>Liste für Admins:</b> alle aktiven Passwörter auf einen Blick – nur per Flüstern/DM weitergeben und danach löschen.</li>
-<li>Ein neues Passwort funktioniert erst nach ca. 5–8 Minuten.</li></ul>
-${adBsp("So sehen die Zeilen im Adminbereich aus", adBspZl("Klingenfrost", "noch kein Passwort", AD_K.erz + AD_K.entf) + adBspZl("Mondsplitter", "Passwort vergeben", AD_K.voll + AD_K.entf)
-  + `<div class="ad-auf"><code>Eiche-Funke-Wolke-27</code><button class="gh-knopf zwei">Kopieren</button></div>`)}
-<p class="ad-bsp-h">Das Beispielpasswort oben ist erfunden.</p>
-<h4>Zugang sperren</h4>
-<p>Löscht nur das Passwort: Das Mitglied kommt nicht mehr auf die Seite, <b>bleibt aber in der Gilde</b> (Karte, Neuigkeiten, Statistik bleiben). Es steht danach wieder als „noch kein Passwort“ in der Liste – ein neues Passwort kann jederzeit erzeugt werden.</p>
-${adBsp("Nach „Zugang sperren“ – Mitglied bleibt, Passwort kann neu erzeugt werden", adBspZl("Mondsplitter", "noch kein Passwort", AD_K.erz + AD_K.entf))}
-<h4>Entfernen ▾</h4>
-<ul><li><b>Austritt eintragen:</b> für Spieler, die im Spiel schon raus sind, bevor Blizzard es merkt. Sofort „… verlassen! <small>(Admin)</small>“, Karte ausgeblendet, Zugang gesperrt; 15 Minuten später Charakterdaten gelöscht. Ist der Spieler laut Gildenliste im Spiel doch noch dabei, kommt er automatisch zurück.</li>
-<li><b>Ausschließen:</b> nimmt den Spieler mit allen Twinks <b>dauerhaft</b> von der Seite – auch wenn er im Spiel noch in der Gilde ist. Daten und Zugang werden sofort gelöscht. Er steht dann unten als „ausgeschlossen“ und kommt erst mit <b>Wieder aufnehmen</b> zurück (dann wie ein neues Mitglied).</li>
-<li>Aus der Ingame-Gilde entfernen geht nur im Spiel selbst.</li></ul>
-${adBsp("„Entfernen ▾“ aufgeklappt", adBspZl("Schattenzahn", "Passwort vergeben", AD_K.voll + '<button class="gh-knopf zwei ad-rot">Entfernen ▴</button>')
-  + `<div class="ad-auf ad-entf"><span>Schattenzahn (mit Twinks) von der Gildenseite nehmen:</span><button class="gh-knopf zwei">Austritt eintragen</button><button class="gh-knopf zwei ad-rot">Ausschließen</button><small>Austritt: für Spieler, die im Spiel schon raus sind · Ausschließen: dauerhaft weg, bis „Wieder aufnehmen“</small></div>`)}
-${adBsp("Unten in der Liste", adBspZl("Eisenbart", "ausgetreten – kein Zugang mehr", "") + adBspZl("Schattenzahn", "ausgeschlossen seit 27.12.2026", '<button class="gh-knopf zwei">Wieder aufnehmen</button>'))}
-<h4>Kacheln</h4>
-<p><b>mit Passwort</b> / <b>ohne</b> / <b>ausgetreten</b> (Zugang gesperrt, Daten noch nicht gelöscht) / <b>gelöscht</b> (antippen: wer, wann).</p>
-${adBsp("Kacheln mit „gelöscht ▾“ aufgeklappt", `<div class="ad-zahlen"><div><b>40</b><small>mit Passwort</small></div><div><b>3</b><small>ohne</small></div><div><b>1</b><small>ausgetreten</small></div><button class="ad-gelk auf"><b>2</b><small>gelöscht ▴</small></button></div>
-  <div class="ad-gel"><div><span>Klingenfrost</span><span>27.12.2026</span><span>19:48 Uhr</span></div><div><span>Mondsplitter</span><span>26.12.2026</span><span>17:51 Uhr</span></div></div>`)}`],
-  ["fragen", "Häufige Fragen", `
-<h4>Ein neues Mitglied fehlt auf der Seite</h4>
-<p>Blizzard nimmt Neue oft erst nach einigen Stunden auf. Schneller geht es, wenn sich Mitglieder mit Gilden-Helfer einmal ausloggen oder <code>/reload</code> macht – sehen zwei Helfer den Neuen, kommt zumindest die Beitrittsmeldung sofort.</p>
-<h4>Daten eines Charakters sind alt</h4>
-<p>Blizzard aktualisiert erst nach dem Ausloggen, manchmal mit Stunden Verzögerung. Hat der Spieler den Gilden-Helfer, sind seine Daten wenige Minuten nach dem Ausloggen da (erkennbar an „⚡ aus dem Spiel“).</p>
-<h4>Kalender, Ginvite oder Nachricht des Tages stimmen nicht</h4>
-<p>Die kommen <b>nur aus dem Spiel</b>. Sie werden erst aktualisiert, wenn sich jemand mit Gilden-Helfer ausloggt oder <code>/reload</code> macht.</p>
-<h4>Gilden-Helfer zeigt „wartet“</h4>
-<p>WoW nach der Installation <b>komplett neu starten</b> und einmal ausloggen oder <code>/reload</code>. Steht das Addon im Spiel nicht in der Addon-Liste, die Installation noch einmal mit neuem Code wiederholen.</p>
-<h4>Jemand ist ausgetreten, steht aber noch da</h4>
-<p>Blizzard braucht bis zu ~30 Minuten (2 Runden). Wer nicht warten will: <b>Entfernen ▾ → Austritt eintragen</b>.</p>
-<h4>Ein Mitglied kommt trotz richtigem Passwort nicht rein</h4>
-<p>Siehe Kapitel „Anmelden &amp; Passwort“ – meist ist das Passwort jünger als 5–8 Minuten oder die Seite muss mit <b>Strg+F5</b> neu geladen werden.</p>
-<h4>Ein Admin sieht den Reiter „⚙ Admin“ nicht</h4>
-<p>Rang im Spiel prüfen (Ewigkeit oder Zeitwahrer, auf dem Main), 15 Minuten warten, Seite neu laden. Er muss mit seinem <b>eigenen</b> Passwort angemeldet sein.</p>`]];
-const AD_REIHE = ["einaus", "daten", "helfer", "seite", "verwaltung", "anmelden", "besucher", "fragen"];
-AD_HANDBUCH.sort((a, b) => AD_REIHE.indexOf(a[0]) - AD_REIHE.indexOf(b[0]));
+let AD_HANDBUCH = null, adHbLaedt = false;   // Admin-Handbuch: kommt erst nach der Admin-Prüfung vom Pi (steht nicht im öffentlichen Quelltext)
+async function adHandbuchLaden() {
+  if (AD_HANDBUCH || adHbLaedt) return; adHbLaedt = true;
+  try { const d = await adminAufruf("handbuch"); AD_HANDBUCH = Array.isArray(d.kapitel) ? d.kapitel : []; } catch (e) { adFehler = "Handbuch: " + e.message; }
+  adHbLaedt = false; adminZeigen();
+}
 function adminZeigen() {
   const box = document.getElementById("t-admin");
   if (!adSt) { box.innerHTML = `<div class="k">${adFehler ? esc(adFehler) : "Wird geladen …"}</div>`; return; }
@@ -1037,6 +902,7 @@ function adminZeigen() {
     <div class="ad-liste-z">${zeilen}</div></div>`;
   const unter = `<div class="ad-unter"><button class="${adTeil === "bereich" ? "an" : ""}" data-ad="teil" data-n="bereich">Adminbereich</button><button class="${adTeil === "handbuch" ? "an" : ""}" data-ad="teil" data-n="handbuch">Handbuch</button></div>`;
   if (adTeil === "handbuch") {
+    if (!AD_HANDBUCH || !AD_HANDBUCH.length) { if (!AD_HANDBUCH) adHandbuchLaden(); box.innerHTML = unter + `<div class="k"><span class="m">${adFehler || "Handbuch wird geladen …"}</span></div>`; return; }
     box.innerHTML = unter + `<div class="k"><div class="ad-unter ad-unter2">${AD_HANDBUCH.map(([id, titel]) => `<button class="${adKapitel === id ? "an" : ""}" data-ad="kapitel" data-n="${id}">${titel}</button>`).join("")}</div>
       <div class="ad-text">${(AD_HANDBUCH.find((k) => k[0] === adKapitel) || AD_HANDBUCH[0])[2]}</div></div>`;
     return;
