@@ -316,7 +316,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.38</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.39</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -629,7 +629,7 @@ document.getElementById("zahlen").addEventListener("click", (e) => {
   e.stopPropagation(); z60Offen = !z60Offen; document.querySelector("#z60 .z60-dd").hidden = !z60Offen;
 });
 document.addEventListener("click", (e) => { if (z60Offen && !e.target.closest("#z60")) { z60Offen = false; const d = document.querySelector("#z60 .z60-dd"); if (d) d.hidden = true; } });
-// Gegenstände in den Neuigkeiten in ihrer Qualitätsfarbe wie im Spiel (Gildenseite 3.38, erprobt in der BETA; der Pi liefert dafür n.g = [{n, q, id, w}])
+// Gegenstände in den Neuigkeiten in ihrer Qualitätsfarbe wie im Spiel (Gildenseite 3.38, erprobt in der BETA; der Gilden-Server liefert dafür n.g = [{n, q, id, w}])
 const QUALI_FARBE = ["#9d9d9d", "#ffffff", "#1eff00", "#0070dd", "#a335ee", "#ff8000", "#e6cc80"];
 let NT = [];   // Gegenstände der Neuigkeiten – antippen klappt die Werte auf wie im Charakterfenster
 function gegenstaendeFaerben(html, g) {
@@ -847,7 +847,7 @@ function gfMitglieder() {
 }
 /* ---------- Reiter „Schlafsack“: Gemütlicher Schlafsack (versteckte Questreihe, 6 Schritte, ab Stufe 14) ---------- */
 // ---------- Gilden-Helfer: Mitglieder helfen, Gildenkalender und Ginvite-Termine aktuell zu halten ----------
-// Wer installiert, ergibt sich aus dem persönlichen Login (Name im eigenen Umschlag); der Pi prüft das per HMAC-Nachweis.
+// Wer installiert, ergibt sich aus dem persönlichen Login (Name im eigenen Umschlag); der Gilden-Server prüft das per HMAC-Nachweis.
 let ghStand = null, ghFehler = "", ghUhr = null, ghTest = false;   // ghTest: Testmodus für dich/deinen Kumpel
 let ghCode = (() => { try { const c = JSON.parse(sessionStorage.getItem("ghCode") || "null"); return c && c.bis * 1000 > Date.now() ? c : null; } catch (e) { return null; } })();
 async function glBeweis(zweck) {   // Nachweis fürs Gilden-Helfer-Konto: HMAC(Login-Schlüssel, Zweck|Name|Zeit)
@@ -856,10 +856,10 @@ async function glBeweis(zweck) {   // Nachweis fürs Gilden-Helfer-Konto: HMAC(L
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(`${zweck}|${glName}|${t}`)));
   return { name: glName, t, beweis: btoa(String.fromCharCode(...sig)) };
 }
-/* ---------- Admin (der Pi prüft bei jeder Anfrage selbst, wer Admin ist) ---------- */
-let adErlaubt = false, adGeprueft = "";   // ob jemand Admin ist, entscheidet allein der Pi
+/* ---------- Admin (der Gilden-Server prüft bei jeder Anfrage selbst, wer Admin ist) ---------- */
+let adErlaubt = false, adGeprueft = "";   // ob jemand Admin ist, entscheidet allein der Gilden-Server
 function istAdmin() { return adErlaubt && !!glName; }
-async function adminPruefen() {   // nach der Anmeldung einmal fragen – der Reiter erscheint nur, wenn der Pi „ja“ sagt
+async function adminPruefen() {   // nach der Anmeldung einmal fragen – der Reiter erscheint nur, wenn der Gilden-Server „ja“ sagt
   if (!glName || !glKekAktiv || adGeprueft === glName) return;
   adGeprueft = glName;
   try { adSt = await adminAufruf("status"); adErlaubt = true; } catch (e) { adErlaubt = false; adSt = null; }
@@ -879,7 +879,7 @@ async function adminLaden() {
   try { adSt = await adminAufruf("status"); } catch (e) { adFehler = e.message; }
   adminZeigen();
 }
-let AD_HANDBUCH = null, adHbLaedt = false;   // Admin-Handbuch: kommt erst nach der Admin-Prüfung vom Pi (steht nicht im öffentlichen Quelltext)
+let AD_HANDBUCH = null, adHbLaedt = false;   // Admin-Handbuch: kommt erst nach der Admin-Prüfung vom Gilden-Server (steht nicht im öffentlichen Quelltext)
 async function adHandbuchLaden() {
   if (AD_HANDBUCH || adHbLaedt) return; adHbLaedt = true;
   try { const d = await adminAufruf("handbuch"); AD_HANDBUCH = Array.isArray(d.kapitel) ? d.kapitel : []; } catch (e) { adFehler = "Handbuch: " + e.message; }
@@ -900,7 +900,7 @@ function adminZeigen() {
     <div class="ad-zwei"><div><div class="ad-t">Beliebteste Reiter (30 Tage)</div>${(b.reiter || []).map(([r, n]) => zeile(AD_REITER[r] || r, n, n / rmax)).join("")}</div>
       <div><div class="ad-t">Meistgeöffnete Charakterkarten (30 Tage)</div>${(b.karten || []).map(([n, w]) => zeile(n, w, w / kmax)).join("")}</div></div>
     <div class="ad-t">Geräte (30 Tage)</div><div class="ad-geraet"><span style="width:${mob}%">📱 Handy ${mob} %</span><span>💻 PC ${100 - mob} %</span></div>
-    <div class="gh-klein">Gezählt auf dem Pi · keine IP-Adressen, keine Namen · Besucher = verschiedene Geräte</div></div>`;
+    <div class="gh-klein">Gezählt auf dem Gilden-Server · keine IP-Adressen, keine Namen · Besucher = verschiedene Geräte</div></div>`;
   const gel = z.geloescht || [], ohne = (z.gesamt || 0) - (z.mitPasswort || 0);
   const fehlend = (z.spieler || []).filter((x) => !x.passwort && !x.eigen).length;
   const gelListe = adGelAuf ? `<div class="ad-gel">${gel.length ? gel.map((x) => { const d = new Date(x.t * 1000); return `<div><span>${esc(x.name)}</span><span>${d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })}</span><span>${d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</span></div>`; }).join("") : '<div class="m">Noch keine Zugänge gelöscht</div>'}</div>` : "";
@@ -1361,7 +1361,7 @@ async function laden() { try { let neuD = await (await fetch("daten.json?t=" + D
     if (ersterStart) { ersterStart = false; if (merk.y) requestAnimationFrame(() => window.scrollTo(0, merk.y)); }
     else { innenScrollZurueck(innen); window.scrollTo(0, y); }
     versionPruefen(); } catch (e) { document.getElementById("stand").textContent = "Daten nicht erreichbar"; } }
-/* Besucherzähler: zufällige Geräte-Nummer im Browser, keine IP, keine Namen, keine fremden Cookies – gezählt wird auf Leroys Pi */
+/* Besucherzähler: zufällige Geräte-Nummer im Browser, keine IP, keine Namen, keine fremden Cookies – gezählt wird auf dem Gilden-Server */
 const ZAEHL_API = "https://pihole.tail667b26.ts.net/";
 const GERAET = (() => { try { let v = localStorage.getItem("gilde-geraet");
   if (!/^[0-9a-f]{16}$/.test(v || "")) { v = [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join(""); localStorage.setItem("gilde-geraet", v); }
