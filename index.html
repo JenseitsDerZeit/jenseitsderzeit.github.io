@@ -58,6 +58,7 @@ tr.z { cursor: pointer; } tr.z:hover td { background: rgba(255,209,0,.05); }
 .pp:hover:not(.leer) { filter: brightness(1.25); }
 .k-inhalt .slot[data-t] { cursor: pointer; } .k-inhalt .slot[data-t]:hover { background: rgba(201,162,74,.08); }
 .g-tip { position: fixed; z-index: 100; max-width: 18rem; background: rgba(20,14,8,.97); border: 1px solid rgba(201,162,74,.7); border-radius: 5px; padding: 8px 11px; font-size: 13px; line-height: 1.45; color: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.7); }
+.gg { cursor: pointer; border-bottom: 1px dotted currentColor; } .gg-pf { font-size: .7em; font-weight: normal; display: inline-block; transition: transform .15s; } .gg.offen .gg-pf { transform: rotate(180deg); }
 .g-tip .n { font-size: 15px; } .g-tip .gelb { color: #ffd100; } .g-tip .gruen { color: #1eff00; } .g-tip .m { color: var(--leise); font-size: 12px; }
 .bild { height: 360px; border-radius: 8px; background: #1a120a center bottom/cover no-repeat; border: 1px solid var(--linie); display: grid; place-items: center; color: var(--leise); font-size: 13px; }
 .slot { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 5px 8px; border-bottom: 1px solid rgba(201,162,74,.1); font-size: 14px; }
@@ -315,7 +316,7 @@ body.gesperrt > :not(#glTor):not(script):not(style) { visibility: hidden; }
     <div class="rahmen"><div class="titel">Neuigkeiten <small>letzte 14 Tage</small></div><div class="neu-liste" id="neu"></div></div>
   </div>
 </div>
-<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.37</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
+<div class="fuss">Daten: Blizzard Entertainment (World of Warcraft Forever) und Gilden-Addons aus dem Spiel · Blizzard alle 15 Minuten, Daten aus dem Spiel wenige Minuten nach dem Ausloggen<br><span class="version">Gildenseite Version 3.38</span> · <span id="stand">lädt …</span> <a href="#" id="glAbmelden" class="gl-ab" hidden>· Abmelden</a></div>
 <div class="detail" id="detail" hidden><div class="karte" id="karte"></div></div>
 <!-- Gildentexte: einfach den Text zwischen den Markierungen austauschen. Zeichen: "# " Titel, "## " Abschnitt, "### " Unterpunkt, "- " Aufzählung, "> " Hinweis, "! " Motto, "~ " Unterschrift, **fett** -->
 <script type="text/plain" id="txt-fundamente">
@@ -548,6 +549,15 @@ document.getElementById("detail").addEventListener("click", (e) => {
   document.querySelectorAll(".g-tip").forEach((x) => x.remove());
 });
 document.addEventListener("click", (e) => { if (!e.target.closest("[data-t]")) document.querySelectorAll(".g-tip").forEach((x) => x.remove()); }, true);
+document.getElementById("neu").addEventListener("click", (e) => {
+  const k = e.target.closest("[data-nt]");
+  if (!k || !NT[+k.dataset.nt]) return;
+  e.stopPropagation();
+  if (k.classList.contains("offen")) { k.classList.remove("offen"); return; }
+  document.querySelectorAll(".gg.offen").forEach((x) => x.classList.remove("offen"));
+  k.classList.add("offen"); gTip(k, NT[+k.dataset.nt]);
+});
+document.addEventListener("click", () => document.querySelectorAll(".gg.offen").forEach((x) => x.classList.remove("offen")));
 /* Berufsfenster der Charakterkarte: Reiter „Gelernt“ / „Offen“ mit einer Suche für beide (Daten: katalog.json, erst beim Antippen geladen) */
 let KC = null, KAT = null, katLaedt = null;
 const katBeruf = (n) => (KAT || {})[n] || (KAT || {})[{ Alchemie: "Alchimie", Alchimie: "Alchemie" }[n]] || null;
@@ -619,6 +629,19 @@ document.getElementById("zahlen").addEventListener("click", (e) => {
   e.stopPropagation(); z60Offen = !z60Offen; document.querySelector("#z60 .z60-dd").hidden = !z60Offen;
 });
 document.addEventListener("click", (e) => { if (z60Offen && !e.target.closest("#z60")) { z60Offen = false; const d = document.querySelector("#z60 .z60-dd"); if (d) d.hidden = true; } });
+// Gegenstände in den Neuigkeiten in ihrer Qualitätsfarbe wie im Spiel (Gildenseite 3.38, erprobt in der BETA; der Pi liefert dafür n.g = [{n, q, id, w}])
+const QUALI_FARBE = ["#9d9d9d", "#ffffff", "#1eff00", "#0070dd", "#a335ee", "#ff8000", "#e6cc80"];
+let NT = [];   // Gegenstände der Neuigkeiten – antippen klappt die Werte auf wie im Charakterfenster
+function gegenstaendeFaerben(html, g) {
+  for (const x of Array.isArray(g) ? g : []) {
+    const name = esc(x.n || ""), f = QUALI_FARBE[x.q];
+    if (name && f && html.includes(name)) {
+      NT.push(Object.assign({ name: x.n, q: x.q }, x.w || {}));
+      html = html.replace(name, `<span class="gg q${x.q}" data-nt="${NT.length - 1}" role="button" tabindex="0" style="color:${f}">${name} <b class="gg-pf">▾</b></span>`);
+    }
+  }
+  return html;
+}
 function zeigen() {
   document.getElementById("stand").textContent = "Stand " + new Date(D.stand * 1000).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " Uhr";
   const m = D.mitglieder, online = m.filter((c) => c.login && Date.now() / 1000 - c.login < 86400).length;
@@ -631,9 +654,9 @@ function zeigen() {
   const klAlt = document.getElementById("klasse").value || (merk.klasse || "");
   document.getElementById("klasse").innerHTML = '<option value="">Alle Klassen</option>' + kl.map((k) => `<option>${esc(k)}</option>`).join("");
   document.getElementById("klasse").value = kl.includes(klAlt) ? klAlt : "";
-  let tag = "", h = "";
+  let tag = "", h = ""; NT = [];
   for (const n of D.neuigkeiten.filter((n) => !/befördert|^⬇ /.test(n.text || "")).sort((a, b) => (b.t || 0) - (a.t || 0))) { const t = tagName(n.t); if (t !== tag) { tag = t; h += `<div class="tag">${t}</div>`; }
-    h += `<div class="neu ${n.art}"><i></i><div>${namenVerlinken(esc(n.text))}${n.quelle ? ` <span class="neu-quelle">(${esc(n.quelle)})</span>` : ""}<small>${new Date(n.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</small></div></div>`; }
+    h += `<div class="neu ${n.art}"><i></i><div>${gegenstaendeFaerben(namenVerlinken(esc(n.text)), n.g)}${n.quelle ? ` <span class="neu-quelle">(${esc(n.quelle)})</span>` : ""}<small>${new Date(n.t * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</small></div></div>`; }
   document.getElementById("neu").innerHTML = h || '<div class="m">Noch keine Neuigkeiten</div>';
   liste(); berufeZeigen(); instanzenZeigen(); zusammenZeigen(); schlafsackZeigen(); bestenZeigen(); statistikZeigen();
   const g = D.info || {};
